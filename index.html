@@ -36,6 +36,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <header class="wrap nav">
   <a class="brand" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g fill="#c8291c"><path d="M15 15C15 7 9 3 15 3s0 4 0 12"/><path d="M15 15c8 0 12-6 12 0s-4 0-12 0"/><path d="M15 15c0 8 6 12 0 12s0-4 0-12"/><path d="M15 15C7 15 3 9 3 15s4 0 12 0"/></g></svg>Mintza</a>
   <a class="l" href="#">Leçons</a>
+  <a class="l" href="#lexique">Lexique</a>
   <a class="l" href="#prononciation">Prononciation</a>
 </header>
 
@@ -100,7 +101,30 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="wrap lessons">
   <h2>Leçons</h2>
   <p>Chaque leçon prend 5 à 10 minutes. Votre progression est enregistrée dans ce navigateur.</p>
-  <div class="grid" id="grid"></div>
+  <div id="grid"></div>
+</div>
+
+<style>
+.lvh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 14px}
+.lvh:first-child{margin-top:0}
+.lvh h3{font-size:24px}
+.lvh span{color:var(--mute);font-size:14px}
+.lex{padding-block:clamp(24px,4vw,56px)}
+.lex h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+.lex>p{margin:0 0 16px;color:var(--mute)}
+.lex input{width:100%;max-width:520px;font-size:16px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.lxn{color:var(--mute);font-size:14px;margin:10px 0 14px}
+.lxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;max-height:560px;overflow-y:auto;padding-right:4px}
+.lxl .vr{padding:8px 12px}
+.lxl .vr b{font-size:18px}
+.lxl .play{width:40px;height:40px}
+</style>
+<div class="wrap lex" id="lexique">
+  <h2>Lexique</h2>
+  <p>Tous les mots et phrases du site. Cherchez en français ou en basque.</p>
+  <input id="q" type="search" placeholder="Ex. : maison, euria, merci…" aria-label="Rechercher dans le lexique">
+  <p class="lxn" id="lxn"></p>
+  <div class="lxl" id="lxl"></div>
 </div>
 
 <style>
@@ -148,6 +172,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <style>
+.tip{background:var(--soft);border-left:4px solid var(--green);border-radius:10px;padding:14px 18px;margin-bottom:18px;max-width:80ch}
+.tip b{display:block;margin-bottom:4px;color:var(--green)}
 .vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .vr{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .vr b{display:block;font:20px "Bree Serif",serif}
@@ -197,16 +223,35 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script>
 {
 const L=[
- {id:"agurrak",fr:"Salutations",eu:"Agurrak",w:[["Kaixo","Bonjour / Salut"],["Egun on","Bonjour (le matin)"],["Arratsalde on","Bon après-midi"],["Gabon","Bonsoir / Bonne nuit"],["Agur","Au revoir"],["Gero arte","À plus tard"],["Zer moduz?","Comment ça va ?"],["Ondo","Bien"],["Ongi etorri","Bienvenue"]]},
- {id:"oinarriak",fr:"Mots essentiels",eu:"Oinarriak",w:[["Bai","Oui"],["Ez","Non"],["Mesedez","S'il vous plaît"],["Eskerrik asko","Merci beaucoup"],["Ez horregatik","De rien"],["Barkatu","Pardon / Excusez-moi"],["Ados","D'accord"],["Ez dakit","Je ne sais pas"]]},
- {id:"zenbakiak",fr:"Les nombres",eu:"Zenbakiak",w:[["Bat","1 – un"],["Bi","2 – deux"],["Hiru","3 – trois"],["Lau","4 – quatre"],["Bost","5 – cinq"],["Sei","6 – six"],["Zazpi","7 – sept"],["Zortzi","8 – huit"],["Bederatzi","9 – neuf"],["Hamar","10 – dix"],["Hogei","20 – vingt"],["Ehun","100 – cent"]]},
- {id:"koloreak",fr:"Les couleurs",eu:"Koloreak",w:[["Gorri","Rouge"],["Urdin","Bleu"],["Berde","Vert"],["Hori","Jaune"],["Beltz","Noir"],["Zuri","Blanc"],["Laranja","Orange"],["Arrosa","Rose"],["More","Violet"],["Gris","Gris"]]},
- {id:"familia",fr:"La famille",eu:"Familia",w:[["Ama","La mère"],["Aita","Le père"],["Semea","Le fils"],["Alaba","La fille"],["Amona","La grand-mère"],["Aitona","Le grand-père"],["Anaia","Le frère (d'un homme)"],["Neba","Le frère (d'une femme)"],["Arreba","La sœur (d'un homme)"],["Ahizpa","La sœur (d'une femme)"]]},
- {id:"janaria",fr:"Nourriture et boissons",eu:"Janaria eta edaria",w:[["Ura","L'eau"],["Ogia","Le pain"],["Esnea","Le lait"],["Gazta","Le fromage"],["Sagarra","La pomme"],["Arraina","Le poisson"],["Haragia","La viande"],["Arrautza","L'œuf"],["Kafea","Le café"],["Ardoa","Le vin"]]},
- {id:"egunak",fr:"Les jours",eu:"Asteko egunak",w:[["Astelehena","Lundi"],["Asteartea","Mardi"],["Asteazkena","Mercredi"],["Osteguna","Jeudi"],["Ostirala","Vendredi"],["Larunbata","Samedi"],["Igandea","Dimanche"],["Gaur","Aujourd'hui"],["Bihar","Demain"],["Atzo","Hier"]]},
- {id:"animaliak",fr:"Les animaux",eu:"Animaliak",w:[["Txakurra","Le chien"],["Katua","Le chat"],["Zaldia","Le cheval"],["Behia","La vache"],["Ardia","La brebis"],["Txerria","Le cochon"],["Oiloa","La poule"],["Txoria","L'oiseau"],["Sagua","La souris"]]},
- {id:"esaldiak",fr:"Phrases utiles",eu:"Esaldi erabilgarriak",w:[["Nola duzu izena?","Comment t'appelles-tu ?"],["Nire izena Miren da","Je m'appelle Miren"],["Ez dut ulertzen","Je ne comprends pas"],["Euskaraz ikasten ari naiz","J'apprends le basque"],["Euskaraz badakizu?","Tu parles basque ?"],["Poliki, mesedez","Lentement, s'il te plaît"],["Zenbat da?","Combien ça coûte ?"],["Non dago komuna?","Où sont les toilettes ?"]]}
+ {id:"agurrak",lv:0,fr:"Salutations",eu:"Agurrak",w:[["Kaixo","Bonjour / Salut"],["Egun on","Bonjour (le matin)"],["Arratsalde on","Bon après-midi"],["Gabon","Bonsoir / Bonne nuit"],["Agur","Au revoir"],["Gero arte","À plus tard"],["Bihar arte","À demain"],["Zer moduz?","Comment ça va ?"],["Ondo","Bien"],["Ongi etorri","Bienvenue"]]},
+ {id:"oinarriak",lv:0,fr:"Mots essentiels",eu:"Oinarriak",w:[["Bai","Oui"],["Ez","Non"],["Mesedez","S'il vous plaît"],["Eskerrik asko","Merci beaucoup"],["Ez horregatik","De rien"],["Barkatu","Pardon / Excusez-moi"],["Ados","D'accord"],["Ez dakit","Je ne sais pas"],["Agian","Peut-être"],["Noski","Bien sûr"]]},
+ {id:"koloreak",lv:0,fr:"Les couleurs",eu:"Koloreak",w:[["Gorri","Rouge"],["Urdin","Bleu"],["Berde","Vert"],["Hori","Jaune"],["Beltz","Noir"],["Zuri","Blanc"],["Laranja","Orange"],["Arrosa","Rose"],["More","Violet"],["Gris","Gris"],["Marroi","Marron"]]},
+ {id:"familia",lv:0,fr:"La famille",eu:"Familia",w:[["Ama","La mère"],["Aita","Le père"],["Semea","Le fils"],["Alaba","La fille"],["Amona","La grand-mère"],["Aitona","Le grand-père"],["Anaia","Le frère (d'un homme)"],["Neba","Le frère (d'une femme)"],["Arreba","La sœur (d'un homme)"],["Ahizpa","La sœur (d'une femme)"],["Senarra","Le mari"],["Emaztea","L'épouse"]]},
+ {id:"egunak",lv:0,fr:"Les jours",eu:"Asteko egunak",w:[["Astelehena","Lundi"],["Asteartea","Mardi"],["Asteazkena","Mercredi"],["Osteguna","Jeudi"],["Ostirala","Vendredi"],["Larunbata","Samedi"],["Igandea","Dimanche"],["Gaur","Aujourd'hui"],["Bihar","Demain"],["Atzo","Hier"]]},
+
+ {id:"zenbakiak",lv:1,n:"Les dix premiers nombres sont la base de tout le système : apprenez-les par cœur, tous les autres se construisent avec eux.",fr:"Les nombres de 0 à 10",eu:"Zenbakiak",w:[["Zero","0 – zéro"],["Bat","1 – un"],["Bi","2 – deux"],["Hiru","3 – trois"],["Lau","4 – quatre"],["Bost","5 – cinq"],["Sei","6 – six"],["Zazpi","7 – sept"],["Zortzi","8 – huit"],["Bederatzi","9 – neuf"],["Hamar","10 – dix"]]},
+ {id:"zenb11",lv:1,fr:"Les nombres de 11 à 20",eu:"Hamaikatik hogeira",n:"De 13 à 19, on ajoute « hama- » (dix) devant l'unité : hama + hiru = hamahiru (13). Attention à 11 (hamaika), 18 et 19 (heme-) qui sont irréguliers.",w:[["Hamaika","11 – onze"],["Hamabi","12 – douze"],["Hamahiru","13 – treize"],["Hamalau","14 – quatorze"],["Hamabost","15 – quinze"],["Hamasei","16 – seize"],["Hamazazpi","17 – dix-sept"],["Hemezortzi","18 – dix-huit"],["Hemeretzi","19 – dix-neuf"],["Hogei","20 – vingt"]]},
+ {id:"zenbhamarrekoak",lv:1,fr:"Les dizaines : compter par vingt",eu:"Hogeika zenbatzen",n:"Le basque compte par vingtaines, comme le français dans « quatre-vingts » : 40 = 2 × 20 (berr-ogei), 60 = 3 × 20 (hirur-ogei), 80 = 4 × 20 (laur-ogei). Pour 30, 50, 70 et 90, on ajoute dix avec « -ta » : hogeita hamar = vingt-et-dix (30).",w:[["Hogei","20 – vingt"],["Hogeita hamar","30 – trente"],["Berrogei","40 – quarante"],["Berrogeita hamar","50 – cinquante"],["Hirurogei","60 – soixante"],["Hirurogeita hamar","70 – soixante-dix"],["Laurogei","80 – quatre-vingts"],["Laurogeita hamar","90 – quatre-vingt-dix"],["Ehun","100 – cent"]]},
+ {id:"zenb21",lv:1,fr:"Les nombres de 21 à 99",eu:"Hogeita batetik laurogeita hemeretzira",n:"Recette : la vingtaine + « -ta » + un nombre de 1 à 19. Exemples : 25 = hogeita bost (20 + 5), 57 = berrogeita hamazazpi (40 + 17), 99 = laurogeita hemeretzi (80 + 19).",w:[["Hogeita bat","21 – vingt et un"],["Hogeita bost","25 – vingt-cinq"],["Hogeita hamaika","31 – trente et un"],["Hogeita hemeretzi","39 – trente-neuf"],["Berrogeita bi","42 – quarante-deux"],["Berrogeita hamazazpi","57 – cinquante-sept"],["Hirurogeita lau","64 – soixante-quatre"],["Hirurogeita hamabost","75 – soixante-quinze"],["Laurogeita zortzi","88 – quatre-vingt-huit"],["Laurogeita hemeretzi","99 – quatre-vingt-dix-neuf"]]},
+ {id:"zenb100",lv:1,fr:"Centaines, milliers et millions",eu:"Ehunekoak eta milakoak",n:"Les centaines se forment en collant le chiffre devant « ehun » : bost + ehun = bostehun (500). Entre les centaines et le reste, on met « eta » (et) : ehun eta bat (101), mila eta bostehun (1 500).",w:[["Ehun","100 – cent"],["Ehun eta bat","101 – cent un"],["Berrehun","200 – deux cents"],["Hirurehun","300 – trois cents"],["Laurehun","400 – quatre cents"],["Bostehun","500 – cinq cents"],["Seiehun","600 – six cents"],["Zazpiehun","700 – sept cents"],["Zortziehun","800 – huit cents"],["Bederatziehun","900 – neuf cents"],["Mila","1 000 – mille"],["Bi mila","2 000 – deux mille"],["Milioi bat","1 000 000 – un million"]]},
+ {id:"zenbordinalak",lv:1,fr:"Ordinaux, âge et dates",eu:"Ordinalak eta adina",n:"Pour dire « deuxième, troisième… », on ajoute « -garren » au nombre : bi → bigarrena. Seule exception : « premier » se dit lehenengoa. L'âge se dit avec « urte » (an) : hogeita bost urte ditut = j'ai 25 ans.",w:[["Lehenengoa","Le premier"],["Bigarrena","Le deuxième"],["Hirugarrena","Le troisième"],["Laugarrena","Le quatrième"],["Bosgarrena","Le cinquième"],["Hamargarrena","Le dixième"],["Zenbat?","Combien ?"],["Zenbat urte dituzu?","Quel âge as-tu ?"],["Hogeita bost urte ditut","J'ai 25 ans"],["Bi mila eta hogeita sei","2026 (deux mille vingt-six)"],["Erdia","La moitié"]]},
+
+ {id:"hilabeteak",lv:2,fr:"Les mois",eu:"Hilabeteak",w:[["Urtarrila","Janvier"],["Otsaila","Février"],["Martxoa","Mars"],["Apirila","Avril"],["Maiatza","Mai"],["Ekaina","Juin"],["Uztaila","Juillet"],["Abuztua","Août"],["Iraila","Septembre"],["Urria","Octobre"],["Azaroa","Novembre"],["Abendua","Décembre"]]},
+ {id:"denbora",lv:2,fr:"L'heure et le temps",eu:"Denbora",w:[["Zer ordu da?","Quelle heure est-il ?"],["Ordu bata da","Il est une heure"],["Ordu biak dira","Il est deux heures"],["Orain","Maintenant"],["Goiza","Le matin"],["Eguerdia","Midi"],["Arratsaldea","L'après-midi"],["Gaua","La nuit"],["Astea","La semaine"],["Hilabetea","Le mois"],["Urtea","L'année"]]},
+ {id:"janaria",lv:2,fr:"Nourriture et boissons",eu:"Janaria eta edaria",w:[["Ura","L'eau"],["Ogia","Le pain"],["Esnea","Le lait"],["Gazta","Le fromage"],["Sagarra","La pomme"],["Arraina","Le poisson"],["Haragia","La viande"],["Arrautza","L'œuf"],["Kafea","Le café"],["Ardoa","Le vin"],["Sagardoa","Le cidre"],["Gatza","Le sel"]]},
+ {id:"animaliak",lv:2,fr:"Les animaux",eu:"Animaliak",w:[["Txakurra","Le chien"],["Katua","Le chat"],["Zaldia","Le cheval"],["Behia","La vache"],["Ardia","La brebis"],["Txerria","Le cochon"],["Oiloa","La poule"],["Txoria","L'oiseau"],["Sagua","La souris"],["Otsoa","Le loup"]]},
+ {id:"gorputza",lv:2,fr:"Le corps",eu:"Gorputza",w:[["Burua","La tête"],["Ilea","Les cheveux"],["Begia","L'œil"],["Sudurra","Le nez"],["Ahoa","La bouche"],["Belarria","L'oreille"],["Eskua","La main"],["Besoa","Le bras"],["Hanka","La jambe"],["Oina","Le pied"],["Bihotza","Le cœur"]]},
+ {id:"etxea",lv:2,fr:"La maison",eu:"Etxea",w:[["Etxea","La maison"],["Atea","La porte"],["Leihoa","La fenêtre"],["Sukaldea","La cuisine"],["Logela","La chambre"],["Egongela","Le salon"],["Komuna","Les toilettes"],["Mahaia","La table"],["Aulkia","La chaise"],["Ohea","Le lit"],["Giltza","La clé"]]},
+ {id:"eguraldia",lv:2,fr:"La météo",eu:"Eguraldia",w:[["Eguzkia","Le soleil"],["Euria","La pluie"],["Elurra","La neige"],["Haizea","Le vent"],["Hodeia","Le nuage"],["Euria ari du","Il pleut"],["Elurra ari du","Il neige"],["Bero dago","Il fait chaud"],["Hotz dago","Il fait froid"],["Eguraldi ona","Beau temps"],["Eguraldi txarra","Mauvais temps"]]},
+
+ {id:"esaldiak",lv:3,fr:"Phrases utiles",eu:"Esaldi erabilgarriak",w:[["Nola duzu izena?","Comment t'appelles-tu ?"],["Nire izena Miren da","Je m'appelle Miren"],["Ez dut ulertzen","Je ne comprends pas"],["Euskaraz ikasten ari naiz","J'apprends le basque"],["Euskaraz badakizu?","Tu parles basque ?"],["Poliki, mesedez","Lentement, s'il te plaît"],["Berriro, mesedez","Encore une fois, s'il te plaît"],["Zenbat da?","Combien ça coûte ?"],["Non dago komuna?","Où sont les toilettes ?"]]},
+ {id:"sentimenduak",lv:3,fr:"Sentiments et états",eu:"Sentimenduak",w:[["Pozik nago","Je suis content"],["Triste nago","Je suis triste"],["Nekatuta nago","Je suis fatigué"],["Haserre nago","Je suis fâché"],["Lasai nago","Je suis calme"],["Urduri nago","Je suis nerveux"],["Gose naiz","J'ai faim"],["Egarri naiz","J'ai soif"],["Gaixorik nago","Je suis malade"],["Maite zaitut","Je t'aime"]]},
+ {id:"aditzak",lv:3,fr:"Verbes courants",eu:"Aditzak",w:[["Jan","Manger"],["Edan","Boire"],["Joan","Aller"],["Etorri","Venir"],["Ikusi","Voir"],["Entzun","Écouter"],["Hitz egin","Parler"],["Ikasi","Apprendre"],["Irakurri","Lire"],["Idatzi","Écrire"],["Lo egin","Dormir"],["Lan egin","Travailler"]]},
+ {id:"hiria",lv:3,fr:"En ville",eu:"Hirian",w:[["Kalea","La rue"],["Plaza","La place"],["Denda","Le magasin"],["Merkatua","Le marché"],["Eskola","L'école"],["Ospitalea","L'hôpital"],["Geltokia","La gare"],["Liburutegia","La bibliothèque"],["Eliza","L'église"],["Hondartza","La plage"],["Ezkerrera","À gauche"],["Eskuinera","À droite"],["Zuzen","Tout droit"]]},
+ {id:"jatetxean",lv:3,fr:"Au restaurant",eu:"Jatetxean",w:[["Mahai bat, bi lagunentzat","Une table pour deux"],["Zer gomendatzen duzu?","Que recommandez-vous ?"],["Kafe bat, mesedez","Un café, s'il vous plaît"],["Ura, mesedez","De l'eau, s'il vous plaît"],["On egin!","Bon appétit !"],["Oso goxoa dago","C'est très bon"],["Topa!","Santé !"],["Kontua, mesedez","L'addition, s'il vous plaît"],["Txartelarekin ordain dezaket?","Je peux payer par carte ?"]]},
+ {id:"lanbideak",lv:3,fr:"Les métiers",eu:"Lanbideak",w:[["Irakaslea","L'enseignant"],["Ikaslea","L'élève / l'étudiant"],["Medikua","Le médecin"],["Erizaina","L'infirmier"],["Sukaldaria","Le cuisinier"],["Nekazaria","L'agriculteur"],["Artzaina","Le berger"],["Arrantzalea","Le pêcheur"],["Saltzailea","Le vendeur"],["Idazlea","L'écrivain"]]}
 ];
+const LV=[["Niveau 1","Premiers pas"],["Les nombres","De 0 à un million, en 6 leçons"],["Niveau 2","Vie quotidienne"],["Niveau 3","Communiquer"]];
 const P=[["z","comme « s »","zazpi → sass-pi"],["s","« s » un peu chuinté","bost → bocht (léger)"],["x","comme « ch »","kaixo → kaï-cho"],["tx","comme « tch »","txakurra → tcha-kou-rra"],["tz","comme « ts »","hotz → hots"],["u","comme « ou »","urdin → our-dinn"],["e","comme « é »","egun → é-goun"],["j","« y » (ou « j » espagnol)","jan → yann"],["g","toujours dur","gero → gué-ro"],["h","presque muette","hiru → i-rou"],["r / rr","roulé / fortement roulé","arraina"],["ñ, ll","« gn », « ill »","andereño, ollo"]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -232,8 +277,21 @@ const say=t=>{try{if(!("speechSynthesis" in window))return;speechSynthesis.cance
 const total=L.reduce((s,l)=>s+l.w.length,0);
 const home=()=>{
  $("sLes").textContent=L.length;$("sWords").textContent=total;$("sDone").textContent=Object.keys(done).length;
- $("grid").innerHTML=L.map((l,i)=>`<a class="lc" href="#l-${l.id}"><small>Leçon ${i+1} · ${l.w.length} mots</small><h3>${esc(l.fr)}</h3><em>${esc(l.eu)}</em>${done[l.id]?`<span class="ok">✓ ${done[l.id]}%</span>`:""}</a>`).join("");
+ $("grid").innerHTML=LV.map((v,n)=>{const ls=L.filter(l=>l.lv===n);const d=ls.filter(l=>done[l.id]).length;
+  return `<div class="lvh"><h3>${v[0]} · ${v[1]}</h3><span>${d} / ${ls.length} réussies</span></div><div class="grid">${ls.map(l=>{const i=L.indexOf(l);return `<a class="lc" href="#l-${l.id}"><small>Leçon ${i+1} · ${l.w.length} mots</small><h3>${esc(l.fr)}</h3><em>${esc(l.eu)}</em>${done[l.id]?`<span class="ok">✓ ${done[l.id]}%</span>`:""}</a>`}).join("")}</div>`}).join("");
 };
+/* lexique */
+const ALL=L.flatMap(l=>l.w.map(w=>({eu:w[0],fr:w[1],l})));
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const lex=()=>{
+ const q=norm($("q").value.trim());
+ const r=q?ALL.filter(x=>norm(x.eu+" "+x.fr).includes(q)):ALL;
+ $("lxn").textContent=q?`${r.length} résultat${r.length>1?"s":""}`:`${ALL.length} mots et phrases`;
+ $("lxl").innerHTML=r.map(x=>`<div class="vr"><button class="play" data-e="${esc(x.eu)}" aria-label="Écouter ${esc(x.eu)}">${PLAY}</button><div><b>${esc(x.eu)}</b><span>${esc(x.fr)}</span><small><a href="#l-${x.l.id}" style="color:inherit">${esc(x.l.fr)}</a></small></div></div>`).join("")||`<p style="color:var(--mute)">Aucun mot trouvé. Essayez un autre mot.</p>`;
+};
+$("q").addEventListener("input",lex);
+$("lxl").addEventListener("click",e=>{const b=e.target.closest("[data-e]");if(b)say(b.dataset.e)});
+lex();
 $("pg").innerHTML=P.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span><i>${esc(p[2])}</i></div>`).join("");
 
 /* leçon */
@@ -243,7 +301,7 @@ const showTab=t=>{tab=t;for(const b of $("tabs").children)b.setAttribute("aria-s
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)showTab(b.dataset.t)});
 
 function vocab(){
- pane().innerHTML=`<div class="vl">${cur.w.map((w,i)=>`<div class="vr"><button class="play" data-say="${i}" aria-label="Écouter ${esc(w[0])}">${PLAY}</button><div><b>${esc(w[0])}</b><span>${esc(w[1])}</span></div></div>`).join("")}</div>`;
+ pane().innerHTML=(cur.n?`<div class="tip"><b>Comment ça marche</b>${esc(cur.n)}</div>`:"")+`<div class="vl">${cur.w.map((w,i)=>`<div class="vr"><button class="play" data-say="${i}" aria-label="Écouter ${esc(w[0])}">${PLAY}</button><div><b>${esc(w[0])}</b><span>${esc(w[1])}</span></div></div>`).join("")}</div>`;
 }
 let fi=0,deck=[];
 function cards(){deck=[...cur.w];fi=0;drawCard()}
@@ -305,7 +363,7 @@ const route=()=>{
   $("lt").textContent=l.fr;$("ls").textContent=`${l.eu} · Leçon ${L.indexOf(l)+1} · ${l.w.length} mots`;$("voice").textContent=voiceNote;
   showTab("vocab");window.scrollTo(0,0)}
  else{$("lesson").hidden=true;$("home").hidden=false;home();
-  if(h==="prononciation")$("prononciation").scrollIntoView();else if(!h)window.scrollTo(0,0)}
+  const t=h&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
 };
 addEventListener("hashchange",route);route();
 }
