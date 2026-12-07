@@ -3,226 +3,266 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mintza – apprendre le basque</title>
+<title>DOLPHIX2.0 – apprendre les langues</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: accueillant, clair, un peu de caractère; une école de village plutôt qu'une appli criarde
-   IDEA: le baserri (ferme basque) blanc aux volets rouges dans les collines vertes
-   PICTURE: scène de collines et de ferme en en-tête; ensuite l'outil d'apprentissage lui-même
-   COLOUR and TYPE: blanc chaulé, rouge volet #c8291c, vert prairie #1f7a43, encre #1b1d1c; Bree Serif + Inter
-   LAYOUT: bandeau, grille de leçons, vue leçon à onglets, guide de prononciation, pied de page */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#131715);--card:light-dark(#ffffff,#1c221f);--ink:light-dark(#1b1d1c,#ecefe9);--mute:light-dark(#5d635f,#a3aba5);--line:light-dark(#e4e1da,#2e3631);--red:light-dark(#c8291c,#ef5a49);--green:light-dark(#1f7a43,#4fbf7c);--soft:light-dark(#eef5ef,#1a2a20)}
+/* VOICE: net, moderne, encourageant; une appli soignée plutôt qu'un manuel
+   IDEA: la bulle de dialogue, chaque langue a sa couleur et sa voix
+   PICTURE: un nuage de bulles « Kaixo ! », « Ciao ! » en accueil; puis l'outil lui-même
+   COLOUR and TYPE: blanc franc, encre presque noire, vert basque, rouge tomate italien; Plus Jakarta Sans 400 à 800
+   LAYOUT: accueil (bulles, langues, méthode), page de langue à bandeau coloré, leçon à onglets */
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#0e1014);--surf:light-dark(#f0f1f4,#161920);--card:light-dark(#ffffff,#1a1d25);--ink:light-dark(#111216,#f2f3f6);--mute:light-dark(#5c606b,#9ca2ae);--line:light-dark(#e4e5ea,#292d37);--lc:#111216;--lct:light-dark(#111216,#f2f3f6);--ok:light-dark(#0f8a5f,#4fd19b);--bad:light-dark(#d23a1f,#ff7a5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Bree Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none;color:inherit}
-.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.02em}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lct);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;text-decoration:none;color:inherit;white-space:nowrap}
+.btn.p{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.w{background:#fff;border-color:#fff;color:#111216}
+.btn.g{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding-block:14px}
-.brand{font:22px "Bree Serif",serif;text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;margin-right:auto}
-.nav a.l{color:var(--mute);text-decoration:none;font-weight:500;padding:8px 2px}
-.nav a.l:hover{color:var(--ink)}
+.nav{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;padding-block:14px;position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.navbar{border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand i{width:32px;height:32px;border-radius:10px 10px 10px 3px;background:var(--ink);display:grid;place-items:center}
+.nav a.l{color:var(--mute);text-decoration:none;font-weight:600;padding:8px 12px;border-radius:999px;display:flex;align-items:center;gap:8px}
+.nav a.l:hover,.nav a.l.on{color:var(--ink);background:var(--surf)}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
 </style>
-<header class="wrap nav">
-  <a class="brand" href="#"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><g fill="#c8291c"><path d="M15 15C15 7 9 3 15 3s0 4 0 12"/><path d="M15 15c8 0 12-6 12 0s-4 0-12 0"/><path d="M15 15c0 8 6 12 0 12s0-4 0-12"/><path d="M15 15C7 15 3 9 3 15s4 0 12 0"/></g></svg>Mintza</a>
-  <a class="l" href="#">Leçons</a>
-  <a class="l" href="#lexique">Lexique</a>
-  <a class="l" href="#prononciation">Prononciation</a>
-</header>
+<div class="navbar"><header class="wrap nav">
+  <a class="brand" href="#"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M3 8h7M3 12h9" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/></svg></i>DOLPHIX2.0</a>
+  <a class="l" href="#eu" data-nav="eu"><span class="dot" style="background:#0f8a5f"></span>Basque</a>
+  <a class="l" href="#it" data-nav="it"><span class="dot" style="background:#e2462b"></span>Italien</a>
+</header></div>
 
+<!-- ACCUEIL -->
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(20px,4vw,48px)}
-.hero h1{font-size:clamp(34px,5vw,52px);margin-bottom:14px}
-.hero h1 span{display:block;color:var(--mute);font-size:.5em;margin-top:10px;font-family:Inter,sans-serif;font-weight:500}
-.hero p{margin:0 0 22px;max-width:52ch;color:var(--mute)}
-.stat{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
-.stat b{display:block;font:28px "Bree Serif",serif}
-.stat small{color:var(--mute);font-size:14px}
-.scene{width:100%;aspect-ratio:16/11;border-radius:22px;display:block}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.scene{order:-1;aspect-ratio:16/9}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,72px)}
+.hero h1{font-size:clamp(38px,5.6vw,64px);margin-bottom:18px}
+.hero p{font-size:18px;color:var(--mute);margin:0 0 26px;max-width:46ch}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.nums{display:flex;gap:32px;flex-wrap:wrap;margin-top:30px}
+.nums b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.nums small{color:var(--mute);font-size:14px}
+.cloud{position:relative;min-height:400px}
+.bub{position:absolute;padding:16px 24px;border-radius:28px 28px 28px 6px;font-weight:800;letter-spacing:-.02em;box-shadow:0 20px 40px -24px rgba(0,0,0,.45);animation:fl 6s ease-in-out infinite;white-space:nowrap}
+.bub small{display:block;font-size:13px;font-weight:600;opacity:.8;letter-spacing:0}
+.bub.r{border-radius:28px 28px 6px 28px}
+@keyframes fl{50%{transform:translateY(-8px)}}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.cloud{order:-1;min-height:330px}.bub.b3{font-size:19px!important;top:auto!important;bottom:6%;left:0!important}.bub.b4{font-size:19px!important;right:0!important;bottom:auto!important;top:62%}}
 </style>
-<section id="home">
+<section id="vHome">
 <div class="wrap hero">
   <div>
-    <h1>Apprenez le basque, une leçon à la fois<span>Ikasi euskara, pausoz pauso</span></h1>
-    <p>Des leçons courtes par thème : écoutez les mots, révisez avec les cartes mémoire, jouez à associer, puis validez avec un quiz. Gratuit, sans inscription.</p>
-    <a class="btn p" href="#l-agurrak">Commencer la leçon 1</a>
-    <div class="stat"><div><b id="sLes">0</b><small>leçons</small></div><div><b id="sWords">0</b><small>mots et phrases</small></div><div><b id="sDone">0</b><small>leçons réussies</small></div></div>
+    <h1>Apprenez une nouvelle langue, une leçon à la fois.</h1>
+    <p>Des leçons courtes par thème : écoutez, révisez avec des cartes mémoire, jouez à associer les mots, puis validez avec un quiz. Gratuit et sans inscription.</p>
+    <div class="cta"><a class="btn p" href="#langues">Choisir une langue</a><a class="btn" href="#methode">Comment ça marche</a></div>
+    <div class="nums"><div><b id="hL"></b><small>langues</small></div><div><b id="hLs"></b><small>leçons</small></div><div><b id="hW"></b><small>mots et phrases</small></div></div>
   </div>
-  <svg class="scene" viewBox="0 0 640 440" role="img" aria-label="Ferme basque blanche aux volets rouges dans des collines vertes">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0ef"/><stop offset="1" stop-color="#eef6f1"/></linearGradient>
-      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa06a"/><stop offset="1" stop-color="#2f7a46"/></linearGradient>
-      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8f55"/><stop offset="1" stop-color="#1e6237"/></linearGradient>
-    </defs>
-    <rect width="640" height="440" fill="url(#sky)"/>
-    <circle cx="520" cy="86" r="40" fill="#fff6d6"/>
-    <path d="M0 230 L90 140 L150 190 L240 100 L330 185 L400 130 L500 210 L560 160 L640 220 V440 H0Z" fill="#8fb3a3" opacity=".55"/>
-    <path d="M0 270 Q120 200 250 250 T520 230 T640 250 V440 H0Z" fill="url(#h1)"/>
-    <g transform="translate(300 178)">
-      <path d="M-8 92 L150 92 L150 176 L-8 176Z" fill="#000" opacity=".12" transform="translate(10 8)"/>
-      <rect x="0" y="80" width="200" height="100" fill="#fbfaf5"/>
-      <rect x="150" y="80" width="50" height="100" fill="#e9e4d8"/>
-      <path d="M-14 86 L100 18 L214 86 Z" fill="#b3402e"/><path d="M100 18 L214 86 L200 86 L100 28Z" fill="#8f2f22"/>
-      <rect x="82" y="118" width="36" height="62" rx="18" fill="#7a3b22"/>
-      <g fill="#c8291c"><rect x="20" y="104" width="12" height="28"/><rect x="50" y="104" width="12" height="28"/><rect x="138" y="104" width="12" height="28"/><rect x="168" y="104" width="12" height="28"/></g>
-      <g fill="#355b6b"><rect x="32" y="104" width="18" height="28"/><rect x="150" y="104" width="18" height="28"/></g>
-      <path d="M0 100 H200" stroke="#7a3b22" stroke-width="5"/><path d="M60 80 V100 M140 80 V100" stroke="#7a3b22" stroke-width="5"/>
-    </g>
-    <path d="M0 330 Q160 270 330 320 T640 300 V440 H0Z" fill="url(#h2)"/>
-    <g fill="#fff"><ellipse cx="120" cy="350" rx="18" ry="11"/><ellipse cx="160" cy="364" rx="16" ry="10"/><ellipse cx="96" cy="372" rx="15" ry="9"/></g>
-    <g fill="#2b2b2b"><circle cx="136" cy="347" r="5"/><circle cx="174" cy="361" r="5"/><circle cx="110" cy="369" r="4"/></g>
-    <g fill="#174d2b"><path d="M560 350 l18-60 18 60z"/><path d="M590 345 l14-46 14 46z"/><rect x="575" y="350" width="6" height="14"/></g>
-  </svg>
+  <div class="cloud" aria-hidden="true">
+    <div class="bub" style="left:4%;top:8%;background:#0f8a5f;color:#fff;font-size:clamp(34px,4.6vw,52px)">Kaixo !<small>Basque · Bonjour</small></div>
+    <div class="bub r" style="right:2%;top:30%;background:#e2462b;color:#fff;font-size:clamp(34px,4.6vw,52px);animation-delay:-2s">Ciao !<small>Italien · Salut</small></div>
+    <div class="bub b3" style="left:10%;top:56%;background:var(--card);border:1px solid var(--line);font-size:26px;animation-delay:-4s">Eskerrik asko<small>Merci beaucoup</small></div>
+    <div class="bub r b4" style="right:8%;bottom:4%;background:var(--ink);color:var(--bg);font-size:24px;animation-delay:-1s">Grazie mille<small>Merci beaucoup</small></div>
+  </div>
 </div>
 
 <style>
-.lessons{padding-block:clamp(24px,4vw,56px)}
-.lessons h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
-.lessons>p{margin:0 0 22px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.lc{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s;position:relative}
-.lc:hover{transform:translateY(-2px);border-color:var(--green)}
-.lc small{color:var(--mute);font-size:13px}
-.lc h3{font-size:21px}
-.lc em{font-style:normal;color:var(--red);font-weight:600}
-.lc .ok{position:absolute;top:14px;right:14px;font-size:13px;font-weight:600;color:var(--green)}
+.langs{padding-block:clamp(24px,4vw,56px)}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.sh h2{font-size:clamp(28px,3.6vw,40px)}
+.sh p{margin:0;color:var(--mute)}
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.lcd{position:relative;overflow:hidden;border-radius:26px;padding:28px;color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:300px;transition:transform .2s}
+.lcd:hover{transform:translateY(-3px)}
+.lcd .wm{position:absolute;right:-10px;bottom:-26px;font-size:120px;font-weight:800;letter-spacing:-.05em;opacity:.14;line-height:1;pointer-events:none}
+.lcd small{font-weight:600;opacity:.85}
+.lcd h3{font-size:clamp(40px,5vw,56px)}
+.lcd p{margin:0;opacity:.9}
+.lcd .pb{height:8px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden;margin:auto 0 12px;max-width:340px}
+.lcd .pb i{display:block;height:100%;background:#fff;border-radius:9px}
+.lcd .btn{align-self:flex-start}
+.soon{border:2px dashed var(--line);border-radius:26px;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:8px;color:var(--mute);min-height:300px}
+.soon b{color:var(--ink);font-size:22px}
 </style>
-<div class="wrap lessons">
-  <h2>Leçons</h2>
-  <p>Chaque leçon prend 5 à 10 minutes. Votre progression est enregistrée dans ce navigateur.</p>
-  <div id="grid"></div>
+<div class="wrap langs" id="langues">
+  <div class="sh"><h2>Choisissez votre langue</h2><p>Votre progression est enregistrée dans ce navigateur.</p></div>
+  <div class="lg" id="lgrid"></div>
 </div>
 
 <style>
-.lvh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 14px}
-.lvh:first-child{margin-top:0}
-.lvh h3{font-size:24px}
-.lvh span{color:var(--mute);font-size:14px}
-.lex{padding-block:clamp(24px,4vw,56px)}
-.lex h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
-.lex>p{margin:0 0 16px;color:var(--mute)}
-.lex input{width:100%;max-width:520px;font-size:16px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.lxn{color:var(--mute);font-size:14px;margin:10px 0 14px}
-.lxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;max-height:560px;overflow-y:auto;padding-right:4px}
-.lxl .vr{padding:8px 12px}
-.lxl .vr b{font-size:18px}
-.lxl .play{width:40px;height:40px}
+.meth{background:var(--surf);padding-block:clamp(32px,5vw,72px);margin-top:20px}
+.mg4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.mc{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line)}
+.mc svg{width:44px;height:44px;margin-bottom:14px}
+.mc h3{font-size:20px;margin-bottom:6px}
+.mc p{margin:0;color:var(--mute);font-size:15px}
 </style>
-<div class="wrap lex" id="lexique">
-  <h2>Lexique</h2>
-  <p>Tous les mots et phrases du site. Cherchez en français ou en basque.</p>
-  <input id="q" type="search" placeholder="Ex. : maison, euria, merci…" aria-label="Rechercher dans le lexique">
-  <p class="lxn" id="lxn"></p>
-  <div class="lxl" id="lxl"></div>
-</div>
-
-<style>
-.pron{background:var(--soft);padding-block:clamp(28px,4vw,56px);margin-top:20px}
-.pron h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
-.pron>div>p{margin:0 0 20px;color:var(--mute);max-width:70ch}
-.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.pg div{background:var(--card);border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
-.pg b{font:24px "Bree Serif",serif;color:var(--red);margin-right:8px}
-.pg span{color:var(--mute);font-size:14px}
-.pg i{display:block;font-style:normal;font-size:14px;margin-top:4px}
-</style>
-<section class="pron" id="prononciation"><div class="wrap">
-  <h2>Prononciation : l'essentiel</h2>
-  <p>Le basque se lit presque comme il s'écrit. Toutes les lettres se prononcent, et l'accent tonique est léger. Voici ce qui change pour un francophone.</p>
-  <div class="pg" id="pg"></div>
+<section class="meth" id="methode"><div class="wrap">
+  <div class="sh"><h2>Quatre étapes par leçon</h2><p>5 à 10 minutes suffisent.</p></div>
+  <div class="mg4">
+    <div class="mc"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#0f8a5f"/><path d="M15 18v8h5l6 5V13l-6 5z" fill="#fff"/><path d="M30 17a7 7 0 0 1 0 10" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><h3>1. Écouter</h3><p>Chaque mot avec sa traduction et sa prononciation.</p></div>
+    <div class="mc"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#e2462b"/><rect x="12" y="13" width="16" height="20" rx="3" fill="#fff" opacity=".6"/><rect x="16" y="11" width="16" height="20" rx="3" fill="#fff"/></svg><h3>2. Mémoriser</h3><p>Des cartes à retourner pour réviser à votre rythme.</p></div>
+    <div class="mc"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#2f5bd3"/><rect x="10" y="14" width="10" height="7" rx="2" fill="#fff"/><rect x="24" y="23" width="10" height="7" rx="2" fill="#fff"/><path d="M20 17.5h3a1 1 0 0 1 1 1v8" stroke="#fff" stroke-width="2" fill="none"/></svg><h3>3. Associer</h3><p>Un jeu rapide pour relier chaque mot à son sens.</p></div>
+    <div class="mc"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="13" fill="#111216"/><path d="M14 23l5 5 11-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>4. Valider</h3><p>Un quiz : 80 % de bonnes réponses et la leçon est réussie.</p></div>
+  </div>
 </div></section>
 </section>
 
+<!-- PAGE LANGUE -->
 <style>
-.lv{padding-block:clamp(16px,3vw,36px)}
-.back{color:var(--mute);text-decoration:none;font-weight:500;display:inline-block;padding:8px 0}
-.lh{display:flex;align-items:end;gap:12px 24px;flex-wrap:wrap;margin:8px 0 18px}
-.lh h1{font-size:clamp(30px,4.4vw,46px)}
-.lh p{margin:0;color:var(--mute)}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:22px}
-.tabs button{border:0;background:none;padding:12px 16px;min-height:44px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
-.voice{font-size:13px;color:var(--mute);margin:-8px 0 18px}
-.play{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
-.play:hover{border-color:var(--green)}
-.play svg{width:16px;height:16px;fill:var(--green)}
+.band{background:var(--lc);color:#fff;position:relative;overflow:hidden}
+.band .wm{position:absolute;right:-2vw;bottom:-0.2em;font-size:clamp(120px,20vw,260px);font-weight:800;letter-spacing:-.05em;opacity:.12;line-height:.8;pointer-events:none;white-space:nowrap}
+.bandin{position:relative;padding-block:clamp(28px,5vw,64px)}
+.crumb{color:#fff;opacity:.85;text-decoration:none;font-weight:600;display:inline-block;padding:6px 0;margin-bottom:12px}
+.band h1{font-size:clamp(48px,8vw,92px);letter-spacing:-.04em}
+.band .sub{font-size:20px;font-weight:600;opacity:.9;margin:6px 0 18px}
+.band .desc{max-width:56ch;opacity:.92;margin:0 0 22px}
+.bstats{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:22px}
+.bstats b{display:block;font-size:28px;font-weight:800}
+.bstats small{opacity:.85;font-size:14px}
+.bact{display:flex;gap:10px;flex-wrap:wrap}
+.lvls{padding-block:clamp(28px,4vw,56px)}
+.lvh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:36px 0 14px}
+.lvh:first-child{margin-top:0}
+.lvh h2{font-size:26px}
+.lvh span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.lc{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s;position:relative}
+.lc:hover{transform:translateY(-2px);border-color:var(--lct)}
+.lc .no{width:34px;height:34px;border-radius:10px;background:var(--surf);display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:8px}
+.lc.done .no{background:var(--lc);color:#fff}
+.lc h3{font-size:19px;letter-spacing:-.01em}
+.lc em{font-style:normal;color:var(--lct);font-weight:600;font-size:15px}
+.lc small{color:var(--mute);font-size:13px;margin-top:4px}
+.lc .ok{position:absolute;top:18px;right:18px;font-size:13px;font-weight:700;color:var(--lct)}
 </style>
-<section id="lesson" class="wrap lv" hidden>
-  <a class="back" href="#">← Toutes les leçons</a>
-  <div class="lh"><h1 id="lt"></h1><p id="ls"></p></div>
-  <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-t="vocab" aria-selected="true">Vocabulaire</button>
-    <button role="tab" data-t="cards" aria-selected="false">Cartes mémoire</button>
-    <button role="tab" data-t="match" aria-selected="false">Associer</button>
-    <button role="tab" data-t="quiz" aria-selected="false">Quiz</button>
+<section id="vLang" hidden>
+  <div class="band"><div class="wm" id="bWm"></div><div class="wrap bandin">
+    <a class="crumb" href="#langues">← Toutes les langues</a>
+    <h1 id="bNat"></h1>
+    <div class="sub" id="bFr"></div>
+    <p class="desc" id="bDesc"></p>
+    <div class="bstats" id="bStats"></div>
+    <div class="bact"><a class="btn w" id="bGo" href="#">Commencer</a><button class="btn g" type="button" data-jump="lexique">Lexique</button><button class="btn g" type="button" data-jump="pron">Prononciation</button></div>
+  </div></div>
+  <div class="wrap lvls" id="levels"></div>
+
+<style>
+.lex{padding-block:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
+.lex input{width:100%;max-width:540px;font-size:16px;min-height:50px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.lxn{color:var(--mute);font-size:14px;margin:12px 0 14px}
+.lxl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;max-height:560px;overflow-y:auto;padding-right:4px}
+.pron{background:var(--surf);padding-block:clamp(28px,4vw,56px)}
+.pron .intro{margin:0 0 20px;color:var(--mute);max-width:70ch}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pg div{background:var(--card);border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+.pg b{display:block;font-size:22px;font-weight:800;color:var(--lct)}
+.pg span{color:var(--ink);font-size:15px}
+.pg i{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:4px}
+</style>
+  <div class="wrap lex" id="lexique">
+    <div class="sh"><h2>Lexique</h2><p>Cherchez en français ou dans la langue apprise.</p></div>
+    <input id="q" type="search" aria-label="Rechercher dans le lexique">
+    <p class="lxn" id="lxn"></p>
+    <div class="lxl" id="lxl"></div>
   </div>
-  <p class="voice" id="voice"></p>
-  <div id="pane"></div>
+  <section class="pron" id="pron"><div class="wrap">
+    <div class="sh"><h2>Prononciation : l'essentiel</h2></div>
+    <p class="intro" id="pIntro"></p>
+    <div class="pg" id="pg"></div>
+  </div></section>
+</section>
+
+<!-- LEÇON -->
+<style>
+.lhd{background:var(--lc);color:#fff}
+.lhd .wrap{padding-block:clamp(20px,3vw,36px)}
+.lhd h1{font-size:clamp(32px,5vw,52px)}
+.lhd p{margin:6px 0 0;opacity:.9;font-weight:600}
+.lbody{padding-block:22px 56px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;background:var(--surf);padding:6px;border-radius:999px;width:fit-content;max-width:100%}
+.tabs button{flex:1 0 auto;border:0;background:none;padding:8px 18px;min-height:42px;font-weight:700;color:var(--mute);border-radius:999px}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -3px rgba(0,0,0,.25)}
+.voice{font-size:13px;color:var(--mute);margin:0 0 18px}
+.play{width:46px;height:46px;border-radius:50%;border:0;background:var(--lc);display:grid;place-items:center;flex:none}
+.play:hover{filter:brightness(1.1)}
+.play svg{width:16px;height:16px;fill:#fff;margin-left:2px}
+.tip{background:var(--surf);border-radius:16px;padding:16px 20px;margin-bottom:18px;max-width:80ch}
+.tip b{display:block;margin-bottom:4px;color:var(--lct)}
+.vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.vr{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.vr b{display:block;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.vr span{color:var(--mute);font-size:15px}
+.vr small{display:block;font-size:13px;margin-top:2px}
+.vr small a{color:var(--mute)}
+</style>
+<section id="vLesson" hidden>
+  <div class="lhd"><div class="wrap"><a class="crumb" id="lBack" href="#">← </a><h1 id="lt"></h1><p id="ls"></p></div></div>
+  <div class="wrap lbody">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-t="vocab" aria-selected="true">Vocabulaire</button>
+      <button role="tab" data-t="cards" aria-selected="false">Cartes</button>
+      <button role="tab" data-t="match" aria-selected="false">Associer</button>
+      <button role="tab" data-t="quiz" aria-selected="false">Quiz</button>
+    </div>
+    <p class="voice" id="voice"></p>
+    <div id="pane"></div>
+  </div>
 </section>
 
 <style>
-.tip{background:var(--soft);border-left:4px solid var(--green);border-radius:10px;padding:14px 18px;margin-bottom:18px;max-width:80ch}
-.tip b{display:block;margin-bottom:4px;color:var(--green)}
-.vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.vr{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.vr b{display:block;font:20px "Bree Serif",serif}
-.vr span{color:var(--mute);font-size:15px}
-.vr small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
-.fc-wrap{max-width:520px;margin:0 auto;text-align:center}
+.fc-wrap{max-width:540px;margin:0 auto;text-align:center}
 .fc{width:100%;aspect-ratio:3/2;perspective:900px;border:0;background:none;padding:0}
 .fc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
 .fc.f .in{transform:rotateY(180deg)}
-.fc .fa{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;border-radius:18px;backface-visibility:hidden;border:1px solid var(--line);background:var(--card);padding:20px}
-.fc .fa.b{transform:rotateY(180deg);background:var(--green);color:#fff;border-color:var(--green)}
-.fc .fa strong{font:clamp(28px,6vw,42px) "Bree Serif",serif;font-weight:400}
+.fc .fa{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;border-radius:26px;backface-visibility:hidden;border:1px solid var(--line);background:var(--card);padding:20px}
+.fc .fa.b{transform:rotateY(180deg);background:var(--lc);color:#fff;border-color:var(--lc)}
+.fc .fa strong{font-size:clamp(28px,6vw,44px);font-weight:800;letter-spacing:-.02em}
 .fc .fa small{opacity:.75;font-size:14px}
 .fcn{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
 .cnt{color:var(--mute);font-size:14px;min-width:70px}
-.mg{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:0 auto}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:660px;margin:0 auto}
 .mg .col{display:flex;flex-direction:column;gap:10px}
-.mt{min-height:54px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 14px;font-weight:600;text-align:center}
-.mt.eu{font:19px "Bree Serif",serif}
-.mt.sel{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
-.mt.ok{background:var(--soft);border-color:var(--green);color:var(--green);opacity:.7;cursor:default}
+.mt{min-height:56px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:10px 14px;font-weight:600;text-align:center}
+.mt.eu{font-weight:800;font-size:17px}
+.mt.sel{border-color:var(--lct);box-shadow:0 0 0 2px var(--lct) inset}
+.mt.ok{background:var(--surf);border-color:var(--ok);color:var(--ok);opacity:.75;cursor:default}
 .mt.bad{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.msg{text-align:center;margin:18px 0 0;font-weight:600;min-height:1.6em}
-.qz{max-width:600px;margin:0 auto}
-.qbar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:20px}
-.qbar i{display:block;height:100%;background:var(--green);transition:width .3s}
-.qq{text-align:center;margin-bottom:20px}
+.msg{text-align:center;margin:18px 0 0;font-weight:600;min-height:1.6em;color:var(--mute)}
+.qz{max-width:620px;margin:0 auto}
+.qbar{height:8px;background:var(--surf);border-radius:9px;overflow:hidden;margin-bottom:24px}
+.qbar i{display:block;height:100%;background:var(--lc);transition:width .3s;border-radius:9px}
+.qq{text-align:center;margin-bottom:22px}
 .qq small{color:var(--mute);display:block;margin-bottom:6px;font-size:14px}
-.qq strong{font:clamp(26px,5vw,36px) "Bree Serif",serif;font-weight:400}
-.qq .play{margin:10px auto 0;width:64px;height:64px}
+.qq strong{font-size:clamp(26px,5vw,38px);font-weight:800;letter-spacing:-.02em}
+.qq .play{margin:10px auto 0;width:72px;height:72px}
 .qo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.qo button{min-height:58px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;padding:10px}
-.qo button.r{background:var(--green);border-color:var(--green);color:#fff}
-.qo button.w{background:var(--red);border-color:var(--red);color:#fff}
+.qo button{min-height:60px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-weight:700;padding:10px}
+.qo button.r{background:var(--ok);border-color:var(--ok);color:#fff}
+.qo button.w{background:var(--bad);border-color:var(--bad);color:#fff}
 .res{text-align:center;padding:20px 0}
-.res b{display:block;font:56px "Bree Serif",serif;color:var(--green)}
+.res b{display:block;font-size:64px;font-weight:800;color:var(--lct);letter-spacing:-.03em}
+.res h2{font-size:28px}
 .res p{color:var(--mute)}
-@media(max-width:520px){.qo{grid-template-columns:1fr}.vl{grid-template-columns:1fr}}
+@media(max-width:520px){.qo{grid-template-columns:1fr}.vl{grid-template-columns:1fr}.tabs{width:100%;gap:2px}.tabs button{padding:8px 10px;font-size:14px}}
+.foot{border-top:1px solid var(--line);padding-block:24px;color:var(--mute);font-size:14px;display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
 </style>
-
-<style>
-.foot{border-top:1px solid var(--line);margin-top:0;padding-block:22px;color:var(--mute);font-size:14px;display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
-</style>
-<footer class="wrap foot"><span>Mintza · Eskerrik asko! (Merci !)</span><span>Basque unifié (euskara batua). La prononciation audio dépend des voix installées sur votre appareil.</span></footer>
+<footer class="wrap foot"><span><b style="color:var(--ink)">DOLPHIX2.0</b> · Gratuit, sans inscription.</span><span>La prononciation audio utilise les voix installées sur votre appareil.</span></footer>
 
 <script>
 {
-const L=[
+const EU_L=[
  {id:"agurrak",lv:0,fr:"Salutations",eu:"Agurrak",w:[["Kaixo","Bonjour / Salut"],["Egun on","Bonjour (le matin)"],["Arratsalde on","Bon après-midi"],["Gabon","Bonsoir / Bonne nuit"],["Agur","Au revoir"],["Gero arte","À plus tard"],["Bihar arte","À demain"],["Zer moduz?","Comment ça va ?"],["Ondo","Bien"],["Ongi etorri","Bienvenue"]]},
  {id:"oinarriak",lv:0,fr:"Mots essentiels",eu:"Oinarriak",w:[["Bai","Oui"],["Ez","Non"],["Mesedez","S'il vous plaît"],["Eskerrik asko","Merci beaucoup"],["Ez horregatik","De rien"],["Barkatu","Pardon / Excusez-moi"],["Ados","D'accord"],["Ez dakit","Je ne sais pas"],["Agian","Peut-être"],["Noski","Bien sûr"]]},
  {id:"koloreak",lv:0,fr:"Les couleurs",eu:"Koloreak",w:[["Gorri","Rouge"],["Urdin","Bleu"],["Berde","Vert"],["Hori","Jaune"],["Beltz","Noir"],["Zuri","Blanc"],["Laranja","Orange"],["Arrosa","Rose"],["More","Violet"],["Gris","Gris"],["Marroi","Marron"]]},
@@ -251,55 +291,114 @@ const L=[
  {id:"jatetxean",lv:3,fr:"Au restaurant",eu:"Jatetxean",w:[["Mahai bat, bi lagunentzat","Une table pour deux"],["Zer gomendatzen duzu?","Que recommandez-vous ?"],["Kafe bat, mesedez","Un café, s'il vous plaît"],["Ura, mesedez","De l'eau, s'il vous plaît"],["On egin!","Bon appétit !"],["Oso goxoa dago","C'est très bon"],["Topa!","Santé !"],["Kontua, mesedez","L'addition, s'il vous plaît"],["Txartelarekin ordain dezaket?","Je peux payer par carte ?"]]},
  {id:"lanbideak",lv:3,fr:"Les métiers",eu:"Lanbideak",w:[["Irakaslea","L'enseignant"],["Ikaslea","L'élève / l'étudiant"],["Medikua","Le médecin"],["Erizaina","L'infirmier"],["Sukaldaria","Le cuisinier"],["Nekazaria","L'agriculteur"],["Artzaina","Le berger"],["Arrantzalea","Le pêcheur"],["Saltzailea","Le vendeur"],["Idazlea","L'écrivain"]]}
 ];
-const LV=[["Niveau 1","Premiers pas"],["Les nombres","De 0 à un million, en 6 leçons"],["Niveau 2","Vie quotidienne"],["Niveau 3","Communiquer"]];
-const P=[["z","comme « s »","zazpi → sass-pi"],["s","« s » un peu chuinté","bost → bocht (léger)"],["x","comme « ch »","kaixo → kaï-cho"],["tx","comme « tch »","txakurra → tcha-kou-rra"],["tz","comme « ts »","hotz → hots"],["u","comme « ou »","urdin → our-dinn"],["e","comme « é »","egun → é-goun"],["j","« y » (ou « j » espagnol)","jan → yann"],["g","toujours dur","gero → gué-ro"],["h","presque muette","hiru → i-rou"],["r / rr","roulé / fortement roulé","arraina"],["ñ, ll","« gn », « ill »","andereño, ollo"]];
+const EU_P=[["z","comme « s »","zazpi → sass-pi"],["s","« s » un peu chuinté","bost → bocht (léger)"],["x","comme « ch »","kaixo → kaï-cho"],["tx","comme « tch »","txakurra → tcha-kou-rra"],["tz","comme « ts »","hotz → hots"],["u","comme « ou »","urdin → our-dinn"],["e","comme « é »","egun → é-goun"],["j","« y » (ou « j » espagnol)","jan → yann"],["g","toujours dur","gero → gué-ro"],["h","presque muette","hiru → i-rou"],["r / rr","roulé / fortement roulé","arraina"],["ñ, ll","« gn », « ill »","andereño, ollo"]];
+const IT_L=[
+ {id:"saluti",lv:0,fr:"Salutations",eu:"I saluti",w:[["Ciao","Salut / Au revoir"],["Buongiorno","Bonjour"],["Buonasera","Bonsoir"],["Buonanotte","Bonne nuit"],["Arrivederci","Au revoir"],["A presto","À bientôt"],["A domani","À demain"],["Come stai?","Comment vas-tu ?"],["Bene, grazie","Bien, merci"],["Benvenuto","Bienvenue"]]},
+ {id:"essenziali",lv:0,fr:"Mots essentiels",eu:"Le parole essenziali",w:[["Sì","Oui"],["No","Non"],["Per favore","S'il vous plaît"],["Grazie mille","Merci beaucoup"],["Prego","De rien"],["Scusa","Pardon (tutoiement)"],["Mi scusi","Excusez-moi (vouvoiement)"],["Va bene","D'accord"],["Non lo so","Je ne sais pas"],["Forse","Peut-être"],["Certo","Bien sûr"]]},
+ {id:"colori",lv:0,fr:"Les couleurs",eu:"I colori",w:[["Rosso","Rouge"],["Blu","Bleu"],["Verde","Vert"],["Giallo","Jaune"],["Nero","Noir"],["Bianco","Blanc"],["Arancione","Orange"],["Rosa","Rose"],["Viola","Violet"],["Grigio","Gris"],["Marrone","Marron"]]},
+ {id:"famiglia",lv:0,fr:"La famille",eu:"La famiglia",n:"Les noms sont donnés avec leur article : « il » ou « lo » pour le masculin, « la » pour le féminin, « l' » devant une voyelle.",w:[["La madre","La mère"],["Il padre","Le père"],["Il figlio","Le fils"],["La figlia","La fille"],["La nonna","La grand-mère"],["Il nonno","Le grand-père"],["Il fratello","Le frère"],["La sorella","La sœur"],["Il marito","Le mari"],["La moglie","L'épouse"],["Lo zio","L'oncle"],["La zia","La tante"]]},
+ {id:"giorni",lv:0,fr:"Les jours",eu:"I giorni della settimana",w:[["Lunedì","Lundi"],["Martedì","Mardi"],["Mercoledì","Mercredi"],["Giovedì","Jeudi"],["Venerdì","Vendredi"],["Sabato","Samedi"],["Domenica","Dimanche"],["Oggi","Aujourd'hui"],["Domani","Demain"],["Ieri","Hier"]]},
+
+ {id:"numeri",lv:1,fr:"Les nombres de 0 à 10",eu:"Da zero a dieci",n:"Les dix premiers nombres servent à construire tous les autres : apprenez-les par cœur.",w:[["Zero","0 – zéro"],["Uno","1 – un"],["Due","2 – deux"],["Tre","3 – trois"],["Quattro","4 – quatre"],["Cinque","5 – cinq"],["Sei","6 – six"],["Sette","7 – sept"],["Otto","8 – huit"],["Nove","9 – neuf"],["Dieci","10 – dix"]]},
+ {id:"numeri11",lv:1,fr:"Les nombres de 11 à 20",eu:"Da undici a venti",n:"De 11 à 16, le nombre se termine par « -dici » : undici, dodici… À partir de 17, « dici- » passe devant : diciassette (10 + 7), diciotto, diciannove.",w:[["Undici","11 – onze"],["Dodici","12 – douze"],["Tredici","13 – treize"],["Quattordici","14 – quatorze"],["Quindici","15 – quinze"],["Sedici","16 – seize"],["Diciassette","17 – dix-sept"],["Diciotto","18 – dix-huit"],["Diciannove","19 – dix-neuf"],["Venti","20 – vingt"]]},
+ {id:"decine",lv:1,fr:"Les dizaines",eu:"Le decine",n:"Les dizaines se terminent presque toutes par « -anta » : trenta, quaranta, cinquanta… Contrairement au français, 70, 80 et 90 ont un mot simple : settanta, ottanta, novanta.",w:[["Venti","20 – vingt"],["Trenta","30 – trente"],["Quaranta","40 – quarante"],["Cinquanta","50 – cinquante"],["Sessanta","60 – soixante"],["Settanta","70 – soixante-dix"],["Ottanta","80 – quatre-vingts"],["Novanta","90 – quatre-vingt-dix"],["Cento","100 – cent"]]},
+ {id:"numeri21",lv:1,fr:"Les nombres de 21 à 99",eu:"Da ventuno a novantanove",n:"On colle la dizaine et l'unité en un seul mot : quaranta + cinque = quarantacinque. Devant « uno » et « otto », la dizaine perd sa voyelle finale : ventuno, ventotto. « Tre » prend un accent en fin de mot : trentatré.",w:[["Ventuno","21 – vingt et un"],["Ventidue","22 – vingt-deux"],["Ventotto","28 – vingt-huit"],["Trentatré","33 – trente-trois"],["Quarantacinque","45 – quarante-cinq"],["Cinquantasette","57 – cinquante-sept"],["Sessantaquattro","64 – soixante-quatre"],["Settantuno","71 – soixante et onze"],["Ottantotto","88 – quatre-vingt-huit"],["Novantanove","99 – quatre-vingt-dix-neuf"]]},
+ {id:"centinaia",lv:1,fr:"Centaines, milliers et millions",eu:"Centinaia e migliaia",n:"Les centaines se forment en collant le chiffre devant « cento » : cinquecento (500). Attention : « mille » devient « mila » au pluriel, duemila (2 000), et tout s'écrit en un seul mot.",w:[["Cento","100 – cent"],["Centouno","101 – cent un"],["Duecento","200 – deux cents"],["Trecento","300 – trois cents"],["Quattrocento","400 – quatre cents"],["Cinquecento","500 – cinq cents"],["Seicento","600 – six cents"],["Settecento","700 – sept cents"],["Ottocento","800 – huit cents"],["Novecento","900 – neuf cents"],["Mille","1 000 – mille"],["Duemila","2 000 – deux mille"],["Un milione","1 000 000 – un million"]]},
+ {id:"ordinali",lv:1,fr:"Ordinaux, âge et dates",eu:"Ordinali ed età",n:"Les dix premiers ordinaux sont à apprendre : primo, secondo, terzo… Ensuite, on ajoute « -esimo » : undicesimo (11e). L'âge se dit avec « avere » (avoir), comme en français : ho venticinque anni.",w:[["Primo","Premier"],["Secondo","Deuxième"],["Terzo","Troisième"],["Quarto","Quatrième"],["Quinto","Cinquième"],["Decimo","Dixième"],["Quanto?","Combien ?"],["Quanti anni hai?","Quel âge as-tu ?"],["Ho venticinque anni","J'ai 25 ans"],["Duemilaventisei","2026 (deux mille vingt-six)"],["La metà","La moitié"]]},
+
+ {id:"mesi",lv:2,fr:"Les mois",eu:"I mesi",w:[["Gennaio","Janvier"],["Febbraio","Février"],["Marzo","Mars"],["Aprile","Avril"],["Maggio","Mai"],["Giugno","Juin"],["Luglio","Juillet"],["Agosto","Août"],["Settembre","Septembre"],["Ottobre","Octobre"],["Novembre","Novembre"],["Dicembre","Décembre"]]},
+ {id:"ora",lv:2,fr:"L'heure et le temps",eu:"L'ora e il tempo",w:[["Che ore sono?","Quelle heure est-il ?"],["È l'una","Il est une heure"],["Sono le due","Il est deux heures"],["Adesso","Maintenant"],["La mattina","Le matin"],["Mezzogiorno","Midi"],["Il pomeriggio","L'après-midi"],["La sera","Le soir"],["La notte","La nuit"],["La settimana","La semaine"],["Il mese","Le mois"],["L'anno","L'année"]]},
+ {id:"cibo",lv:2,fr:"Nourriture et boissons",eu:"Il cibo e le bevande",w:[["L'acqua","L'eau"],["Il pane","Le pain"],["Il latte","Le lait"],["Il formaggio","Le fromage"],["La mela","La pomme"],["Il pesce","Le poisson"],["La carne","La viande"],["L'uovo","L'œuf"],["Il caffè","Le café"],["Il vino","Le vin"],["Il sale","Le sel"],["La pasta","Les pâtes"]]},
+ {id:"animali",lv:2,fr:"Les animaux",eu:"Gli animali",w:[["Il cane","Le chien"],["Il gatto","Le chat"],["Il cavallo","Le cheval"],["La mucca","La vache"],["La pecora","La brebis"],["Il maiale","Le cochon"],["La gallina","La poule"],["L'uccello","L'oiseau"],["Il topo","La souris"],["Il lupo","Le loup"]]},
+ {id:"corpo",lv:2,fr:"Le corps",eu:"Il corpo",w:[["La testa","La tête"],["I capelli","Les cheveux"],["L'occhio","L'œil"],["Il naso","Le nez"],["La bocca","La bouche"],["L'orecchio","L'oreille"],["La mano","La main"],["Il braccio","Le bras"],["La gamba","La jambe"],["Il piede","Le pied"],["Il cuore","Le cœur"]]},
+ {id:"casa",lv:2,fr:"La maison",eu:"La casa",w:[["La casa","La maison"],["La porta","La porte"],["La finestra","La fenêtre"],["La cucina","La cuisine"],["La camera da letto","La chambre"],["Il soggiorno","Le salon"],["Il bagno","La salle de bain"],["Il tavolo","La table"],["La sedia","La chaise"],["Il letto","Le lit"],["La chiave","La clé"]]},
+ {id:"meteo",lv:2,fr:"La météo",eu:"Il tempo",w:[["Il sole","Le soleil"],["La pioggia","La pluie"],["La neve","La neige"],["Il vento","Le vent"],["La nuvola","Le nuage"],["Piove","Il pleut"],["Nevica","Il neige"],["Fa caldo","Il fait chaud"],["Fa freddo","Il fait froid"],["Bel tempo","Beau temps"],["Brutto tempo","Mauvais temps"]]},
+ {id:"vestiti",lv:2,fr:"Les vêtements",eu:"I vestiti",w:[["La maglietta","Le t-shirt"],["La camicia","La chemise"],["I pantaloni","Le pantalon"],["La gonna","La jupe"],["Il vestito","La robe"],["La giacca","La veste"],["Il cappotto","Le manteau"],["Il cappello","Le chapeau"],["Le scarpe","Les chaussures"],["I calzini","Les chaussettes"]]},
+
+ {id:"frasi",lv:3,fr:"Phrases utiles",eu:"Frasi utili",w:[["Come ti chiami?","Comment t'appelles-tu ?"],["Mi chiamo Giulia","Je m'appelle Giulia"],["Piacere!","Enchanté !"],["Non capisco","Je ne comprends pas"],["Sto imparando l'italiano","J'apprends l'italien"],["Parli italiano?","Tu parles italien ?"],["Più piano, per favore","Plus lentement, s'il te plaît"],["Puoi ripetere, per favore?","Tu peux répéter, s'il te plaît ?"],["Quanto costa?","Combien ça coûte ?"],["Dov'è il bagno?","Où sont les toilettes ?"]]},
+ {id:"sentimenti",lv:3,fr:"Sentiments et états",eu:"I sentimenti",n:"Les adjectifs s'accordent : « contento » au masculin, « contenta » au féminin. La faim et la soif se disent avec « avere » : ho fame (j'ai faim).",w:[["Sono contento","Je suis content"],["Sono triste","Je suis triste"],["Sono stanco","Je suis fatigué"],["Sono arrabbiato","Je suis fâché"],["Sono tranquillo","Je suis calme"],["Sono nervoso","Je suis nerveux"],["Ho fame","J'ai faim"],["Ho sete","J'ai soif"],["Sono malato","Je suis malade"],["Ti voglio bene","Je t'aime (famille, amis)"],["Ti amo","Je t'aime (amoureux)"]]},
+ {id:"verbi",lv:3,fr:"Verbes courants",eu:"I verbi",n:"Les verbes italiens se terminent en -are, -ere ou -ire, comme les groupes en français.",w:[["Mangiare","Manger"],["Bere","Boire"],["Andare","Aller"],["Venire","Venir"],["Vedere","Voir"],["Ascoltare","Écouter"],["Parlare","Parler"],["Imparare","Apprendre"],["Leggere","Lire"],["Scrivere","Écrire"],["Dormire","Dormir"],["Lavorare","Travailler"]]},
+ {id:"citta",lv:3,fr:"En ville",eu:"In città",w:[["La strada","La rue"],["La piazza","La place"],["Il negozio","Le magasin"],["Il mercato","Le marché"],["La scuola","L'école"],["L'ospedale","L'hôpital"],["La stazione","La gare"],["La biblioteca","La bibliothèque"],["La chiesa","L'église"],["La spiaggia","La plage"],["A sinistra","À gauche"],["A destra","À droite"],["Sempre dritto","Tout droit"]]},
+ {id:"ristorante",lv:3,fr:"Au restaurant",eu:"Al ristorante",w:[["Un tavolo per due","Une table pour deux"],["Cosa mi consiglia?","Que me conseillez-vous ?"],["Un caffè, per favore","Un café, s'il vous plaît"],["Dell'acqua, per favore","De l'eau, s'il vous plaît"],["Buon appetito!","Bon appétit !"],["È buonissimo","C'est délicieux"],["Cin cin!","Santé !"],["Il conto, per favore","L'addition, s'il vous plaît"],["Posso pagare con la carta?","Je peux payer par carte ?"]]},
+ {id:"lavoro",lv:3,fr:"Les métiers",eu:"I mestieri",w:[["L'insegnante","L'enseignant"],["Lo studente","L'étudiant"],["Il medico","Le médecin"],["L'infermiere","L'infirmier"],["Il cuoco","Le cuisinier"],["Il cameriere","Le serveur"],["Il contadino","L'agriculteur"],["Il commesso","Le vendeur"],["L'avvocato","L'avocat"],["Lo scrittore","L'écrivain"]]},
+ {id:"viaggio",lv:3,fr:"En voyage",eu:"In viaggio",w:[["Il treno","Le train"],["L'aereo","L'avion"],["L'autobus","Le bus"],["Il biglietto","Le billet"],["La valigia","La valise"],["Il passaporto","Le passeport"],["L'albergo","L'hôtel"],["Andata e ritorno","Aller-retour"],["Ho una prenotazione","J'ai une réservation"],["A che ora parte il treno?","À quelle heure part le train ?"]]}
+];
+const IT_P=[["c + e/i","comme « tch »","ciao → tchao"],["ch","comme « k »","che → ké"],["g + e/i","comme « dj »","giorno → djorno"],["gh","« g » dur","spaghetti"],["gli","comme « ill »","famiglia → fa-mi-lia"],["gn","comme « gn »","bagno → ba-gno"],["sc + e/i","comme « ch »","pesce → pé-ché"],["z","« ts » ou « dz »","pizza → pit-tsa"],["u","comme « ou »","uno → ou-no"],["e","« é » ou « è »","bene → bè-né"],["Consonnes doubles","on les appuie","notte → not-té"],["Accent","sur l'avant-dernière syllabe le plus souvent","ca-SA, ma-TI-ta"]];
+
+const LANGS={
+ eu:{fr:"Basque",nat:"Euskara",hi:"Kaixo",c:"#0f8a5f",ct:"light-dark(#0f8a5f,#4fd19b)",tts:["eu","es"],adj:"basque",L:EU_L,P:EU_P,
+  desc:"Une langue unique en Europe, sans parenté connue, parlée de part et d'autre des Pyrénées. Ce cours suit le basque unifié (euskara batua).",
+  pron:"Le basque se lit presque comme il s'écrit : toutes les lettres se prononcent. Voici ce qui change pour un francophone.",
+  lv:[["Niveau 1","Premiers pas"],["Les nombres","De 0 à un million, en 6 leçons"],["Niveau 2","Vie quotidienne"],["Niveau 3","Communiquer"]]},
+ it:{fr:"Italien",nat:"Italiano",hi:"Ciao",c:"#e2462b",ct:"light-dark(#d23a1f,#ff7a5c)",tts:["it"],adj:"italienne",L:IT_L,P:IT_P,
+  desc:"Proche du français, musical et parlé par plus de 60 millions de personnes. Idéal pour voyager, de Milan à Palerme.",
+  pron:"L'italien se prononce comme il s'écrit, à quelques règles près. Les voici, pour un francophone.",
+  lv:[["Niveau 1","Premiers pas"],["Les nombres","De 0 à un million, en 6 leçons"],["Niveau 2","Vie quotidienne"],["Niveau 3","Communiquer"]]}
+};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
 let done={};try{done=JSON.parse(localStorage.getItem("mintza-done")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("mintza-done",JSON.stringify(done))}catch(e){}};
+const key=(lg,id)=>lg==="eu"?id:lg+"-"+id;
+const doneIn=lg=>LANGS[lg].L.filter(l=>done[key(lg,l.id)]).length;
+let lg="eu",cur=null;
 
 /* voix */
-let voice=null,voiceNote="";
-const pickVoice=()=>{
- if(!("speechSynthesis" in window)){voiceNote="La lecture audio n'est pas disponible dans ce navigateur.";return}
- const vs=speechSynthesis.getVoices();
- voice=vs.find(v=>/^eu/i.test(v.lang))||null;
- if(voice)voiceNote="Voix basque : "+voice.name+".";
- else{voice=vs.find(v=>/^es/i.test(v.lang))||null;voiceNote=voice?"Aucune voix basque sur cet appareil : lecture approximative avec une voix espagnole. Fiez-vous au guide de prononciation.":"Aucune voix basque sur cet appareil : fiez-vous au guide de prononciation."}
- if($("voice"))$("voice").textContent=voiceNote;
+let voices=[];
+const vinfo=()=>{
+ if(!("speechSynthesis" in window))return{v:null,note:"La lecture audio n'est pas disponible dans ce navigateur."};
+ const t=LANGS[lg].tts,F=LANGS[lg].adj;
+ const main=voices.find(v=>v.lang.toLowerCase().startsWith(t[0]));
+ if(main)return{v:main,note:`Voix ${F} : ${main.name}.`};
+ const fb=t[1]&&voices.find(v=>v.lang.toLowerCase().startsWith(t[1]));
+ if(fb)return{v:fb,note:`Aucune voix ${F} sur cet appareil : lecture approximative avec une autre voix. Fiez-vous au guide de prononciation.`};
+ return{v:null,note:`Aucune voix ${F} sur cet appareil : fiez-vous au guide de prononciation.`};
 };
-if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else pickVoice();
-const say=t=>{try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:"eu-ES";if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}if(cur)$("voice").textContent=vinfo().note};
+if("speechSynthesis" in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+const say=t=>{try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=vinfo().v;u.lang=v?v.lang:LANGS[lg].tts[0];if(v)u.voice=v;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
 
 /* accueil */
-const total=L.reduce((s,l)=>s+l.w.length,0);
+const allW=Object.values(LANGS).reduce((s,x)=>s+x.L.reduce((a,l)=>a+l.w.length,0),0);
 const home=()=>{
- $("sLes").textContent=L.length;$("sWords").textContent=total;$("sDone").textContent=Object.keys(done).length;
- $("grid").innerHTML=LV.map((v,n)=>{const ls=L.filter(l=>l.lv===n);const d=ls.filter(l=>done[l.id]).length;
-  return `<div class="lvh"><h3>${v[0]} · ${v[1]}</h3><span>${d} / ${ls.length} réussies</span></div><div class="grid">${ls.map(l=>{const i=L.indexOf(l);return `<a class="lc" href="#l-${l.id}"><small>Leçon ${i+1} · ${l.w.length} mots</small><h3>${esc(l.fr)}</h3><em>${esc(l.eu)}</em>${done[l.id]?`<span class="ok">✓ ${done[l.id]}%</span>`:""}</a>`}).join("")}</div>`}).join("");
+ $("hL").textContent=Object.keys(LANGS).length;$("hLs").textContent=Object.values(LANGS).reduce((s,x)=>s+x.L.length,0);$("hW").textContent=allW;
+ $("lgrid").innerHTML=Object.entries(LANGS).map(([k,x])=>{const d=doneIn(k),n=x.L.length,w=x.L.reduce((a,l)=>a+l.w.length,0);
+  return `<a class="lcd" href="#${k}" style="background:${x.c}"><span class="wm">${esc(x.hi)}</span><small>${esc(x.fr)}</small><h3>${esc(x.nat)}</h3><p>${n} leçons · ${w} mots et phrases</p><div class="pb"><i style="width:${d/n*100}%"></i></div><small>${d?`${d} / ${n} leçons réussies`:"Pas encore commencé"}</small><span class="btn w" style="margin-top:12px">${d?"Continuer":"Commencer"} →</span></a>`}).join("")
+ +`<div class="soon"><b>D'autres langues arrivent</b><span>Le site s'enrichit régulièrement de nouvelles langues et de nouvelles leçons.</span></div>`;
 };
-/* lexique */
-const ALL=L.flatMap(l=>l.w.map(w=>({eu:w[0],fr:w[1],l})));
-const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+
+/* page langue */
+const nextLesson=()=>LANGS[lg].L.find(l=>!done[key(lg,l.id)])||LANGS[lg].L[0];
+const langPage=()=>{
+ const x=LANGS[lg],n=x.L.length,d=doneIn(lg),w=x.L.reduce((a,l)=>a+l.w.length,0);
+ $("bWm").textContent=x.hi;$("bNat").textContent=x.nat;$("bFr").textContent=x.fr;$("bDesc").textContent=x.desc;
+ $("bStats").innerHTML=`<div><b>${n}</b><small>leçons</small></div><div><b>${w}</b><small>mots et phrases</small></div><div><b>${d} / ${n}</b><small>leçons réussies</small></div>`;
+ const nx=nextLesson();$("bGo").href=`#${lg}-${nx.id}`;$("bGo").textContent=d?`Continuer : ${nx.fr}`:"Commencer la leçon 1";
+ $("levels").innerHTML=x.lv.map((v,i)=>{const ls=x.L.filter(l=>l.lv===i);const dd=ls.filter(l=>done[key(lg,l.id)]).length;
+  return `<div class="lvh"><h2>${esc(v[0])}</h2><span>${esc(v[1])} · ${dd} / ${ls.length} réussies</span></div><div class="grid">${ls.map(l=>{const no=x.L.indexOf(l)+1,s=done[key(lg,l.id)];
+   return `<a class="lc${s?" done":""}" href="#${lg}-${l.id}"><span class="no">${no}</span><h3>${esc(l.fr)}</h3><em>${esc(l.eu)}</em><small>${l.w.length} mots</small>${s?`<span class="ok">✓ ${s} %</span>`:""}</a>`}).join("")}</div>`}).join("");
+ $("q").value="";$("q").placeholder=`Ex. : maison, ${x.L[0].w[0][0].toLowerCase()}, merci…`;lex();
+ $("pIntro").textContent=x.pron;
+ $("pg").innerHTML=x.P.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span><i>${esc(p[2])}</i></div>`).join("");
+};
 const lex=()=>{
- const q=norm($("q").value.trim());
- const r=q?ALL.filter(x=>norm(x.eu+" "+x.fr).includes(q)):ALL;
- $("lxn").textContent=q?`${r.length} résultat${r.length>1?"s":""}`:`${ALL.length} mots et phrases`;
- $("lxl").innerHTML=r.map(x=>`<div class="vr"><button class="play" data-e="${esc(x.eu)}" aria-label="Écouter ${esc(x.eu)}">${PLAY}</button><div><b>${esc(x.eu)}</b><span>${esc(x.fr)}</span><small><a href="#l-${x.l.id}" style="color:inherit">${esc(x.l.fr)}</a></small></div></div>`).join("")||`<p style="color:var(--mute)">Aucun mot trouvé. Essayez un autre mot.</p>`;
+ const x=LANGS[lg],all=x.L.flatMap(l=>l.w.map(w=>({t:w[0],fr:w[1],l})));
+ const q=norm($("q").value.trim()),r=q?all.filter(e=>norm(e.t+" "+e.fr).includes(q)):all;
+ $("lxn").textContent=q?`${r.length} résultat${r.length>1?"s":""}`:`${all.length} mots et phrases`;
+ $("lxl").innerHTML=r.map(e=>`<div class="vr"><button class="play" data-e="${esc(e.t)}" aria-label="Écouter ${esc(e.t)}">${PLAY}</button><div><b>${esc(e.t)}</b><span>${esc(e.fr)}</span><small><a href="#${lg}-${e.l.id}">${esc(e.l.fr)}</a></small></div></div>`).join("")||`<p style="color:var(--mute)">Aucun mot trouvé.</p>`;
 };
 $("q").addEventListener("input",lex);
 $("lxl").addEventListener("click",e=>{const b=e.target.closest("[data-e]");if(b)say(b.dataset.e)});
-lex();
-$("pg").innerHTML=P.map(p=>`<div><b>${esc(p[0])}</b><span>${esc(p[1])}</span><i>${esc(p[2])}</i></div>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(b)$(b.dataset.jump).scrollIntoView({behavior:"smooth"})});
 
 /* leçon */
-let cur=null,tab="vocab";
 const pane=()=>$("pane");
-const showTab=t=>{tab=t;for(const b of $("tabs").children)b.setAttribute("aria-selected",b.dataset.t===t);({vocab,cards,match,quiz})[t]()};
+const LN=()=>LANGS[lg].fr.toLowerCase();
+const showTab=t=>{for(const b of $("tabs").children)b.setAttribute("aria-selected",b.dataset.t===t);({vocab,cards,match,quiz})[t]()};
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)showTab(b.dataset.t)});
-
 function vocab(){
  pane().innerHTML=(cur.n?`<div class="tip"><b>Comment ça marche</b>${esc(cur.n)}</div>`:"")+`<div class="vl">${cur.w.map((w,i)=>`<div class="vr"><button class="play" data-say="${i}" aria-label="Écouter ${esc(w[0])}">${PLAY}</button><div><b>${esc(w[0])}</b><span>${esc(w[1])}</span></div></div>`).join("")}</div>`;
 }
@@ -307,9 +406,9 @@ let fi=0,deck=[];
 function cards(){deck=[...cur.w];fi=0;drawCard()}
 function drawCard(){
  const w=deck[fi];
- pane().innerHTML=`<div class="fc-wrap"><button class="fc" id="fc" aria-label="Retourner la carte"><div class="in"><div class="fa"><strong>${esc(w[1])}</strong><small>Comment dit-on en basque ? Touchez pour voir</small></div><div class="fa b"><strong>${esc(w[0])}</strong><small>${esc(w[1])}</small></div></div></button>
+ pane().innerHTML=`<div class="fc-wrap"><button class="fc" id="fc" aria-label="Retourner la carte"><div class="in"><div class="fa"><strong>${esc(w[1])}</strong><small>Comment dit-on en ${LN()} ? Touchez pour voir</small></div><div class="fa b"><strong>${esc(w[0])}</strong><small>${esc(w[1])}</small></div></div></button>
  <div class="fcn"><button class="btn" id="fp">← Précédente</button><span class="cnt">${fi+1} / ${deck.length}</span><button class="btn" id="fn">Suivante →</button></div>
- <div class="fcn"><button class="btn" data-say="d">${PLAY.replace('<svg','<svg width="14" height="14" fill="currentColor"')} Écouter</button><button class="btn" id="fs">Mélanger</button></div></div>`;
+ <div class="fcn"><button class="btn" data-say="d">Écouter</button><button class="btn" id="fs">Mélanger</button></div></div>`;
  $("fc").onclick=()=>$("fc").classList.toggle("f");
  $("fp").onclick=()=>{fi=(fi-1+deck.length)%deck.length;drawCard()};
  $("fn").onclick=()=>{fi=(fi+1)%deck.length;drawCard()};
@@ -319,51 +418,62 @@ let sel=null,found=0,set=[];
 function match(){
  set=shuf(cur.w).slice(0,5);sel=null;found=0;
  const a=shuf(set.map((w,i)=>({i,t:w[0]}))),b=shuf(set.map((w,i)=>({i,t:w[1]})));
- pane().innerHTML=`<p style="text-align:center;color:var(--mute);margin:0 0 16px">Associez chaque mot basque à sa traduction.</p><div class="mg"><div class="col">${a.map(x=>`<button class="mt eu" data-k="eu" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div><div class="col">${b.map(x=>`<button class="mt" data-k="fr" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div></div><p class="msg" id="msg"></p>`;
+ pane().innerHTML=`<p class="msg" style="margin:0 0 16px">Associez chaque mot à sa traduction.</p><div class="mg"><div class="col">${a.map(x=>`<button class="mt eu" data-k="eu" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div><div class="col">${b.map(x=>`<button class="mt" data-k="fr" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div></div><p class="msg" id="msg"></p>`;
 }
 pane().addEventListener("click",e=>{
  const s=e.target.closest("[data-say]");
  if(s){const v=s.dataset.say;say(v==="d"?deck[fi][0]:v==="q"?qs[qi].w[0]:cur.w[+v][0]);return}
+ if(e.target.id==="mr"){match();return}
  const m=e.target.closest(".mt");
  if(m&&!m.classList.contains("ok")){
   if(m.dataset.k==="eu")say(set[+m.dataset.i][0]);
   if(!sel||sel.dataset.k===m.dataset.k){if(sel)sel.classList.remove("sel");sel=m;m.classList.add("sel");return}
   if(sel.dataset.i===m.dataset.i){for(const x of [sel,m]){x.classList.remove("sel");x.classList.add("ok");x.disabled=true}found++;
-   if(found===set.length)$("msg").innerHTML=`Bikain ! (Excellent !) <button class="btn" id="mr" style="margin-left:8px">Rejouer</button>`;}
-  else{for(const x of [sel,m]){x.classList.remove("sel","bad");void x.offsetWidth;x.classList.add("bad")}}
-  sel=null;return}
- if(e.target.id==="mr")match();
+   if(found===set.length)$("msg").innerHTML=`Bravo, tout est associé ! <button class="btn" id="mr" style="margin-left:8px">Rejouer</button>`}
+  else for(const x of [sel,m]){x.classList.remove("sel","bad");void x.offsetWidth;x.classList.add("bad")}
+  sel=null}
 });
 let qs=[],qi=0,score=0;
 function quiz(){
- qs=shuf(cur.w).slice(0,Math.min(8,cur.w.length)).map((w,n)=>{const listen=n%2===1;const others=shuf(cur.w.filter(x=>x!==w)).slice(0,3);return{w,listen,opts:shuf([w,...others])}});
+ qs=shuf(cur.w).slice(0,Math.min(8,cur.w.length)).map((w,n)=>({w,listen:n%2===1,opts:shuf([w,...shuf(cur.w.filter(x=>x!==w)).slice(0,3)])}));
  qi=0;score=0;drawQ();
 }
 function drawQ(){
- if(qi>=qs.length){const pct=Math.round(score/qs.length*100);if(pct>=80&&(!done[cur.id]||pct>done[cur.id])){done[cur.id]=pct;save()}
-  const next=L[L.indexOf(cur)+1];
-  pane().innerHTML=`<div class="res"><b>${score} / ${qs.length}</b><h2>${pct>=80?"Zorionak ! Leçon réussie.":"Encore un petit effort !"}</h2><p>${pct>=80?"Votre progression est enregistrée.":"Il faut 80 % pour valider la leçon. Révisez avec les cartes mémoire et réessayez."}</p><div class="fcn"><button class="btn" id="qr">Recommencer le quiz</button>${next&&pct>=80?`<a class="btn p" href="#l-${next.id}">Leçon suivante : ${esc(next.fr)}</a>`:""}</div></div>`;
+ const x=LANGS[lg];
+ if(qi>=qs.length){const pct=Math.round(score/qs.length*100),k=key(lg,cur.id);if(pct>=80&&(!done[k]||pct>done[k])){done[k]=pct;save()}
+  const next=x.L[x.L.indexOf(cur)+1];
+  pane().innerHTML=`<div class="res"><b>${score} / ${qs.length}</b><h2>${pct>=80?"Leçon réussie, bravo !":"Encore un petit effort !"}</h2><p>${pct>=80?"Votre progression est enregistrée.":"Il faut 80 % pour valider la leçon. Révisez avec les cartes et réessayez."}</p><div class="fcn"><button class="btn" id="qr">Recommencer le quiz</button>${next&&pct>=80?`<a class="btn p" href="#${lg}-${next.id}">Leçon suivante : ${esc(next.fr)}</a>`:""}</div></div>`;
   $("qr").onclick=quiz;return}
  const q=qs[qi];
  pane().innerHTML=`<div class="qz"><div class="qbar"><i style="width:${qi/qs.length*100}%"></i></div>
- <div class="qq">${q.listen?`<small>Écoutez et choisissez la traduction</small><button class="play" data-say="q" aria-label="Écouter">${PLAY}</button><strong style="display:block;margin-top:10px;font-size:20px;color:var(--mute)" id="hint"></strong>`:`<small>Comment dit-on en basque…</small><strong>${esc(q.w[1])}</strong>`}</div>
+ <div class="qq">${q.listen?`<small>Écoutez et choisissez la traduction</small><button class="play" data-say="q" aria-label="Écouter">${PLAY}</button><strong style="display:block;margin-top:10px;font-size:20px;color:var(--mute)" id="hint"></strong>`:`<small>Comment dit-on en ${LN()}…</small><strong>${esc(q.w[1])}</strong>`}</div>
  <div class="qo">${q.opts.map((o,i)=>`<button data-o="${i}">${esc(q.listen?o[1]:o[0])}</button>`).join("")}</div><p class="msg">Question ${qi+1} sur ${qs.length}</p></div>`;
- if(q.listen){say(q.w[0]);$("hint").textContent=voice?"":q.w[0]}
+ if(q.listen){say(q.w[0]);$("hint").textContent=vinfo().v?"":q.w[0]}
  pane().querySelector(".qo").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;
-  const o=q.opts[+b.dataset.o],ok=o===q.w;if(ok)score++;
-  for(const x of pane().querySelectorAll(".qo button")){x.disabled=true;if(q.opts[+x.dataset.o]===q.w)x.classList.add("r")}
+  const ok=q.opts[+b.dataset.o]===q.w;if(ok)score++;
+  for(const y of pane().querySelectorAll(".qo button")){y.disabled=true;if(q.opts[+y.dataset.o]===q.w)y.classList.add("r")}
   if(!ok)b.classList.add("w");say(q.w[0]);setTimeout(()=>{qi++;drawQ()},ok?800:1600)};
 }
 
 /* routage */
+const setLang=k=>{lg=k;const x=LANGS[k],r=document.documentElement.style;r.setProperty("--lc",x.c);r.setProperty("--lct",x.ct)};
+const view=v=>{for(const id of ["vHome","vLang","vLesson"])$(id).hidden=id!==v};
 const route=()=>{
- const h=location.hash.slice(1);
- const l=h.startsWith("l-")&&L.find(x=>"l-"+x.id===h);
- if(l){cur=l;$("home").hidden=true;$("lesson").hidden=false;
-  $("lt").textContent=l.fr;$("ls").textContent=`${l.eu} · Leçon ${L.indexOf(l)+1} · ${l.w.length} mots`;$("voice").textContent=voiceNote;
-  showTab("vocab");window.scrollTo(0,0)}
- else{$("lesson").hidden=true;$("home").hidden=false;home();
-  const t=h&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
+ let h=location.hash.slice(1);
+ if(h.startsWith("l-"))h="eu-"+h.slice(2);
+ const m=h.match(/^([a-z]{2})(?:-([a-z0-9]+))?$/);
+ for(const a of document.querySelectorAll("[data-nav]"))a.classList.toggle("on",!!m&&a.dataset.nav===m[1]);
+ if(m&&LANGS[m[1]]){
+  setLang(m[1]);const l=m[2]&&LANGS[lg].L.find(x=>x.id===m[2]);
+  if(l){cur=l;view("vLesson");const x=LANGS[lg];
+   $("lBack").href="#"+lg;$("lBack").textContent="← "+x.fr;$("lt").textContent=l.fr;
+   $("ls").textContent=`${l.eu} · Leçon ${x.L.indexOf(l)+1} sur ${x.L.length} · ${l.w.length} mots`;
+   $("voice").textContent=vinfo().note;showTab("vocab");window.scrollTo(0,0);return}
+  if(m[2])return void(location.hash=lg);
+  cur=null;view("vLang");langPage();window.scrollTo(0,0);return}
+ cur=null;document.documentElement.style.removeProperty("--lc");document.documentElement.style.removeProperty("--lct");
+ view("vHome");home();
+ const t=h&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0);
 };
 addEventListener("hashchange",route);route();
 }
