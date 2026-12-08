@@ -43,6 +43,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
   <a class="brand" href="#"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M3 8h7M3 12h9" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round"/></svg></i>DOLPHIX2.0</a>
   <a class="l" href="#eu" data-nav="eu"><span class="dot" style="background:#0f8a5f"></span>Basque</a>
   <a class="l" href="#it" data-nav="it"><span class="dot" style="background:#e2462b"></span>Italien</a>
+  <button class="acct" type="button" id="acctBtn">Se connecter</button>
 </header></div>
 
 <!-- ACCUEIL -->
@@ -298,7 +299,36 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 @media(max-width:520px){.qo{grid-template-columns:1fr}.vl{grid-template-columns:1fr}.tabs{width:100%;gap:2px}.tabs button{padding:8px 10px;font-size:14px}}
 .foot{border-top:1px solid var(--line);padding-block:24px;color:var(--mute);font-size:14px;display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
 </style>
-<footer class="wrap foot"><span><b style="color:var(--ink)">DOLPHIX2.0</b> · Gratuit, sans inscription.</span><span>La prononciation audio utilise les voix installées sur votre appareil.</span></footer>
+<style>
+.acct{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;margin-left:4px;display:flex;align-items:center;gap:8px}
+.acct i{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:12px}
+.mod{position:fixed;inset:0;background:rgba(10,12,16,.55);display:grid;place-items:center;padding:16px;z-index:20}
+.mod[hidden]{display:none}
+.mbox{position:relative;background:var(--card);color:var(--ink);border-radius:22px;padding:26px;width:100%;max-width:420px;max-height:92vh;overflow-y:auto;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.mbox h2{font-size:26px;margin-bottom:6px}
+.mbox p{color:var(--mute);margin:0 0 16px;font-size:15px}
+.mx{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--surf);font-size:22px;line-height:1}
+.mtabs{display:flex;gap:4px;background:var(--surf);padding:4px;border-radius:999px;margin:4px 0 18px}
+.mtabs button{flex:1;border:0;background:none;min-height:40px;border-radius:999px;font-weight:700;color:var(--mute)}
+.mtabs button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px -3px rgba(0,0,0,.25)}
+.fld{display:block;margin-bottom:12px}
+.fld span{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.fld input{width:100%;font-size:16px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.mbox .btn{width:100%;margin-top:4px}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;padding:10px 0;min-height:40px}
+.mmsg{font-size:14px;margin:12px 0 0;min-height:1.2em}
+.mmsg.err{color:var(--bad)}.mmsg.ok{color:var(--ok)}
+.priv{max-width:760px}
+.priv summary{cursor:pointer;font-weight:700;color:var(--ink);padding:6px 0}
+.priv p{margin:8px 0}
+</style>
+<div class="mod" id="acctMod" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="acctT"><button class="mx" type="button" id="acctX" aria-label="Fermer">×</button><div id="acctBody"></div></div></div>
+<footer class="wrap foot"><span><b style="color:var(--ink)">DOLPHIX2.0</b> · Gratuit. Un compte, facultatif, permet de retrouver sa progression sur tous ses appareils.</span><span>La prononciation audio utilise les voix installées sur votre appareil.</span>
+<details class="priv" id="confidentialite"><summary>Confidentialité</summary>
+<p>Vous pouvez utiliser DOLPHIX2.0 sans compte : votre progression reste alors uniquement dans votre navigateur.</p>
+<p>Si vous créez un compte, nous enregistrons votre adresse e-mail et votre progression (les leçons réussies et leur score). Ces données servent uniquement à vous connecter et à synchroniser votre progression entre vos appareils. Elles ne sont ni vendues ni utilisées à des fins publicitaires.</p>
+<p>Elles sont hébergées par Supabase, sur des serveurs situés dans l'Union européenne, et conservées tant que votre compte existe. Vous pouvez demander l'accès à vos données, leur correction ou la suppression de votre compte en écrivant à l'adresse de contact du site.</p>
+</details></footer>
 
 <script>
 {
@@ -365,7 +395,7 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ra
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
 let done={};try{done=JSON.parse(localStorage.getItem("mintza-done")||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem("mintza-done",JSON.stringify(done))}catch(e){}};
+const save=()=>{try{localStorage.setItem("mintza-done",JSON.stringify(done))}catch(e){}if(typeof syncSoon==="function")syncSoon()};
 const key=(lg,id)=>lg==="eu"?id:lg+"-"+id;
 const doneIn=lg=>LANGS[lg].L.filter(l=>done[key(lg,l.id)]).length;
 let lg="eu",cur=null;
@@ -551,7 +581,82 @@ const route=()=>{
  view("vHome");home();
  const t=h&&document.getElementById(h);if(t)t.scrollIntoView();else window.scrollTo(0,0);
 };
+/* comptes (Supabase) */
+const SB="https://aoyilqzubpdabofhmrui.supabase.co",SBK="sb_publishable_2NQ2302onDiN1A0xPNF7yA_j3h3uDaK";
+const HERE=location.origin+location.pathname;
+let sess=null;try{sess=JSON.parse(localStorage.getItem("dx-sess")||"null")}catch(e){}
+const frErr=m=>{m=String(m||"");
+ if(/invalid login/i.test(m))return"E-mail ou mot de passe incorrect.";
+ if(/not confirmed/i.test(m))return"Confirmez d'abord votre adresse en cliquant sur le lien reçu par e-mail.";
+ if(/already registered|already been registered/i.test(m))return"Un compte existe déjà avec cet e-mail. Connectez-vous.";
+ if(/password.*(6|characters|short)/i.test(m))return"Le mot de passe doit contenir au moins 6 caractères.";
+ if(/rate limit|too many/i.test(m))return"Trop de tentatives. Réessayez dans quelques minutes.";
+ if(/invalid.*email|email.*invalid/i.test(m))return"Cette adresse e-mail n'est pas valide.";
+ if(/fetch|network|load failed/i.test(m))return"Connexion au serveur impossible. Les comptes fonctionnent sur le site publié ; vérifiez aussi votre connexion internet.";
+ return"Une erreur est survenue : "+m};
+async function sbAuth(path,body,tok,method){
+ const r=await fetch(SB+"/auth/v1/"+path,{method:method||"POST",headers:{apikey:SBK,"Content-Type":"application/json",...(tok?{Authorization:"Bearer "+tok}:{})},body:method==="GET"?undefined:JSON.stringify(body||{})});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||j.error||("Erreur "+r.status));return j}
+const setSess=s=>{sess=s;try{s?localStorage.setItem("dx-sess",JSON.stringify(s)):localStorage.removeItem("dx-sess")}catch(e){}acctBtn()};
+const fromTok=j=>({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000,email:j.user&&j.user.email,uid:j.user&&j.user.id});
+async function tok(){if(!sess)return null;if(Date.now()>sess.exp-60000){try{setSess(fromTok(await sbAuth("token?grant_type=refresh_token",{refresh_token:sess.rt})))}catch(e){if(/fetch|network/i.test(e.message))return null;setSess(null);return null}}return sess.at}
+let syncState="";
+const setSync=s=>{syncState=s;const el=$("syncSt");if(el)el.textContent=s};
+async function pull(){const t=await tok();if(!t)return;setSync("Synchronisation…");
+ try{const r=await fetch(`${SB}/rest/v1/progress?select=data&user_id=eq.${encodeURIComponent(sess.uid)}`,{headers:{apikey:SBK,Authorization:"Bearer "+t}});if(!r.ok)throw new Error("Erreur "+r.status);
+  const rows=await r.json(),remote=(rows[0]&&rows[0].data)||{};let more=false;
+  for(const k in remote){const v=+remote[k]||0;if(v>(done[k]||0))done[k]=v}
+  for(const k in done)if((done[k]||0)>(+remote[k]||0))more=true;
+  try{localStorage.setItem("mintza-done",JSON.stringify(done))}catch(e){}
+  if(more||!rows.length)await push();else setSync("Progression synchronisée ✓");
+  if(!$("vLesson").hidden){}else route();
+ }catch(e){setSync("Synchronisation impossible pour le moment.")}}
+async function push(){const t=await tok();if(!t)return;
+ try{const r=await fetch(`${SB}/rest/v1/progress`,{method:"POST",headers:{apikey:SBK,Authorization:"Bearer "+t,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:done,updated_at:new Date().toISOString()})});
+  if(!r.ok)throw new Error("Erreur "+r.status);setSync("Progression synchronisée ✓")}catch(e){setSync("Synchronisation impossible pour le moment.")}}
+let syncT=0;var syncSoon=()=>{if(!sess)return;clearTimeout(syncT);syncT=setTimeout(push,800)};
+function acctBtn(){const b=$("acctBtn");if(sess){b.innerHTML=`<i>${esc((sess.email||"?")[0].toUpperCase())}</i>Mon compte`}else b.textContent="Se connecter"}
+let mode="in";
+function openAcct(m,msg,cls){mode=m||(sess?"me":"in");$("acctMod").hidden=false;drawAcct(msg,cls);const f=$("acctBody").querySelector("input");if(f)f.focus()}
+const closeAcct=()=>{$("acctMod").hidden=true};
+function drawAcct(msg,cls){
+ const B=$("acctBody"),tabs=`<div class="mtabs"><button type="button" data-m="in" aria-pressed="${mode==="in"}">Connexion</button><button type="button" data-m="up" aria-pressed="${mode==="up"}">Créer un compte</button></div>`;
+ const em=`<label class="fld"><span>Adresse e-mail</span><input type="email" name="email" autocomplete="email" required></label>`;
+ const M=`<p class="mmsg ${cls||""}" id="mmsg">${esc(msg||"")}</p>`;
+ if(mode==="me")B.innerHTML=`<h2 id="acctT">Mon compte</h2><p>Connecté avec <b>${esc(sess.email||"")}</b>. Votre progression est enregistrée dans votre compte et se retrouve sur tous vos appareils.</p><p id="syncSt">${esc(syncState)}</p><button class="btn" type="button" data-a="sync">Synchroniser maintenant</button><button class="btn" type="button" data-a="out" style="margin-top:8px">Se déconnecter</button>${M}`;
+ else if(mode==="in")B.innerHTML=`<h2 id="acctT">Votre compte</h2><p>Retrouvez votre progression sur tous vos appareils.</p>${tabs}<form data-f="in">${em}<label class="fld"><span>Mot de passe</span><input type="password" name="pw" autocomplete="current-password" required></label><button class="btn p" type="submit">Se connecter</button></form><button class="lnk" type="button" data-m="forgot">Mot de passe oublié ?</button>${M}`;
+ else if(mode==="up")B.innerHTML=`<h2 id="acctT">Votre compte</h2><p>Gratuit. Votre progression actuelle sera conservée dans le compte.</p>${tabs}<form data-f="up">${em}<label class="fld"><span>Mot de passe (6 caractères minimum)</span><input type="password" name="pw" autocomplete="new-password" minlength="6" required></label><button class="btn p" type="submit">Créer mon compte</button></form><p style="font-size:13px;margin-top:12px">En créant un compte, vous acceptez la <a href="#confidentialite" style="color:inherit">politique de confidentialité</a>.</p>${M}`;
+ else if(mode==="forgot")B.innerHTML=`<h2 id="acctT">Mot de passe oublié</h2><p>Nous vous envoyons un lien pour choisir un nouveau mot de passe.</p><form data-f="forgot">${em}<button class="btn p" type="submit">Envoyer le lien</button></form><button class="lnk" type="button" data-m="in">Retour à la connexion</button>${M}`;
+ else if(mode==="newpass")B.innerHTML=`<h2 id="acctT">Nouveau mot de passe</h2><p>Choisissez votre nouveau mot de passe.</p><form data-f="newpass"><label class="fld"><span>Nouveau mot de passe</span><input type="password" name="pw" autocomplete="new-password" minlength="6" required></label><button class="btn p" type="submit">Enregistrer</button></form>${M}`;
+}
+const say2=(m,c)=>{const e=$("mmsg");if(e){e.textContent=m;e.className="mmsg "+(c||"")}};
+$("acctBtn").addEventListener("click",()=>openAcct());
+$("acctX").addEventListener("click",closeAcct);
+$("acctMod").addEventListener("click",e=>{if(e.target.id==="acctMod")closeAcct();if(e.target.closest("a[href='#confidentialite']")){closeAcct();$("confidentialite").open=true}const m=e.target.closest("[data-m]");if(m){mode=m.dataset.m;drawAcct()}
+ const a=e.target.closest("[data-a]");if(!a)return;
+ if(a.dataset.a==="sync")pull();
+ if(a.dataset.a==="out"){const t=sess&&sess.at;setSess(null);if(t)sbAuth("logout",{},t).catch(()=>{});mode="in";drawAcct("Vous êtes déconnecté. Votre progression reste aussi enregistrée dans ce navigateur.","ok")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("acctMod").hidden)closeAcct()});
+$("acctMod").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button[type=submit]");const email=f.email&&f.email.value.trim(),pw=f.pw&&f.pw.value;b.disabled=true;say2("Un instant…");
+ try{
+  if(f.dataset.f==="in"){setSess(fromTok(await sbAuth("token?grant_type=password",{email,password:pw})));mode="me";drawAcct("Connexion réussie.","ok");pull()}
+  if(f.dataset.f==="up"){const j=await sbAuth("signup?redirect_to="+encodeURIComponent(HERE),{email,password:pw});
+   if(j.access_token){setSess(fromTok(j));mode="me";drawAcct("Compte créé, bienvenue !","ok");pull()}
+   else{mode="in";drawAcct("Compte créé. Ouvrez l'e-mail de confirmation que nous venons d'envoyer, puis cliquez sur le lien pour activer votre compte.","ok")}}
+  if(f.dataset.f==="forgot"){await sbAuth("recover?redirect_to="+encodeURIComponent(HERE),{email});say2("Si un compte existe pour cette adresse, un e-mail vient d'être envoyé.","ok")}
+  if(f.dataset.f==="newpass"){await sbAuth("user",{password:pw},await tok(),"PUT");mode="me";drawAcct("Mot de passe modifié.","ok")}
+ }catch(err){say2(frErr(err.message),"err")}finally{if(document.body.contains(b))b.disabled=false}});
+async function authFromHash(hp){
+ if(hp.get("error_description")){openAcct("in",frErr(hp.get("error_description").replace(/\+/g," ")),"err");return}
+ const at=hp.get("access_token");if(!at)return;
+ try{const u=await sbAuth("user",null,at,"GET");setSess({at,rt:hp.get("refresh_token"),exp:Date.now()+(+hp.get("expires_in")||3600)*1000,email:u.email,uid:u.id});
+  if(hp.get("type")==="recovery")openAcct("newpass");else{openAcct("me","Votre adresse est confirmée, vous êtes connecté.","ok")}
+  pull()}catch(e){openAcct("in",frErr(e.message),"err")}}
+const hp0=new URLSearchParams(location.hash.slice(1));
+if(hp0.has("access_token")||hp0.has("error_description"))history.replaceState(null,"",location.pathname+location.search);
+acctBtn();
 addEventListener("hashchange",route);route();
+if(hp0.has("access_token")||hp0.has("error_description"))authFromHash(hp0);else if(sess)pull();
 }
 </script>
 </body>
