@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "DOLPHIX2.0 – apprendre les langues",
+  "short_name": "DOLPHIX",
+  "description": "Apprenez le basque, l'italien, le hongrois, l'allemand, le polonais, le suédois, l'espagnol, l'estonien, l'ukrainien, le letton et le lituanien : 120 leçons par langue, révisions espacées et cartes.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#1d4ed8",
+  "categories": ["education"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

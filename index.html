@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DOLPHIX2.0 – apprendre les langues</title>
+<meta name="description" content="Apprenez onze langues d'Europe : 120 leçons par langue, révisions espacées, cartes et prononciation.">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -58,6 +64,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
     <a class="l" href="#lv" data-nav="lv"><span class="dot" style="background:#9e3039"></span>Letton</a>
     <a class="l" href="#lt" data-nav="lt"><span class="dot" style="background:#4d7c0f"></span>Lituanien</a>
   </nav>
+  <button class="acct" type="button" id="instBtn" hidden>Installer l'appli</button>
   <button class="acct" type="button" id="acctBtn">Se connecter</button>
 </header></div>
 
@@ -1196,6 +1203,12 @@ acctBtn();
 addEventListener("hashchange",route);route();
 if(hp0.has("access_token")||hp0.has("error_description"))authFromHash(hp0);else if(sess)pull();
 }
+
+/* appli installable (PWA) */
+try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}catch(e){}
+let instEvt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();instEvt=e;const b=document.getElementById("instBtn");if(b)b.hidden=false});
+document.getElementById("instBtn").addEventListener("click",async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;document.getElementById("instBtn").hidden=true});
+window.addEventListener("appinstalled",()=>{const b=document.getElementById("instBtn");if(b)b.hidden=true});
 </script>
 </body>
 </html>
