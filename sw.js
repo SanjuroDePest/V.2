@@ -1,6 +1,6 @@
 /* DOLPHIX2.0 – service worker : le site et toutes les leçons fonctionnent hors connexion */
-const CACHE="dolphix-ac166290";
-const CORE=["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./lessons-de.js?v=ac166290", "./lessons-es.js?v=ac166290", "./lessons-et.js?v=ac166290", "./lessons-eu.js?v=ac166290", "./lessons-hu.js?v=ac166290", "./lessons-it.js?v=ac166290", "./lessons-lt.js?v=ac166290", "./lessons-lv.js?v=ac166290", "./lessons-nl.js?v=ac166290", "./lessons-pl.js?v=ac166290", "./lessons-ro.js?v=ac166290", "./lessons-sv.js?v=ac166290", "./lessons-uk.js?v=ac166290"];
+const CACHE="dolphix-6f050ee6";
+const CORE=["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./lessons-cs.js?v=6f050ee6", "./lessons-da.js?v=6f050ee6", "./lessons-de.js?v=6f050ee6", "./lessons-el.js?v=6f050ee6", "./lessons-es.js?v=6f050ee6", "./lessons-et.js?v=6f050ee6", "./lessons-eu.js?v=6f050ee6", "./lessons-fi.js?v=6f050ee6", "./lessons-hu.js?v=6f050ee6", "./lessons-it.js?v=6f050ee6", "./lessons-lt.js?v=6f050ee6", "./lessons-lv.js?v=6f050ee6", "./lessons-nl.js?v=6f050ee6", "./lessons-pl.js?v=6f050ee6", "./lessons-ro.js?v=6f050ee6", "./lessons-sv.js?v=6f050ee6", "./lessons-uk.js?v=6f050ee6"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
