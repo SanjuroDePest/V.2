@@ -834,20 +834,28 @@ let lg="eu",cur=null;
 
 /* voix */
 let voices=[];
+const vnorm=v=>(v.lang||"").toLowerCase().replace("_","-");
+const vscore=v=>(/natural|neural/i.test(v.name)?8:0)+(/online/i.test(v.name)?4:0)+(/google/i.test(v.name)?2:0)+(v.localService?0:1);
+const bestV=c=>voices.filter(v=>vnorm(v).startsWith(c)).sort((a,b)=>vscore(b)-vscore(a))[0];
+const vhelp=()=>{const u=navigator.userAgent,N=LANGS[lg].fr.toLowerCase();
+ if(/iPhone|iPad|iPod/.test(u))return` Sur iPhone : Réglages → Accessibilité → Contenu énoncé → Voix, et téléchargez une voix ${LANGS[lg].adj} si elle est proposée.`;
+ if(/Android/.test(u))return` Pour l'installer : Paramètres du téléphone → recherchez « Synthèse vocale » → moteur Google → ⚙ → Installer les données vocales → ${N}. Puis rechargez la page.`;
+ if(!/Edg\//.test(u))return` Astuce : ouvrez le site dans Microsoft Edge, qui fournit gratuitement des voix de qualité pour presque toutes les langues.`;
+ return` Vérifiez que vous êtes connecté à Internet : les voix « Online » d'Edge en ont besoin.`};
 const vinfo=()=>{
  if(!("speechSynthesis" in window))return{v:null,note:"La lecture audio n'est pas disponible dans ce navigateur."};
  const t=LANGS[lg].tts,F=LANGS[lg].adj;
- const main=voices.find(v=>v.lang.toLowerCase().startsWith(t[0]));
+ const main=bestV(t[0]);
  if(main)return{v:main,note:`Voix ${F} : ${main.name}.`};
- const fb=t[1]&&voices.find(v=>v.lang.toLowerCase().startsWith(t[1]));
- if(fb)return{v:fb,note:`Aucune voix ${F} sur cet appareil : lecture approximative avec une autre voix. Fiez-vous au guide de prononciation.`};
- return{v:null,note:`Aucune voix ${F} sur cet appareil : fiez-vous au guide de prononciation.`};
+ const fb=t[1]&&bestV(t[1]);
+ if(fb)return{v:fb,note:`Aucune voix ${F} sur cet appareil : lecture approximative avec une autre voix.`+vhelp()};
+ return{v:null,note:`Aucune voix ${F} sur cet appareil : fiez-vous au guide de prononciation.`+vhelp()};
 };
 const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}if(cur)$("voice").textContent=vinfo().note};
 if("speechSynthesis" in window){loadV();speechSynthesis.onvoiceschanged=loadV}
 let slowV=false;try{slowV=localStorage.getItem("dx-rate")==="slow"}catch(e){}
 const say=(t,slow)=>{try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=vinfo().v;u.lang=v?v.lang:LANGS[lg].tts[0];if(v)u.voice=v;u.rate=slow||slowV?.6:.9;speechSynthesis.speak(u)}catch(e){}};
-const hasVoice=()=>{const v=vinfo().v;return!!v&&v.lang.toLowerCase().replace("_","-").startsWith(LANGS[lg].tts[0])};
+const hasVoice=()=>{const v=vinfo().v;return!!v&&vnorm(v).startsWith(LANGS[lg].tts[0])};
 const drawVsp=()=>{const b=$("vsp");if(b)b.textContent=slowV?"Voix : lente":"Voix : normale"};
 $("vsp").addEventListener("click",()=>{slowV=!slowV;try{localStorage.setItem("dx-rate",slowV?"slow":"normal")}catch(e){}drawVsp()});
 
