@@ -164,7 +164,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .mc h3{font-size:20px;margin-bottom:6px}
 .mc p{margin:0;color:var(--mute);font-size:15px}
 </style>
-<section class="wrap bdgsec" id="badges"><div class="sh"><h2>Vos badges</h2><p id="bdgN"></p></div><div class="bdgs" id="bdgs"></div></section>
+<section class="wrap bdgsec" id="badges"><div class="sh"><h2>Vos badges</h2><p id="bdgN"></p></div><div class="bdgs" id="bdgs"></div><div class="sh gch"><h2>Badges Giga Chad</h2><p>Trois badges par langue, bronze, fer et or, selon l'expérience gagnée dans cette langue : 10 points par leçon réussie (+5 à 100 %), 30 par bilan validé, 20 par dialogue réussi et 1 par mot en mémoire.</p></div><div class="gcs" id="gcs"></div></section>
 <section class="meth" id="methode"><div class="wrap">
   <div class="sh"><h2>Quatre étapes par leçon</h2><p>5 à 10 minutes suffisent.</p></div>
   <div class="mg4">
@@ -391,6 +391,16 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .bdg span{font-size:13px;color:var(--mute);line-height:1.35}
 .bdg em{font-style:normal;font-size:13px;font-weight:700;color:#b45309;margin-top:6px}
 .bdg .pb2{width:80%;height:6px;background:var(--surf);border-radius:9px;overflow:hidden;margin-top:8px}
+.gch{margin-top:clamp(28px,4vw,48px)}
+.gcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.gc .gt{display:flex;align-items:center;gap:10px;font-size:15px}.gc .gt .flag{width:34px;flex:none}.gc .gt .flag svg{display:block;width:34px;height:auto;border-radius:4px}
+.gc .gt small{margin-left:auto;color:var(--mute);font-size:13px;font-weight:600}
+.gc .md{display:flex;justify-content:space-between;gap:6px}.gc .md div{flex:1;display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mute);gap:3px}
+.gcm{width:58px;height:58px;display:block}.gc .off .gcm{filter:grayscale(1);opacity:.35}
+.gc .pb2{height:6px;background:var(--surf);border-radius:9px;overflow:hidden}.gc .pb2 i{display:block;height:100%;background:#f59e0b;border-radius:9px}
+.gc .nx{font-size:12px;color:var(--mute)}
+.ti .gcm{width:48px;height:48px}.ti:has(.gcm){background:none}
 .bdg .pb2 i{display:block;height:100%;background:#f59e0b;border-radius:9px}
 .bdg small{font-size:12px;color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,24px);opacity:0;pointer-events:none;z-index:70;background:var(--ink);color:var(--bg);padding:12px 14px 12px 12px;border-radius:20px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 40px rgba(0,0,0,.3);transition:opacity .3s,transform .3s;max-width:calc(100vw - 24px)}
@@ -1361,15 +1371,25 @@ const BADGES=[
  ["m100","🧠","Bonne mémoire","100 mots en mémoire","mem",100],["m500","🐘","Mémoire d'éléphant","500 mots en mémoire","mem",500],["m2000","💎","Encyclopédie","2 000 mots en mémoire","mem",2000],
  ["g3","🌍","Polyglotte","Réussir des leçons dans 3 langues","langs",3],["g7","🗺️","Grand voyageur","Réussir des leçons dans 7 langues","langs",7],
  ["full","🏆","Langue terminée","Réussir toutes les leçons d'une langue","full",1]];
-const earned=S=>BADGES.filter(b=>S[b[4]]>=b[5]).map(b=>b[0]);
-let toastT=0;const toast=html=>{const t=$("toast");t.innerHTML=html;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),5200)};
+const GCT=[["b","bronze",300,["#f6d2ad","#cd7f32","#7a3f12"]],["f","fer",1000,["#f1f4f7","#9aa3ab","#4b535b"]],["o","or",2500,["#fff7c2","#fbbf24","#a16207"]]];
+const xpOf=l=>{let x=0;for(const id of (LIDS[l]||LIDS._)){const v=done[key(l,id)];if(v)x+=v>=100?15:10}
+ for(let i=0;i<17;i++){if(done[key(l,"bilan"+i)]>=80)x+=30;if(done[key(l,"dlg"+i)]>=80)x+=20}
+ const p=l+"|";for(const k in srs)if(k.startsWith(p))x++;return x};
+const gcSvg=(t,uid)=>{const c=t[3],g="gcg"+t[0]+uid;return `<svg class="gcm" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="${g}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${c[0]}"/><stop offset=".55" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient></defs><circle cx="32" cy="32" r="30" fill="url(#${g})" stroke="${c[2]}" stroke-width="2"/><path d="M23 56 21 44Q15 38 17 27 19 14 31 11 41 9 46 15L47 21 46 25 51 31 47 33 48 36 46 38 47 41 45 43 47 46Q44 50 37 50L34 51 35 56Z" fill="${c[2]}" opacity=".9"/><path d="M35 24 48 23 47 28 41 28Z" fill="#111" opacity=".85"/></svg>`};
+const gcIds=()=>{const o=[];for(const l of Object.keys(LANGS)){const x=xpOf(l);for(const t of GCT)if(x>=t[2])o.push("gc-"+t[0]+"-"+l)}return o};
+const GCN=()=>Object.keys(LANGS).length*3;
+const bInfo=id=>{const m=id.match(/^gc-(\w)-(\w+)$/);if(m){const t=GCT.find(t=>t[0]===m[1]);return[id,gcSvg(t,"t"),`Giga Chad ${t[1]} · ${LANGS[m[2]]?LANGS[m[2]].fr:m[2]}`]}return BADGES.find(b=>b[0]===id)};
+const earned=S=>BADGES.filter(b=>S[b[4]]>=b[5]).map(b=>b[0]).concat(gcIds());
+let toastT=0;const toast=html=>{const t=$("toast");if(!t)return void setTimeout(()=>toast(html),400);t.innerHTML=html;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),5200)};
 function checkBadges(silent){let prev=null;try{prev=JSON.parse(localStorage.getItem("dx-badges")||"null")}catch(e){}
  const now=earned(bstats());try{localStorage.setItem("dx-badges",JSON.stringify(now))}catch(e){}{const c=$("bdgCnt");if(c)c.textContent=now.length}
  if(prev===null||silent===true)return;const nw=now.filter(x=>!prev.includes(x));if(!nw.length)return;
- const b=BADGES.find(b=>b[0]===nw[0]);toast(`<span class="ti">${b[1]}</span><span><small>Nouveau badge${nw.length>1?"s":""} !</small><b>${esc(b[2])}</b>${nw.length>1?` et ${nw.length-1} autre${nw.length>2?"s":""}`:""}</span><a class="btn" href="#badges">Voir</a>`)}
+ const b=bInfo(nw[0]);if(!b)return;toast(`<span class="ti">${b[1]}</span><span><small>Nouveau badge${nw.length>1?"s":""} !</small><b>${esc(b[2])}</b>${nw.length>1?` et ${nw.length-1} autre${nw.length>2?"s":""}`:""}</span><a class="btn" href="#badges">Voir</a>`)}
 function drawBadges(){const S=bstats(),e=new Set(earned(S));
- $("bdgN").textContent=`${e.size} badge${e.size>1?"s":""} obtenu${e.size>1?"s":""} sur ${BADGES.length}. Ils se débloquent en réussissant leçons, bilans, dialogues et révisions.`;
- $("bdgs").innerHTML=BADGES.map(b=>{const v=Math.min(S[b[4]],b[5]),ok=e.has(b[0]);return `<div class="bdg${ok?"":" off"}"><div class="ic" aria-hidden="true">${b[1]}</div><b>${esc(b[2])}</b><span>${esc(b[3])}</span>${ok?`<em>Obtenu ✓</em>`:`<div class="pb2"><i style="width:${v/b[5]*100}%"></i></div><small>${v} / ${b[5]}</small>`}</div>`}).join("")}
+ $("bdgN").textContent=`${e.size} badge${e.size>1?"s":""} obtenu${e.size>1?"s":""} sur ${BADGES.length+GCN()}. Ils se débloquent en réussissant leçons, bilans, dialogues et révisions.`;
+ $("bdgs").innerHTML=BADGES.map(b=>{const v=Math.min(S[b[4]],b[5]),ok=e.has(b[0]);return `<div class="bdg${ok?"":" off"}"><div class="ic" aria-hidden="true">${b[1]}</div><b>${esc(b[2])}</b><span>${esc(b[3])}</span>${ok?`<em>Obtenu ✓</em>`:`<div class="pb2"><i style="width:${v/b[5]*100}%"></i></div><small>${v} / ${b[5]}</small>`}</div>`}).join("")
+ $("gcs").innerHTML=Object.keys(LANGS).map(l=>{const x=LANGS[l],xp=xpOf(l),nt=GCT.find(t=>xp<t[2]),pv=nt?(GCT[GCT.indexOf(nt)-1]||[0,0,0])[2]:0;
+  return `<div class="gc"><div class="gt"><span class="flag">${x.flag||""}</span><b>${esc(x.fr)}</b><small>${xp} XP</small></div><div class="md">${GCT.map(t=>`<div class="${xp>=t[2]?"":"off"}">${gcSvg(t,l)}<span>${t[1][0].toUpperCase()+t[1].slice(1)} · ${t[2]}</span></div>`).join("")}</div>${nt?`<div class="pb2"><i style="width:${Math.min(100,(xp-pv)/(nt[2]-pv)*100)}%"></i></div><span class="nx">Prochain : Giga Chad ${nt[1]} à ${nt[2]} XP</span>`:`<span class="nx">Tous les Giga Chad obtenus ✓</span>`}</div>`}).join("")}
 
 /* dialogues (niveau 2) */
 let dcur=null,dtr=true,DQ=null,dseq=0;
