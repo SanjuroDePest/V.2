@@ -114,7 +114,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
     <span class="kick">★ Les langues et les identités d'Europe</span>
     <h1>Apprenez les langues <em>d'Europe</em>, une leçon à la fois.</h1>
     <p>Des leçons courtes par thème : écoutez, révisez avec des cartes mémoire, jouez à associer les mots, puis validez avec un quiz. Gratuit, sans inscription obligatoire.</p>
-    <div class="cta"><a class="btn gold" href="#langues">Choisir une langue</a><a class="btn g" href="#methode">Comment ça marche</a></div>
+    <div class="cta"><a class="btn gold" href="#langues">Choisir une langue</a><a class="btn g" href="#badges">Mes badges</a><a class="btn g" href="#methode">Comment ça marche</a></div>
     <div class="nums"><div><b id="hL"></b><small>langues</small></div><div><b id="hLs"></b><small>leçons</small></div><div><b id="hW"></b><small>mots et phrases</small></div></div>
   </div>
   <div class="cloud" aria-hidden="true">
@@ -163,6 +163,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .mc h3{font-size:20px;margin-bottom:6px}
 .mc p{margin:0;color:var(--mute);font-size:15px}
 </style>
+<section class="wrap bdgsec" id="badges"><div class="sh"><h2>Vos badges</h2><p id="bdgN"></p></div><div class="bdgs" id="bdgs"></div></section>
 <section class="meth" id="methode"><div class="wrap">
   <div class="sh"><h2>Quatre étapes par leçon</h2><p>5 à 10 minutes suffisent.</p></div>
   <div class="mg4">
@@ -214,7 +215,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
     <div class="sub" id="bFr"></div>
     <p class="desc" id="bDesc"></p>
     <div class="bstats" id="bStats"></div>
-    <div class="bact"><a class="btn w" id="bGo" href="#">Commencer</a><a class="btn g" id="bRev" href="#">Révisions</a><button class="btn g" type="button" data-jump="abc" id="bAbc" hidden>Alphabet</button><button class="btn g" type="button" data-jump="lexique">Lexique</button><button class="btn g" type="button" data-jump="pron">Prononciation</button><button class="btn g" type="button" data-jump="carte" id="bMap" hidden>Carte</button></div>
+    <div class="bact"><a class="btn w" id="bGo" href="#">Commencer</a><a class="btn g" id="bRev" href="#">Révisions</a><a class="btn g" id="bDlg" href="#" hidden>Dialogues</a><button class="btn g" type="button" data-jump="abc" id="bAbc" hidden>Alphabet</button><button class="btn g" type="button" data-jump="lexique">Lexique</button><button class="btn g" type="button" data-jump="pron">Prononciation</button><button class="btn g" type="button" data-jump="carte" id="bMap" hidden>Carte</button></div>
   </div></div>
 
 <style>
@@ -354,6 +355,51 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
   </div></section>
 </section>
 
+<style>
+.lc.dlgc{background:light-dark(#fff8eb,#1f1a12);border-style:solid;border-color:light-dark(#f5d9a8,#3a3020)}
+.lc.dlgc .no{background:var(--lc);color:#fff;font-size:17px}
+.dsit{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.dbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.dbar .btn svg{width:14px;height:14px;fill:currentColor;margin-right:4px}
+.dl{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.bub2{display:flex;gap:10px;align-items:flex-end;max-width:90%}
+.bub2.r{align-self:flex-end;flex-direction:row-reverse}
+.bub2 .av{width:38px;height:38px;border-radius:50%;background:var(--surf);display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.bub2.r .av{background:var(--lc);color:#fff}
+.bub2 .bx{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 20px 6px;padding:10px 16px;transition:box-shadow .2s,border-color .2s}
+.bub2.r .bx{border-radius:20px 20px 6px 20px;background:var(--surf)}
+.bub2 .bx small{display:block;font-size:12px;color:var(--mute);font-weight:700;margin-bottom:2px}
+.bub2 .bx b{font-size:18px;font-weight:700;display:block;line-height:1.35}
+.bub2 .bx i{display:block;font-style:normal;color:var(--mute);font-size:15px;margin-top:3px}
+.bub2 .bx .rom{display:block}
+.dl.not .bx > i:not(.rom){display:none}
+.bub2 .play{width:38px;height:38px}
+.bub2.on .bx{border-color:var(--lct);box-shadow:0 0 0 2px var(--lct) inset}
+.ord{min-height:62px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;align-content:flex-start}
+.ord.r{border-color:var(--ok);border-style:solid}.ord.w{border-color:var(--bad);border-style:solid}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tok{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;min-height:46px;box-shadow:0 2px 0 var(--line)}
+.tok.u{visibility:hidden}
+.qz .qq small{display:block}
+.bdgsec{padding-block:clamp(28px,4vw,56px)}
+.bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.bdg{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bdg .ic{width:68px;height:68px;border-radius:50%;margin-bottom:8px;display:grid;place-items:center;font-size:34px;background:radial-gradient(circle at 35% 30%,#fff7c2,#fbbf24 55%,#d97706);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15),0 6px 14px -6px rgba(217,119,6,.6)}
+.bdg.off .ic{background:var(--surf);box-shadow:none;filter:grayscale(1);opacity:.45}
+.bdg b{font-size:15px}
+.bdg span{font-size:13px;color:var(--mute);line-height:1.35}
+.bdg em{font-style:normal;font-size:13px;font-weight:700;color:#b45309;margin-top:6px}
+.bdg .pb2{width:80%;height:6px;background:var(--surf);border-radius:9px;overflow:hidden;margin-top:8px}
+.bdg .pb2 i{display:block;height:100%;background:#f59e0b;border-radius:9px}
+.bdg small{font-size:12px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,24px);opacity:0;pointer-events:none;z-index:70;background:var(--ink);color:var(--bg);padding:12px 14px 12px 12px;border-radius:20px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 40px rgba(0,0,0,.3);transition:opacity .3s,transform .3s;max-width:calc(100vw - 24px)}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast .ti{font-size:30px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff7c2,#fbbf24 55%,#d97706);flex:none}
+#toast small{display:block;font-size:12px;opacity:.75}
+#toast b{font-size:16px}
+#toast .btn{min-height:34px;padding:4px 14px;background:var(--bg);color:var(--ink);border-color:var(--bg)}
+#badges{scroll-margin-top:90px}
+</style>
 <!-- LEÇON -->
 <style>
 .lhd{background:var(--lc);color:#fff}
@@ -484,7 +530,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 
 <script>
 {
-const CUR_LV=[["Premiers pas", "Saluer, se présenter, poser des questions"], ["Les nombres", "Compter de 0 à un milliard, l'heure et les prix"], ["Construire des phrases", "Les verbes et les petits mots indispensables"], ["La famille", "La famille, les amis et les fêtes"], ["Le temps", "Jours, mois, saisons et météo"], ["Décrire et échanger", "Couleurs, émotions, descriptions et conversation"], ["Nourriture", "Du marché au restaurant"], ["En ville", "Magasins, achats, transports"], ["Voyager", "Aéroport, hôtel, tourisme"], ["Corps et santé", "Le corps, le médecin, les urgences"], ["La maison", "Pièces, meubles et tâches"], ["Vêtements", "S'habiller et prendre soin de soi"], ["Travail", "Métiers, bureau, emploi"], ["Numérique", "Internet, téléphone, réseaux"], ["Loisirs", "Sport, musique, plage et culture"], ["École et savoir", "La classe, les matières, le monde"], ["Animaux", "De la ferme à l'océan"]];const LIDS={"_":["salut","essent","politesse","presenter","questions","pronoms","phrases","motsutiles","n1","n2","n4","n3","n7","n5","n8","n9","n6","n10","heure","prix","verbes","verbes2","aime","veux","besoin","possessifs","prepositions","conjonctions","famille","famille2","amis","fetes","jours","mois","saisons","meteo","exptemps","couleurs","adjectifs","contraires","decrire","sentiments","indefinis","conversation","aliments","boissons","fruits","legumes","viande","poisson","boulangerie","epices","repas","cuisiner","resto","gouts","regime","addition","ville","magasins","rue","achats","achatvet","banque","transport","chemin","poste","voyage","aeroport","douane","avion","hotel","logement","depart","tourisme","corps","visage","organes","medecin","malade","pharmacie","hygiene","urgences","maison","meubles","objets","sdb","ustensiles","table","taches","vetements","hiver","accessoires","beaute","metiers","metiers2","bureau","fournitures","emploi","entretien","reunion","internet","ordi","email","enligne","telephone","reseaux","sport","loisirs","musique","plage","arts","jouets","scolaire","classe","matieres","geo","univers","nature","animaux","sauvages","mer","insectes","oiseaux"],"eu":["agurrak","oinarriak","politesse","presenter","questions","pronoms","esaldiak","motsutiles","zenbakiak","zenb11","zenb21","zenbhamarrekoak","n7","zenb100","n8","n9","zenbordinalak","n10","denbora","prix","aditzak","verbes2","aime","veux","besoin","possessifs","prepositions","conjonctions","familia","famille2","amis","fetes","egunak","hilabeteak","saisons","eguraldia","exptemps","koloreak","adjectifs","contraires","decrire","sentimenduak","indefinis","conversation","janaria","boissons","fruits","legumes","viande","poisson","boulangerie","epices","repas","cuisiner","jatetxean","gouts","regime","addition","hiria","magasins","rue","achats","achatvet","banque","transport","chemin","poste","voyage","aeroport","douane","avion","hotel","logement","depart","tourisme","gorputza","visage","organes","medecin","malade","pharmacie","hygiene","urgences","etxea","meubles","objets","sdb","ustensiles","table","taches","vetements","hiver","accessoires","beaute","lanbideak","metiers2","bureau","fournitures","emploi","entretien","reunion","internet","ordi","email","enligne","telephone","reseaux","sport","loisirs","musique","plage","arts","jouets","scolaire","classe","matieres","geo","univers","nature","animaliak","sauvages","mer","insectes","oiseaux"],"it":["saluti","essenziali","politesse","presenter","questions","pronoms","frasi","motsutiles","numeri","numeri11","numeri21","decine","n7","centinaia","n8","n9","ordinali","n10","ora","prix","verbi","verbes2","aime","veux","besoin","possessifs","prepositions","conjonctions","famiglia","famille2","amis","fetes","giorni","mesi","saisons","meteo","exptemps","colori","adjectifs","contraires","decrire","sentimenti","indefinis","conversation","cibo","boissons","fruits","legumes","viande","poisson","boulangerie","epices","repas","cuisiner","ristorante","gouts","regime","addition","citta","magasins","rue","achats","achatvet","banque","transport","chemin","poste","viaggio","aeroport","douane","avion","hotel","logement","depart","tourisme","corpo","visage","organes","medecin","malade","pharmacie","hygiene","urgences","casa","meubles","objets","sdb","ustensiles","table","taches","vestiti","hiver","accessoires","beaute","lavoro","metiers2","bureau","fournitures","emploi","entretien","reunion","internet","ordi","email","enligne","telephone","reseaux","sport","loisirs","musique","plage","arts","jouets","scolaire","classe","matieres","geo","univers","nature","animali","sauvages","mer","insectes","oiseaux"]};const LMETA={"eu":{"n":124,"nw":1335},"it":{"n":124,"nw":1356},"hu":{"n":124,"nw":1355},"de":{"n":124,"nw":1238},"pl":{"n":124,"nw":1242},"sv":{"n":124,"nw":1245},"es":{"n":124,"nw":1238},"et":{"n":124,"nw":1233},"uk":{"n":124,"nw":1233},"lv":{"n":124,"nw":1230},"lt":{"n":124,"nw":1228},"nl":{"n":124,"nw":1235},"ro":{"n":124,"nw":1230},"fi":{"n":124,"nw":1272},"cs":{"n":124,"nw":1277},"da":{"n":124,"nw":1277},"el":{"n":124,"nw":1274},"en":{"n":124,"nw":1270},"ga":{"n":124,"nw":1270},"ca":{"n":124,"nw":1271},"br":{"n":124,"nw":1240}};const LVER="5974e1c9";
+const CUR_LV=[["Premiers pas", "Saluer, se présenter, poser des questions"], ["Les nombres", "Compter de 0 à un milliard, l'heure et les prix"], ["Construire des phrases", "Les verbes et les petits mots indispensables"], ["La famille", "La famille, les amis et les fêtes"], ["Le temps", "Jours, mois, saisons et météo"], ["Décrire et échanger", "Couleurs, émotions, descriptions et conversation"], ["Nourriture", "Du marché au restaurant"], ["En ville", "Magasins, achats, transports"], ["Voyager", "Aéroport, hôtel, tourisme"], ["Corps et santé", "Le corps, le médecin, les urgences"], ["La maison", "Pièces, meubles et tâches"], ["Vêtements", "S'habiller et prendre soin de soi"], ["Travail", "Métiers, bureau, emploi"], ["Numérique", "Internet, téléphone, réseaux"], ["Loisirs", "Sport, musique, plage et culture"], ["École et savoir", "La classe, les matières, le monde"], ["Animaux", "De la ferme à l'océan"]];const LIDS={"_":["salut","essent","politesse","presenter","questions","pronoms","phrases","motsutiles","n1","n2","n4","n3","n7","n5","n8","n9","n6","n10","heure","prix","verbes","verbes2","aime","veux","besoin","possessifs","prepositions","conjonctions","famille","famille2","amis","fetes","jours","mois","saisons","meteo","exptemps","couleurs","adjectifs","contraires","decrire","sentiments","indefinis","conversation","aliments","boissons","fruits","legumes","viande","poisson","boulangerie","epices","repas","cuisiner","resto","gouts","regime","addition","ville","magasins","rue","achats","achatvet","banque","transport","chemin","poste","voyage","aeroport","douane","avion","hotel","logement","depart","tourisme","corps","visage","organes","medecin","malade","pharmacie","hygiene","urgences","maison","meubles","objets","sdb","ustensiles","table","taches","vetements","hiver","accessoires","beaute","metiers","metiers2","bureau","fournitures","emploi","entretien","reunion","internet","ordi","email","enligne","telephone","reseaux","sport","loisirs","musique","plage","arts","jouets","scolaire","classe","matieres","geo","univers","nature","animaux","sauvages","mer","insectes","oiseaux"],"eu":["agurrak","oinarriak","politesse","presenter","questions","pronoms","esaldiak","motsutiles","zenbakiak","zenb11","zenb21","zenbhamarrekoak","n7","zenb100","n8","n9","zenbordinalak","n10","denbora","prix","aditzak","verbes2","aime","veux","besoin","possessifs","prepositions","conjonctions","familia","famille2","amis","fetes","egunak","hilabeteak","saisons","eguraldia","exptemps","koloreak","adjectifs","contraires","decrire","sentimenduak","indefinis","conversation","janaria","boissons","fruits","legumes","viande","poisson","boulangerie","epices","repas","cuisiner","jatetxean","gouts","regime","addition","hiria","magasins","rue","achats","achatvet","banque","transport","chemin","poste","voyage","aeroport","douane","avion","hotel","logement","depart","tourisme","gorputza","visage","organes","medecin","malade","pharmacie","hygiene","urgences","etxea","meubles","objets","sdb","ustensiles","table","taches","vetements","hiver","accessoires","beaute","lanbideak","metiers2","bureau","fournitures","emploi","entretien","reunion","internet","ordi","email","enligne","telephone","reseaux","sport","loisirs","musique","plage","arts","jouets","scolaire","classe","matieres","geo","univers","nature","animaliak","sauvages","mer","insectes","oiseaux"],"it":["saluti","essenziali","politesse","presenter","questions","pronoms","frasi","motsutiles","numeri","numeri11","numeri21","decine","n7","centinaia","n8","n9","ordinali","n10","ora","prix","verbi","verbes2","aime","veux","besoin","possessifs","prepositions","conjonctions","famiglia","famille2","amis","fetes","giorni","mesi","saisons","meteo","exptemps","colori","adjectifs","contraires","decrire","sentimenti","indefinis","conversation","cibo","boissons","fruits","legumes","viande","poisson","boulangerie","epices","repas","cuisiner","ristorante","gouts","regime","addition","citta","magasins","rue","achats","achatvet","banque","transport","chemin","poste","viaggio","aeroport","douane","avion","hotel","logement","depart","tourisme","corpo","visage","organes","medecin","malade","pharmacie","hygiene","urgences","casa","meubles","objets","sdb","ustensiles","table","taches","vestiti","hiver","accessoires","beaute","lavoro","metiers2","bureau","fournitures","emploi","entretien","reunion","internet","ordi","email","enligne","telephone","reseaux","sport","loisirs","musique","plage","arts","jouets","scolaire","classe","matieres","geo","univers","nature","animali","sauvages","mer","insectes","oiseaux"]};const LMETA={"eu":{"n":124,"nw":1335},"it":{"n":124,"nw":1356},"hu":{"n":124,"nw":1355},"de":{"n":124,"nw":1238},"pl":{"n":124,"nw":1242},"sv":{"n":124,"nw":1245},"es":{"n":124,"nw":1238,"nd":17},"et":{"n":124,"nw":1233},"uk":{"n":124,"nw":1233},"lv":{"n":124,"nw":1230},"lt":{"n":124,"nw":1228},"nl":{"n":124,"nw":1235},"ro":{"n":124,"nw":1230},"fi":{"n":124,"nw":1272},"cs":{"n":124,"nw":1277},"da":{"n":124,"nw":1277},"el":{"n":124,"nw":1274},"en":{"n":124,"nw":1270},"ga":{"n":124,"nw":1270},"ca":{"n":124,"nw":1271},"br":{"n":124,"nw":1240}};const LVER="b780cd44";
 const LANGS={
  eu:{fr:"Basque",flag:"<svg viewBox=\"0 0 50 28\" role=\"img\" aria-label=\"Drapeau du Pays basque (ikurriña)\"><rect width=\"50\" height=\"28\" fill=\"#D52B1E\"/><path d=\"M0 0L50 28M0 28L50 0\" stroke=\"#009B48\" stroke-width=\"4.4\"/><path d=\"M25 0V28M0 14H50\" stroke=\"#fff\" stroke-width=\"3.8\"/></svg>",nat:"Euskara",hi:"Kaixo",c:"#0f8a5f",ct:"light-dark(#0f8a5f,#4fd19b)",tts:["eu","es"],aud:"Google",adj:"basque",L:null,P:null,
   desc:"Une langue unique en Europe, sans parenté connue, parlée de part et d'autre des Pyrénées. Ce cours suit le basque unifié (euskara batua).",
@@ -897,7 +943,7 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ra
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 const PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
 let done={};try{done=JSON.parse(localStorage.getItem("mintza-done")||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem("mintza-done",JSON.stringify(done))}catch(e){}if(typeof syncSoon==="function")syncSoon()};
+const save=()=>{try{localStorage.setItem("mintza-done",JSON.stringify(done))}catch(e){}if(typeof syncSoon==="function")syncSoon();if(typeof checkBadges==="function")setTimeout(checkBadges,60)};
 const key=(lg,id)=>lg==="eu"?id:lg+"-"+id;
 const doneIn=lg=>(LIDS[lg]||LIDS._).filter(id=>done[key(lg,id)]).length;
 let lg="eu",cur=null;
@@ -952,7 +998,7 @@ $("vsp").addEventListener("click",()=>{slowV=!slowV;try{localStorage.setItem("dx
 const DAY=()=>Math.floor((Date.now()/60000-new Date().getTimezoneOffset())/1440);
 const IV=[0,1,3,7,16,35];
 let srs={},days=[];try{srs=JSON.parse(localStorage.getItem("dx-srs")||"{}");days=JSON.parse(localStorage.getItem("dx-days")||"[]")}catch(e){}
-const saveSrs=()=>{try{localStorage.setItem("dx-srs",JSON.stringify(srs));localStorage.setItem("dx-days",JSON.stringify(days))}catch(e){}if(typeof syncSoon==="function")syncSoon()};
+const saveSrs=()=>{try{localStorage.setItem("dx-srs",JSON.stringify(srs));localStorage.setItem("dx-days",JSON.stringify(days))}catch(e){}if(typeof syncSoon==="function")syncSoon();if(typeof checkBadges==="function")setTimeout(checkBadges,60)};
 const sk=(l,w)=>l+"|"+w[0];
 const markDay=()=>{const d=DAY();if(!days.includes(d)){days.push(d);days=days.slice(-400)}};
 const streak=()=>{const s=new Set(days);let d=DAY();if(!s.has(d))d--;let n=0;while(s.has(d)){n++;d--}return n};
@@ -964,7 +1010,7 @@ const dueList=l=>{const m=wordMap(l),d=DAY(),out=[];for(const k of srsOf(l)){con
 /* migration : les leçons déjà réussies entrent dans les révisions, étalées sur une semaine */
 const migrate=l=>{try{if(localStorage.getItem("dx-srs-mig")||localStorage.getItem("dx-srs-mig-"+l))return;const d=DAY();let i=0;for(const L of LANGS[l].L)if(done[key(l,L.id)]){for(const w of L.w){const k=sk(l,w);if(!srs[k])srs[k]=[2,d+(i%7),1]}i++}localStorage.setItem("dx-srs-mig-"+l,"1");saveSrs()}catch(e){}};
 /* chargement des leçons d'une langue, à la demande */
-const LP={},LW={};window.DX_LOAD=(l,j)=>{LANGS[l].L=j.L;LANGS[l].P=j.P;migrate(l);if(LW[l])LW[l]()};
+const LP={},LW={};window.DX_LOAD=(l,j)=>{LANGS[l].L=j.L;LANGS[l].P=j.P;LANGS[l].D=j.D||null;migrate(l);if(LW[l])LW[l]()};
 const loadLang=l=>LP[l]||(LP[l]=new Promise((ok,ko)=>{LW[l]=ok;const s=document.createElement("script");s.src=`lessons-${l}.js?v=${LVER}`;s.async=true;s.onerror=()=>{s.remove();delete LP[l];ko(new Error("load"))};document.head.appendChild(s)}));
 
 /* vérification des réponses écrites */
@@ -1003,9 +1049,9 @@ const SP={};const specials=()=>{if(LANGS[lg].kb)return LANGS[lg].kb;if(SP[lg])re
 /* accueil */
 const allW=Object.keys(LANGS).reduce((s,k)=>s+LMETA[k].nw,0);
 const home=()=>{
- $("hL").textContent=Object.keys(LANGS).length;$("hLs").textContent=Object.keys(LANGS).reduce((s,k)=>s+LMETA[k].n,0);$("hW").textContent=allW;
+ drawBadges();$("hL").textContent=Object.keys(LANGS).length;$("hLs").textContent=Object.keys(LANGS).reduce((s,k)=>s+LMETA[k].n,0);$("hW").textContent=allW;
  $("lgrid").innerHTML=Object.entries(LANGS).map(([k,x])=>{const d=doneIn(k),n=LMETA[k].n,w=LMETA[k].nw;
-  return `<a class="lcd" href="#${k}" style="background:${x.c}"><span class="wm">${esc(x.hi)}</span><span class="ltop"><small>${esc(x.fr)}</small><span class="flag">${x.flag||""}</span></span><h3>${esc(x.nat)}</h3><p>${n} leçons · ${w} mots et phrases</p><div class="pb"><i style="width:${d/n*100}%"></i></div><small>${d?`${d} / ${n} leçons réussies`:"Pas encore commencé"}</small><span class="btn w" style="margin-top:12px">${d?"Continuer":"Commencer"} →</span></a>`}).join("")
+  return `<a class="lcd" href="#${k}" style="background:${x.c}"><span class="wm">${esc(x.hi)}</span><span class="ltop"><small>${esc(x.fr)}</small><span class="flag">${x.flag||""}</span></span><h3>${esc(x.nat)}</h3><p>${n} leçons · ${w} mots et phrases${LMETA[k].nd?` · ${LMETA[k].nd} dialogues`:""}</p><div class="pb"><i style="width:${d/n*100}%"></i></div><small>${d?`${d} / ${n} leçons réussies`:"Pas encore commencé"}</small><span class="btn w" style="margin-top:12px">${d?"Continuer":"Commencer"} →</span></a>`}).join("")
  +`<div class="soon"><b>D'autres langues arrivent</b><span>Le site s'enrichit régulièrement de nouvelles langues et de nouvelles leçons.</span></div>`;
 };
 
@@ -1014,12 +1060,13 @@ const nextLesson=()=>LANGS[lg].L.find(l=>!done[key(lg,l.id)])||LANGS[lg].L[0];
 const langPage=()=>{
  const x=LANGS[lg],n=x.L.length,d=doneIn(lg),w=x.L.reduce((a,l)=>a+l.w.length,0);
  $("bWm").textContent=x.hi;$("bNat").textContent=x.nat;$("bFr").textContent=x.fr;$("bDesc").textContent=x.desc;
- $("bStats").innerHTML=`<div><b>${n}</b><small>leçons</small></div><div><b>${w}</b><small>mots et phrases</small></div><div><b>${d} / ${n}</b><small>leçons réussies</small></div>${srsOf(lg).length?`<div><b>${srsOf(lg).length}</b><small>mots en mémoire</small></div>`:""}${streak()?`<div><b>${streak()} j</b><small>série en cours</small></div>`:""}`;
+ $("bStats").innerHTML=`<div><b>${n}</b><small>leçons</small></div><div><b>${w}</b><small>mots et phrases</small></div><div><b>${d} / ${n}</b><small>leçons réussies</small></div>${srsOf(lg).length?`<div><b>${srsOf(lg).length}</b><small>mots en mémoire</small></div>`:""}${x.D?`<div><b>${x.D.length}</b><small>dialogues</small></div>`:""}${streak()?`<div><b>${streak()} j</b><small>série en cours</small></div>`:""}`;
+ {const b=$("bDlg");b.hidden=!x.D;if(x.D){const nd=x.D.find(d=>!done[key(lg,"dlg"+d.lv)])||x.D[0];b.href=`#${lg}-dlg${nd.lv}`}}
  const nx=nextLesson();$("bGo").href=`#${lg}-${nx.id}`;$("bGo").textContent=d?`Continuer : ${nx.fr}`:"Commencer la leçon 1";
  {const due=dueList(lg).length,b=$("bRev");b.href=`#${lg}-revision`;b.textContent=due?`Révisions du jour (${due})`:"Révisions";b.hidden=!srsOf(lg).length}
  $("levels").innerHTML=`<nav class="secnav" aria-label="Thèmes">${x.lv.map((v,i)=>`<button type="button" data-sec="${i}">${esc(v[0])}</button>`).join("")}</nav>`+x.lv.map((v,i)=>{const ls=x.L.filter(l=>l.lv===i);const dd=ls.filter(l=>done[key(lg,l.id)]).length;
   return `<div class="lvh" id="sec-${i}"><h2>${esc(v[0])}</h2><span>${esc(v[1])} · ${dd} / ${ls.length} réussies</span></div><div class="grid">${ls.map(l=>{const no=x.L.indexOf(l)+1,s=done[key(lg,l.id)];
-   return `<a class="lc${s?" done":""}" href="#${lg}-${l.id}"><span class="no">${no}</span><h3>${esc(l.fr)}</h3><em>${esc(l.eu)}</em><small>${l.w.length} mots</small>${s?`<span class="ok">✓ ${s} %</span>`:""}</a>`}).join("")}${(()=>{const bs=done[key(lg,"bilan"+i)];return `<a class="lc bil${bs?" done":""}" href="#${lg}-bilan${i}"><span class="no">★</span><h3>Bilan de la section</h3><em>Toutes les leçons mélangées</em><small>15 questions</small>${bs?`<span class="ok">✓ ${bs} %</span>`:""}</a>`})()}</div>`}).join("");
+   return `<a class="lc${s?" done":""}" href="#${lg}-${l.id}"><span class="no">${no}</span><h3>${esc(l.fr)}</h3><em>${esc(l.eu)}</em><small>${l.w.length} mots</small>${s?`<span class="ok">✓ ${s} %</span>`:""}</a>`}).join("")}${(()=>{const bs=done[key(lg,"bilan"+i)];return `<a class="lc bil${bs?" done":""}" href="#${lg}-bilan${i}"><span class="no">★</span><h3>Bilan de la section</h3><em>Toutes les leçons mélangées</em><small>15 questions</small>${bs?`<span class="ok">✓ ${bs} %</span>`:""}</a>`})()}${(x.D||[]).filter(d=>d.lv===i).map(d=>{const ds=done[key(lg,"dlg"+i)];return `<a class="lc dlgc${ds?" done":""}" href="#${lg}-dlg${i}"><span class="no" aria-hidden="true">💬</span><h3>Dialogue : ${esc(d.t)}</h3><em>Niveau 2 · ${esc(d.eu)}</em><small>${d.l.length} répliques · écoute et exercices</small>${ds?`<span class="ok">✓ ${ds} %</span>`:""}</a>`}).join("")}</div>`}).join("");
  $("q").value="";$("q").placeholder=`Ex. : maison, ${x.L[0].w[0][0].toLowerCase()}, merci…`;lex();
  $("pIntro").textContent=x.pron;
  $("carte").hidden=!x.geo;$("bMap").hidden=!x.geo;if(x.geo)geoPage();abcPage();
@@ -1298,6 +1345,96 @@ function bilan(i){
 }
 pane().addEventListener("click",e=>{if(e.target.closest("[data-rev]"))review();const b=e.target.closest("[data-bil]");if(b)bilan(+b.dataset.bil)});
 
+/* badges */
+const maxStreak=()=>{const s=[...new Set(days)].sort((a,b)=>a-b);let best=0,c=0,p=null;for(const d of s){c=p!==null&&d===p+1?c+1:1;if(c>best)best=c;p=d}return best};
+const bstats=()=>{let ln=0,lp=0;for(const k of Object.keys(LANGS))for(const id of (LIDS[k]||LIDS._)){const v=done[key(k,id)];if(v){ln++;if(v>=100)lp++}}
+ const ks=Object.keys(done);return{ln,lp,bil:ks.filter(k=>/bilan\d+$/.test(k)&&done[k]>=80).length,dl:ks.filter(k=>/dlg\d+$/.test(k)&&done[k]>=80).length,
+ langs:Object.keys(LANGS).filter(k=>doneIn(k)>0).length,full:Object.keys(LANGS).filter(k=>doneIn(k)>=LMETA[k].n).length,st:Math.max(maxStreak(),streak()),mem:Object.keys(srs).length}};
+const BADGES=[
+ ["first","🌱","Premier pas","Réussir une première leçon","ln",1],["l10","📘","Bon élève","Réussir 10 leçons","ln",10],["l50","📚","Assidu","Réussir 50 leçons","ln",50],["l100","🎓","Centurion","Réussir 100 leçons","ln",100],["l500","🏛️","Érudit","Réussir 500 leçons","ln",500],
+ ["p10","💯","Perfectionniste","Réussir 10 leçons à 100 %","lp",10],
+ ["b1","⭐","Section validée","Réussir un bilan de section","bil",1],["b10","🌟","As des bilans","Réussir 10 bilans de section","bil",10],
+ ["d1","💬","Premier dialogue","Réussir un dialogue","dl",1],["d10","🗣️","Bavard","Réussir 10 dialogues","dl",10],
+ ["s3","🔥","Lancé","Apprendre 3 jours d'affilée","st",3],["s7","⚡","Une semaine","Apprendre 7 jours d'affilée","st",7],["s30","🏅","Un mois","Apprendre 30 jours d'affilée","st",30],
+ ["m100","🧠","Bonne mémoire","100 mots en mémoire","mem",100],["m500","🐘","Mémoire d'éléphant","500 mots en mémoire","mem",500],["m2000","💎","Encyclopédie","2 000 mots en mémoire","mem",2000],
+ ["g3","🌍","Polyglotte","Réussir des leçons dans 3 langues","langs",3],["g7","🗺️","Grand voyageur","Réussir des leçons dans 7 langues","langs",7],
+ ["full","🏆","Langue terminée","Réussir toutes les leçons d'une langue","full",1]];
+const earned=S=>BADGES.filter(b=>S[b[4]]>=b[5]).map(b=>b[0]);
+let toastT=0;const toast=html=>{const t=$("toast");t.innerHTML=html;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),5200)};
+function checkBadges(silent){let prev=null;try{prev=JSON.parse(localStorage.getItem("dx-badges")||"null")}catch(e){}
+ const now=earned(bstats());try{localStorage.setItem("dx-badges",JSON.stringify(now))}catch(e){}
+ if(prev===null||silent===true)return;const nw=now.filter(x=>!prev.includes(x));if(!nw.length)return;
+ const b=BADGES.find(b=>b[0]===nw[0]);toast(`<span class="ti">${b[1]}</span><span><small>Nouveau badge${nw.length>1?"s":""} !</small><b>${esc(b[2])}</b>${nw.length>1?` et ${nw.length-1} autre${nw.length>2?"s":""}`:""}</span><a class="btn" href="#badges">Voir</a>`)}
+function drawBadges(){const S=bstats(),e=new Set(earned(S));
+ $("bdgN").textContent=`${e.size} badge${e.size>1?"s":""} obtenu${e.size>1?"s":""} sur ${BADGES.length}. Ils se débloquent en réussissant leçons, bilans, dialogues et révisions.`;
+ $("bdgs").innerHTML=BADGES.map(b=>{const v=Math.min(S[b[4]],b[5]),ok=e.has(b[0]);return `<div class="bdg${ok?"":" off"}"><div class="ic" aria-hidden="true">${b[1]}</div><b>${esc(b[2])}</b><span>${esc(b[3])}</span>${ok?`<em>Obtenu ✓</em>`:`<div class="pb2"><i style="width:${v/b[5]*100}%"></i></div><small>${v} / ${b[5]}</small>`}</div>`}).join("")}
+
+/* dialogues (niveau 2) */
+let dcur=null,dtr=true,DQ=null,dseq=0;
+const mkUtt=(t,slow)=>{refreshV();const u=new SpeechSynthesisUtterance(t),v=vinfo().v;u.lang=v?vnorm(v).replace(/-([a-z]+)$/,(m,r)=>"-"+r.toUpperCase()):LANGS[lg].tts[0];if(v)u.voice=v;u.rate=slow||slowV?.6:.9;return u};
+const sayCb=(t,cb)=>{let fin=false;const end=()=>{if(!fin){fin=true;cb()}};
+ const b=LANGS[lg].aud&&AUD[lg]&&AUD[lg][t];
+ if(b){try{if(curAud)curAud.pause();const a=new Audio("data:audio/"+(b.startsWith("UklGR")?"wav":"mpeg")+";base64,"+b);a.playbackRate=slowV?.75:1;curAud=a;a.onended=end;a.onerror=end;a.play().catch(end)}catch(e){end()}return}
+ if(!("speechSynthesis" in window)){setTimeout(end,900);return}
+ try{const u=mkUtt(t);u.onend=end;u.onerror=end;speechSynthesis.speak(u);setTimeout(end,Math.max(2500,t.length*170))}catch(e){end()}};
+const playAll=()=>{const id=++dseq,d=dcur;try{speechSynthesis.cancel()}catch(e){}
+ const go=j=>{if(id!==dseq||dcur!==d)return;for(const el of pane().querySelectorAll(".bub2"))el.classList.toggle("on",+el.dataset.li===j);if(j>=d.l.length)return;sayCb(d.l[j][1],()=>setTimeout(()=>go(j+1),350))};go(0)};
+const dkey=()=>key(lg,"dlg"+dcur.lv);
+function dialogue(lv){const x=LANGS[lg];dcur=x.D.find(d=>d.lv===lv);Q=null;DQ=null;dseq++;
+ $("tabs").hidden=true;$("lt").textContent="Dialogue : "+dcur.t;$("ls").textContent=`${dcur.eu} · Niveau 2 · ${x.lv[lv][0]} · ${dcur.l.length} répliques`;dlgListen()}
+const dtabs=t=>`<div class="tabs" role="tablist"><button role="tab" type="button" data-dv="listen" aria-selected="${t==="listen"}">Écouter le dialogue</button><button role="tab" type="button" data-dv="ex" aria-selected="${t==="ex"}">Exercices</button></div>`;
+function dlgListen(){dseq++;DQ=null;const d=dcur,sp=[...new Set(d.l.map(l=>l[0]))];
+ pane().innerHTML=dtabs("listen")+`<p class="dsit">${esc(d.s)}</p><div class="dbar"><button class="btn p" type="button" data-dall>${PLAY} Écouter tout le dialogue</button><button class="btn" type="button" data-dtr>${dtr?"Masquer":"Afficher"} la traduction</button></div>
+ <div class="dl${dtr?"":" not"}">${d.l.map((l,j)=>{const r=sp.indexOf(l[0])>0;return `<div class="bub2${r?" r":""}" data-li="${j}"><span class="av" aria-hidden="true">${esc(l[0][0])}</span><div class="bx"><small>${esc(l[0])}</small><b>${esc(l[1])}</b>${RMh(l[1])}<i>${esc(l[2])}</i></div><button class="play" type="button" data-dl="${j}" aria-label="Écouter la réplique">${PLAY}</button></div>`}).join("")}</div>
+ ${d.n?`<div class="tip" style="margin-top:20px"><b>À retenir</b>${esc(d.n)}</div>`:""}<div class="step"><button class="btn p" type="button" data-dv="ex">Passer aux exercices</button></div>`}
+const strip=t=>t.replace(/^[¿¡«"“(]+|[.,!?;:»"”)…]+$/g,"");
+const wordsOf=s=>s.split(/\s+/).map(strip).filter(Boolean);
+function dlgEx(){dseq++;const d=dcur,V=hasVoice(),all=LANGS[lg].D.flatMap(x=>x.l),qs=[];
+ const dw=[...new Set(d.l.flatMap(l=>wordsOf(l[1])).filter(w=>w.length>=3&&/\p{L}/u.test(w)))];
+ d.l.forEach((l,j)=>{let t=["comp","ord","trou"][j%3];if(V&&j%4===3)t="listen";const ws=wordsOf(l[1]);
+  if(t==="ord"&&(ws.length<3||ws.length>9))t=ws.length>=3?"trou":"comp";
+  let gap=null;if(t==="trou"){const c=ws.filter(w=>w.length>=3&&/\p{L}/u.test(w));if(c.length){const mx=Math.max(...c.map(w=>w.length));gap=shuf(c.filter(w=>w.length>=mx-1))[0]}else t="comp"}
+  const others=shuf(d.l.filter(o=>o!==l)).concat(shuf(all.filter(o=>!d.l.includes(o))));
+  if(t==="comp")qs.push({t,l,opts:shuf([l[2],...others.map(o=>o[2]).filter((v,i,a)=>v!==l[2]&&a.indexOf(v)===i).slice(0,2)]),a:l[2]});
+  else if(t==="listen")qs.push({t,l,opts:shuf([l[1],...others.map(o=>o[1]).filter((v,i,a)=>v!==l[1]&&a.indexOf(v)===i).slice(0,2)]),a:l[1]});
+  else if(t==="trou"){const lo=gap.toLowerCase();const pool=shuf(dw.filter(w=>w.toLowerCase()!==lo));qs.push({t,l,gap,opts:shuf([gap,...pool.slice(0,3)]),a:gap})}
+  else{let sh;let k=0;do{sh=shuf(ws.map((w,i)=>[w,i]))}while(k++<5&&sh.every((x,i)=>x[0]===ws[i]));qs.push({t,l,ws,bank:sh,pick:[]})}});
+ DQ={qs,i:0,score:0,wrong:[],lock:false};drawDQ()}
+function drawDQ(){const q=DQ.qs[DQ.i];if(!q)return endDQ();DQ.lock=false;
+ const T={comp:"Que veut dire cette réplique ?",listen:"Écoutez et choisissez la réplique entendue",trou:"Complétez la réplique",ord:"Remettez les mots dans l'ordre"}[q.t];
+ let body="";
+ if(q.t==="comp")body=`<div class="qq"><small>${esc(q.l[0])} dit :</small><strong>${esc(q.l[1])}</strong>${RMh(q.l[1])}<button class="play sm" type="button" data-dq aria-label="Écouter">${PLAY}</button></div><div class="qo">${q.opts.map((o,i)=>`<button type="button" data-do="${i}">${esc(o)}</button>`).join("")}</div>`;
+ else if(q.t==="listen")body=`<div class="qq"><button class="play" type="button" data-dq aria-label="Écouter la réplique">${PLAY}</button></div><div class="qo">${q.opts.map((o,i)=>`<button type="button" data-do="${i}">${esc(o)}</button>`).join("")}</div>`;
+ else if(q.t==="trou"){let done1=false;const line=q.l[1].split(/(\s+)/).map(p=>{if(!done1&&strip(p)===q.gap){done1=true;return p.replace(q.gap,"_____")}return p}).join("");
+  body=`<div class="qq"><strong>${esc(line)}</strong><small style="margin-top:8px">${esc(q.l[2])}</small></div><div class="qo">${q.opts.map((o,i)=>`<button type="button" data-do="${i}">${esc(o)}</button>`).join("")}</div>`}
+ else body=`<div class="qq"><small>${esc(q.l[2])}</small></div><div class="ord" id="ord" aria-label="Votre phrase"></div><div class="bank" id="bank">${q.bank.map((b,i)=>`<button class="tok" type="button" data-tk="${i}">${esc(b[0])}</button>`).join("")}</div><div class="fcn"><button class="btn" type="button" data-oclr>Effacer</button><button class="btn p" type="button" data-ock>Vérifier</button></div>`;
+ pane().innerHTML=dtabs("ex")+`<div class="qz"><p class="qtitle">Dialogue · ${T}</p><div class="qbar"><i style="width:${DQ.i/DQ.qs.length*100}%"></i></div>${body}<p class="msg" id="dfb" aria-live="polite"></p></div>`;
+ if(q.t==="listen")setTimeout(()=>say(q.l[1]),250)}
+function drawOrd(){const q=DQ.qs[DQ.i];$("ord").innerHTML=q.pick.map((bi,i)=>`<button class="tok" type="button" data-ot="${i}">${esc(q.bank[bi][0])}</button>`).join("");
+ for(const b of $("bank").children)b.classList.toggle("u",q.pick.includes(+b.dataset.tk))}
+function dAns(ok,picked){if(DQ.lock)return;DQ.lock=true;const q=DQ.qs[DQ.i],cq=DQ;if(ok)DQ.score++;else DQ.wrong.push([q.l[1],q.l[2]]);
+ if(q.opts){for(const b of pane().querySelectorAll("[data-do]")){b.disabled=true;if(q.opts[+b.dataset.do]===q.a)b.classList.add("r")}if(picked&&!ok)picked.classList.add("w")}
+ else{for(const b of pane().querySelectorAll(".tok,[data-ock],[data-oclr]"))b.disabled=true;$("ord").classList.add(ok?"r":"w")}
+ $("dfb").innerHTML=`${ok?`<b class="okc">Correct !</b>`:`<b class="badc">La bonne réponse :</b>`}<span style="display:block;color:var(--ink);margin-top:4px"><b>${esc(q.l[1])}</b> = ${esc(q.l[2])}</span>`;
+ say(q.l[1]);const go=()=>{if(DQ!==cq)return;DQ.i++;drawDQ()};
+ if(q.opts&&ok)setTimeout(go,1100);else{$("dfb").insertAdjacentHTML("beforeend",`<div class="fcn"><button class="btn p" type="button" id="dnext">Continuer</button></div>`);$("dnext").onclick=go;setTimeout(()=>{const n=$("dnext");if(n)n.focus()},30)}}
+function endDQ(){const x=LANGS[lg],d=dcur,pct=Math.round(DQ.score/DQ.qs.length*100),ok=pct>=80,k=dkey();
+ if(ok&&(!done[k]||pct>done[k]))done[k]=pct;markDay();saveSrs();if(ok)save();
+ const nx=x.D.find(o=>o.lv>d.lv);
+ pane().innerHTML=resHTML(DQ,ok?"Dialogue réussi, bravo !":"Encore un petit effort !",ok?"Vous comprenez maintenant une vraie conversation. Réécoutez-la de temps en temps en lisant à voix haute.":"Il faut 80 % pour valider le dialogue. Réécoutez-le avec la traduction, puis réessayez.",`<button class="btn" type="button" data-dv="listen">Réécouter le dialogue</button><button class="btn" type="button" data-dv="ex">Recommencer</button>${ok&&nx?`<a class="btn p" href="#${lg}-dlg${nx.lv}">Dialogue suivant : ${esc(nx.t)}</a>`:`<a class="btn" href="#${lg}">Retour à la langue</a>`}`)}
+pane().addEventListener("click",e=>{if(!dcur||!$("tabs").hidden)return;const T=e.target;
+ const dv=T.closest("[data-dv]");if(dv){dv.dataset.dv==="ex"?dlgEx():dlgListen();window.scrollTo({top:0,behavior:"smooth"});return}
+ if(T.closest("[data-dall]")){playAll();return}
+ if(T.closest("[data-dtr]")){dtr=!dtr;const l=pane().querySelector(".dl");if(l)l.classList.toggle("not",!dtr);T.closest("[data-dtr]").textContent=(dtr?"Masquer":"Afficher")+" la traduction";return}
+ const dl=T.closest("[data-dl]");if(dl){dseq++;const j=+dl.dataset.dl;for(const el of pane().querySelectorAll(".bub2"))el.classList.toggle("on",+el.dataset.li===j);say(dcur.l[j][1]);return}
+ if(!DQ)return;const q=DQ.qs[DQ.i];if(!q)return;
+ if(T.closest("[data-dq]")){say(q.l[1]);return}
+ const o=T.closest("[data-do]");if(o){dAns(q.opts[+o.dataset.do]===q.a,o);return}
+ if(DQ.lock)return;
+ const tk=T.closest("[data-tk]");if(tk&&!tk.classList.contains("u")){q.pick.push(+tk.dataset.tk);drawOrd();return}
+ const ot=T.closest("[data-ot]");if(ot){q.pick.splice(+ot.dataset.ot,1);drawOrd();return}
+ if(T.closest("[data-oclr]")){q.pick=[];drawOrd();return}
+ if(T.closest("[data-ock]")){if(!q.pick.length)return;const got=q.pick.map(i=>q.bank[i][0]).join(" ");dAns(got===q.ws.join(" ")&&q.pick.length===q.ws.length)}});
 /* routage */
 const setLang=k=>{lg=k;const x=LANGS[k],r=document.documentElement.style;r.setProperty("--lc",x.c);r.setProperty("--lct",x.ct)};
 const view=v=>{for(const id of ["vHome","vLang","vLesson"])$(id).hidden=id!==v};
@@ -1314,7 +1451,10 @@ const route=()=>{
   if(m[2]==="revision"||/^bilan\d+$/.test(m[2]||"")){const x=LANGS[lg],bi=m[2]==="revision"?-1:+m[2].slice(5);
    if(bi>=x.lv.length)return void(location.hash=lg);
    cur=null;view("vLesson");$("lBack").href="#"+lg;$("lBack").textContent="← "+x.fr;drawVoice();drawVsp();
-   if(x.aud&&bi>=0)loadAud(lg,bi);if(bi<0)review();else bilan(bi);window.scrollTo(0,0);return}
+   if(x.aud&&bi>=0)loadAud(lg,bi);dcur=null;if(bi<0)review();else bilan(bi);window.scrollTo(0,0);return}
+  if(/^dlg\d+$/.test(m[2]||"")){const x=LANGS[lg],di=+m[2].slice(3);if(!x.D||!x.D.some(d=>d.lv===di))return void(location.hash=lg);
+   cur=null;view("vLesson");$("lBack").href="#"+lg;$("lBack").textContent="← "+x.fr;drawVoice();drawVsp();if(x.aud)loadAud(lg,di);dialogue(di);window.scrollTo(0,0);return}
+  dcur=null;dseq++;
   const l=m[2]&&LANGS[lg].L.find(x=>x.id===m[2]);
   if(l){if(LANGS[lg].aud)loadAud(lg,l.lv);cur=l;view("vLesson");const x=LANGS[lg];$("tabs").hidden=false;drawVsp();
    $("lBack").href="#"+lg;$("lBack").textContent="← "+x.fr;$("lt").textContent=l.fr;
@@ -1356,6 +1496,7 @@ async function pull(){const t=await tok();if(!t)return;setSync("Synchronisation�
   const rd=remote._days||[];for(const d of rd)if(!days.includes(d))days.push(d);days.sort((a,b)=>a-b);days=days.slice(-400);if(days.some(d=>!rd.includes(d)))more=true;
   try{localStorage.setItem("dx-srs",JSON.stringify(srs));localStorage.setItem("dx-days",JSON.stringify(days))}catch(e){}
   try{localStorage.setItem("mintza-done",JSON.stringify(done))}catch(e){}
+  checkBadges(true);
   if(more||!rows.length)await push();else setSync("Progression synchronisée ✓");
   if(!$("vLesson").hidden){}else route();
  }catch(e){setSync("Synchronisation impossible pour le moment.")}}
@@ -1403,7 +1544,7 @@ async function authFromHash(hp){
 const hp0=new URLSearchParams(location.hash.slice(1));
 if(hp0.has("access_token")||hp0.has("error_description"))history.replaceState(null,"",location.pathname+location.search);
 acctBtn();
-addEventListener("hashchange",route);route();
+addEventListener("hashchange",route);checkBadges();route();
 if(hp0.has("access_token")||hp0.has("error_description"))authFromHash(hp0);else if(sess)pull();
 }
 
@@ -1413,5 +1554,6 @@ let instEvt=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefa
 document.getElementById("instBtn").addEventListener("click",async()=>{if(!instEvt)return;instEvt.prompt();try{await instEvt.userChoice}catch(e){}instEvt=null;document.getElementById("instBtn").hidden=true});
 window.addEventListener("appinstalled",()=>{const b=document.getElementById("instBtn");if(b)b.hidden=true});
 </script>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
