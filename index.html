@@ -989,7 +989,7 @@ const audSec=(l,t)=>{const L=LANGS[l].L;if(!L)return -1;if(!LANGS[l]._am){const 
 const loadAud=(l,sec)=>{const k=l+sec;if(AUDP[k])return AUDP[k].p;const o={};o.p=new Promise((ok,ko)=>{o.ok=ok;const s=document.createElement("script");s.src=`audio-${l}-${sec}.js?v=${AUDV}`;s.async=true;s.onerror=()=>{s.remove();ko(new Error("aud"))};document.head.appendChild(s)});o.p.catch(()=>{});AUDP[k]=o;return o.p};
 let curAud=null;
 const playAud=(b,slow)=>{try{if(curAud)curAud.pause();if("speechSynthesis" in window)speechSynthesis.cancel();const a=new Audio("data:audio/"+(b.startsWith("UklGR")?"wav":"mpeg")+";base64,"+b);a.playbackRate=slow||slowV?.75:1;curAud=a;a.play().catch(()=>{})}catch(e){}};
-const say=(t,slow)=>{if(LANGS[lg]&&LANGS[lg].aud){const l=lg,b=AUD[l]&&AUD[l][t];if(b)return playAud(b,slow);const sec=audSec(l,t);if(sec>=0)return void loadAud(l,sec).then(()=>{const b2=AUD[l]&&AUD[l][t];b2?playAud(b2,slow):ttsSay(t,slow)},()=>ttsSay(t,slow))}ttsSay(t,slow)};
+const say=(t,slow)=>{if(LANGS[lg]&&LANGS[lg].aud){const l=lg,b=AUD[l]&&AUD[l][t];if(b)return playAud(b,slow);let sec=audSec(l,t);if(sec<0&&dcur&&!$("vLesson").hidden)sec="d"+dcur.lv;if(sec>=0||typeof sec==="string")return void loadAud(l,sec).then(()=>{const b2=AUD[l]&&AUD[l][t];b2?playAud(b2,slow):ttsSay(t,slow)},()=>ttsSay(t,slow))}ttsSay(t,slow)};
 const ttsSay=(t,slow)=>{try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();refreshV();const u=new SpeechSynthesisUtterance(t),v=vinfo().v;u.lang=v?vnorm(v).replace(/-([a-z]+)$/,(m,r)=>"-"+r.toUpperCase()):LANGS[lg].tts[0];if(v)u.voice=v;u.rate=slow||slowV?.6:.9;speechSynthesis.speak(u)}catch(e){}};
 const hasVoice=()=>{if(LANGS[lg].aud&&AUDOK[lg])return true;const v=vinfo().v;return!!v&&vnorm(v).startsWith(LANGS[lg].tts[0])};
 const drawVsp=()=>{const b=$("vsp");if(b)b.textContent=slowV?"Voix : lente":"Voix : normale"};
@@ -1375,10 +1375,13 @@ function drawBadges(){const S=bstats(),e=new Set(earned(S));
 let dcur=null,dtr=true,DQ=null,dseq=0;
 const mkUtt=(t,slow)=>{refreshV();const u=new SpeechSynthesisUtterance(t),v=vinfo().v;u.lang=v?vnorm(v).replace(/-([a-z]+)$/,(m,r)=>"-"+r.toUpperCase()):LANGS[lg].tts[0];if(v)u.voice=v;u.rate=slow||slowV?.6:.9;return u};
 const sayCb=(t,cb)=>{let fin=false;const end=()=>{if(!fin){fin=true;cb()}};
- const b=LANGS[lg].aud&&AUD[lg]&&AUD[lg][t];
- if(b){try{if(curAud)curAud.pause();const a=new Audio("data:audio/"+(b.startsWith("UklGR")?"wav":"mpeg")+";base64,"+b);a.playbackRate=slowV?.75:1;curAud=a;a.onended=end;a.onerror=end;a.play().catch(end)}catch(e){end()}return}
- if(!("speechSynthesis" in window)){setTimeout(end,900);return}
- try{const u=mkUtt(t);u.onend=end;u.onerror=end;speechSynthesis.speak(u);setTimeout(end,Math.max(2500,t.length*170))}catch(e){end()}};
+ const l=lg,x=LANGS[l];
+ const viaAud=b=>{try{if(curAud)curAud.pause();const a=new Audio("data:audio/"+(b.startsWith("UklGR")?"wav":"mpeg")+";base64,"+b);a.playbackRate=slowV?.75:1;curAud=a;a.onended=end;a.onerror=end;a.play().catch(end)}catch(e){end()}};
+ const viaTts=()=>{if(!("speechSynthesis" in window)){setTimeout(end,900);return}
+  try{const u=mkUtt(t);u.onend=end;u.onerror=end;speechSynthesis.speak(u);setTimeout(end,Math.max(2500,t.length*170))}catch(e){end()}};
+ const b=x.aud&&AUD[l]&&AUD[l][t];if(b)return viaAud(b);
+ if(x.aud&&dcur)return void loadAud(l,"d"+dcur.lv).then(()=>{const b2=AUD[l]&&AUD[l][t];b2?viaAud(b2):viaTts()},viaTts);
+ viaTts()};
 const playAll=()=>{const id=++dseq,d=dcur;try{speechSynthesis.cancel()}catch(e){}
  const go=j=>{if(id!==dseq||dcur!==d)return;for(const el of pane().querySelectorAll(".bub2"))el.classList.toggle("on",+el.dataset.li===j);if(j>=d.l.length)return;sayCb(d.l[j][1],()=>setTimeout(()=>go(j+1),350))};go(0)};
 const dkey=()=>key(lg,"dlg"+dcur.lv);
@@ -1398,7 +1401,7 @@ const hasGen=()=>!!(LANGS[lg].G&&LANGS[lg].G.some(g=>g.lv===dcur.lv));
 function dialogue(lv){const x=LANGS[lg];dcur=(x.D&&x.D.find(d=>d.lv===lv))||genDialogue(lv);Q=null;DQ=null;dseq++;
  $("tabs").hidden=true;dhead();dlgListen()}
 const dtabs=t=>`<div class="tabs" role="tablist"><button role="tab" type="button" data-dv="listen" aria-selected="${t==="listen"}">Écouter le dialogue</button><button role="tab" type="button" data-dv="ex" aria-selected="${t==="ex"}">Exercices</button></div>`;
-function dlgListen(){dseq++;DQ=null;const d=dcur,sp=[...new Set(d.l.map(l=>l[0]))];
+function dlgListen(){dseq++;DQ=null;if(LANGS[lg].aud&&dcur)loadAud(lg,"d"+dcur.lv);const d=dcur,sp=[...new Set(d.l.map(l=>l[0]))];
  pane().innerHTML=dtabs("listen")+`<p class="dsit">${esc(d.s)}</p><div class="dbar"><button class="btn p" type="button" data-dall>${PLAY} Écouter tout le dialogue</button><button class="btn" type="button" data-dtr>${dtr?"Masquer":"Afficher"} la traduction</button>${hasGen()?`<button class="btn" type="button" data-dnew>🎲 Nouveau dialogue (même thème)</button><button class="btn" type="button" data-dany>🔀 Dialogue sur un autre thème</button>`:""}</div>
  <div class="dl${dtr?"":" not"}">${d.l.map((l,j)=>{const r=sp.indexOf(l[0])>0;return `<div class="bub2${r?" r":""}" data-li="${j}"><span class="av" aria-hidden="true">${esc(l[0][0])}</span><div class="bx"><small>${esc(l[0])}</small><b>${esc(l[1])}</b>${RMh(l[1])}<i>${esc(l[2])}</i></div><button class="play" type="button" data-dl="${j}" aria-label="Écouter la réplique">${PLAY}</button></div>`}).join("")}</div>
  ${d.n?`<div class="tip" style="margin-top:20px"><b>À retenir</b>${esc(d.n)}</div>`:""}<div class="step"><button class="btn p" type="button" data-dv="ex">Passer aux exercices</button></div>`}
