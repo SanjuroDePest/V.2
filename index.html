@@ -164,7 +164,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .mc h3{font-size:20px;margin-bottom:6px}
 .mc p{margin:0;color:var(--mute);font-size:15px}
 </style>
-<section class="wrap bdgsec" id="badges"><div class="sh"><h2>Vos badges</h2><p id="bdgN"></p></div><div class="bdgs" id="bdgs"></div><div class="sh gch"><h2>Médailles Töhötöm, Gyarmat et Árpád</h2><p>Trois médailles par langue : Töhötöm (bronze), Gyarmat (fer) et Árpád (or), selon l'expérience gagnée dans cette langue : 10 points par leçon réussie (+5 à 100 %), 30 par bilan validé, 20 par dialogue réussi et 1 par mot en mémoire.</p></div><div class="gcs" id="gcs"></div></section>
+<section class="wrap bdgsec" id="badges"><div class="sh"><h2>Vos badges</h2><p id="bdgN"></p></div><div class="bdgs" id="bdgs"></div><div class="sh gch"><h2>Médailles Töhötöm, Gyarmat et Árpád</h2><p>Trois médailles par langue : Töhötöm (bronze), Gyarmat (fer) et Árpád (or), selon l'expérience gagnée dans cette langue : 10 points par leçon réussie (+5 à 100 %), 30 par bilan validé, 20 par dialogue réussi et 1 par mot en mémoire.</p></div><div class="gcs" id="gcs"></div><div class="sh gch" id="classement"><h2>Classement entre amis</h2><p>Comparez vos XP avec vos amis. Chacun a un code ami : donnez le vôtre, ou entrez celui d'un ami pour l'ajouter.</p></div><div class="lb" id="lb"></div></section>
 <section class="meth" id="methode"><div class="wrap">
   <div class="sh"><h2>Quatre étapes par leçon</h2><p>5 à 10 minutes suffisent.</p></div>
   <div class="mg4">
@@ -392,6 +392,18 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .bdg em{font-style:normal;font-size:13px;font-weight:700;color:#b45309;margin-top:6px}
 .bdg .pb2{width:80%;height:6px;background:var(--surf);border-radius:9px;overflow:hidden;margin-top:8px}
 .gch{margin-top:clamp(28px,4vw,48px)}
+.lb{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,24px);display:flex;flex-direction:column;gap:16px;max-width:760px}
+.lb p{margin:0}.lb .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.lb input,.lb select{font-size:16px;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
+.lb input{flex:1;min-width:160px}.lb .code{font-family:ui-monospace,monospace;font-size:20px;font-weight:800;letter-spacing:.12em;padding:4px 12px;border-radius:10px;background:var(--surf)}
+.lb .msg{font-size:14px;color:var(--mute)}.lb .msg.err{color:#dc2626}.lb .msg.ok{color:#16a34a}
+.lbl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lbl li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--surf)}
+.lbl li.me{outline:2px solid var(--ink)}.lbl .rk{width:30px;text-align:center;font-weight:800;font-size:18px}
+.lbl .nm{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbl .nm small{font-weight:500;color:var(--mute)}
+.lbl .md2{display:flex;gap:2px}.lbl .md2 .gcm{width:28px;height:28px}.lbl .xp{font-weight:800;white-space:nowrap}
+.lbl .rm{border:0;background:none;color:var(--mute);font-size:20px;min-width:36px;min-height:36px;cursor:pointer;border-radius:50%}
+.lbl .rm:hover{background:var(--line)}
 .gcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .gc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .gc .gt{display:flex;align-items:center;gap:10px;font-size:15px}.gc .gt .flag{width:34px;flex:none}.gc .gt .flag svg{display:block;width:34px;height:auto;border-radius:4px}
@@ -1061,7 +1073,7 @@ const SP={};const specials=()=>{if(LANGS[lg].kb)return LANGS[lg].kb;if(SP[lg])re
 /* accueil */
 const allW=Object.keys(LANGS).reduce((s,k)=>s+LMETA[k].nw,0);
 const home=()=>{
- drawBadges();$("hL").textContent=Object.keys(LANGS).length;$("hLs").textContent=Object.keys(LANGS).reduce((s,k)=>s+LMETA[k].n,0);$("hW").textContent=allW;
+ drawBadges();drawLb();$("hL").textContent=Object.keys(LANGS).length;$("hLs").textContent=Object.keys(LANGS).reduce((s,k)=>s+LMETA[k].n,0);$("hW").textContent=allW;
  $("lgrid").innerHTML=Object.entries(LANGS).map(([k,x])=>{const d=doneIn(k),n=LMETA[k].n,w=LMETA[k].nw;
   return `<a class="lcd" href="#${k}" style="background:${x.c}"><span class="wm">${esc(x.hi)}</span><span class="ltop"><small>${esc(x.fr)}</small><span class="flag">${x.flag||""}</span></span><h3>${esc(x.nat)}</h3><p>${n} leçons · ${w} mots et phrases${LMETA[k].nd?` · ${LMETA[k].nd} dialogues`:""}</p><div class="pb"><i style="width:${d/n*100}%"></i></div><small>${d?`${d} / ${n} leçons réussies`:"Pas encore commencé"}</small><span class="btn w" style="margin-top:12px">${d?"Continuer":"Commencer"} →</span></a>`}).join("")
  +`<div class="soon"><b>D'autres langues arrivent</b><span>Le site s'enrichit régulièrement de nouvelles langues et de nouvelles leçons.</span></div>`;
@@ -1522,13 +1534,14 @@ const frErr=m=>{m=String(m||"");
 async function sbAuth(path,body,tok,method){
  const r=await fetch(SB+"/auth/v1/"+path,{method:method||"POST",headers:{apikey:SBK,"Content-Type":"application/json",...(tok?{Authorization:"Bearer "+tok}:{})},body:method==="GET"?undefined:JSON.stringify(body||{})});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||j.error||("Erreur "+r.status));return j}
-const setSess=s=>{sess=s;try{s?localStorage.setItem("dx-sess",JSON.stringify(s)):localStorage.removeItem("dx-sess")}catch(e){}acctBtn()};
+const setSess=s=>{sess=s;try{s?localStorage.setItem("dx-sess",JSON.stringify(s)):localStorage.removeItem("dx-sess")}catch(e){}acctBtn();if($("vHome")&&!$("vHome").hidden)drawLb()};
 const fromTok=j=>({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000,email:j.user&&j.user.email,uid:j.user&&j.user.id});
 async function tok(){if(!sess)return null;if(Date.now()>sess.exp-60000){try{setSess(fromTok(await sbAuth("token?grant_type=refresh_token",{refresh_token:sess.rt})))}catch(e){if(/fetch|network/i.test(e.message))return null;setSess(null);return null}}return sess.at}
 let syncState="";
+const sbErr=async r=>{const j=await r.json().catch(()=>({}));const m=(j&&(j.message||j.msg))||"";return `erreur ${r.status}${j&&j.code?" ("+j.code+")":""}${m?" – "+m.slice(0,120):""}`};
 const setSync=s=>{syncState=s;const el=$("syncSt");if(el)el.textContent=s};
 async function pull(){const t=await tok();if(!t)return;setSync("Synchronisation…");
- try{const r=await fetch(`${SB}/rest/v1/progress?select=data&user_id=eq.${encodeURIComponent(sess.uid)}`,{headers:{apikey:SBK,Authorization:"Bearer "+t}});if(!r.ok)throw new Error("Erreur "+r.status);
+ try{const r=await fetch(`${SB}/rest/v1/progress?select=data&user_id=eq.${encodeURIComponent(sess.uid)}`,{headers:{apikey:SBK,Authorization:"Bearer "+t}});if(!r.ok)throw new Error(await sbErr(r));
   const rows=await r.json(),remote=(rows[0]&&rows[0].data)||{};let more=false;
   for(const k in remote){if(k[0]==="_")continue;const v=+remote[k]||0;if(v>(done[k]||0))done[k]=v}
   for(const k in done)if((done[k]||0)>(+remote[k]||0))more=true;
@@ -1537,13 +1550,71 @@ async function pull(){const t=await tok();if(!t)return;setSync("Synchronisation�
   try{localStorage.setItem("dx-srs",JSON.stringify(srs));localStorage.setItem("dx-days",JSON.stringify(days))}catch(e){}
   try{localStorage.setItem("mintza-done",JSON.stringify(done))}catch(e){}
   checkBadges(true);
-  if(more||!rows.length)await push();else setSync("Progression synchronisée ✓");
+  if(more||!rows.length)await push();else{setSync("Progression synchronisée ✓");pushXp()}
   if(!$("vLesson").hidden){}else route();
- }catch(e){setSync("Synchronisation impossible pour le moment.")}}
+ }catch(e){setSync("Synchronisation impossible : "+(/fetch|network|load failed/i.test(e.message)?"pas de connexion internet.":e.message))}}
 async function push(){const t=await tok();if(!t)return;
  try{const r=await fetch(`${SB}/rest/v1/progress`,{method:"POST",headers:{apikey:SBK,Authorization:"Bearer "+t,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:sess.uid,data:{...done,_srs:srs,_days:days},updated_at:new Date().toISOString()})});
-  if(!r.ok)throw new Error("Erreur "+r.status);setSync("Progression synchronisée ✓")}catch(e){setSync("Synchronisation impossible pour le moment.")}}
+  if(!r.ok)throw new Error(await sbErr(r));setSync("Progression synchronisée ✓");pushXp()}catch(e){setSync("Synchronisation impossible : "+(/fetch|network|load failed/i.test(e.message)?"pas de connexion internet.":e.message))}}
 let syncT=0;var syncSoon=()=>{if(!sess)return;clearTimeout(syncT);syncT=setTimeout(push,800)};
+
+/* classement entre amis */
+let prof=null;try{prof=JSON.parse(localStorage.getItem("dx-prof")||"null")}catch(e){}
+const saveProf=p=>{prof=p;try{p?localStorage.setItem("dx-prof",JSON.stringify(p)):localStorage.removeItem("dx-prof")}catch(e){}};
+async function sbRest(path,opt){opt=opt||{};const t=await tok();if(!t)throw Object.assign(new Error("auth"),{code:"auth"});
+ const r=await fetch(SB+"/rest/v1/"+path,{...opt,headers:{apikey:SBK,Authorization:"Bearer "+t,"Content-Type":"application/json",...(opt.headers||{})}});
+ const j=await r.json().catch(()=>null);if(!r.ok)throw Object.assign(new Error((j&&j.message)||("Erreur "+r.status)),{code:j&&j.code,status:r.status});return j}
+const allXp=()=>{const o={};let t=0;for(const l of Object.keys(LANGS)){const x=xpOf(l);if(x){o[l]=x;t+=x}}return[t,o]};
+let xpT=0;const pushXp=()=>{if(!sess||!prof||prof.uid!==sess.uid)return;clearTimeout(xpT);xpT=setTimeout(async()=>{const[t,o]=allXp();const sig=t+JSON.stringify(o);if(sig===prof.sig)return;
+ try{await sbRest("profiles?user_id=eq."+encodeURIComponent(sess.uid),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({xp:t,xp_lang:o,updated_at:new Date().toISOString()})});saveProf({...prof,sig})}catch(e){}},1500)};
+let lbLang="",lbMsg="",lbCls="",lbBusy=false;
+const lbMissing=e=>e&&(e.code==="42P01"||e.code==="PGRST205"||e.code==="PGRST202"||e.status===404);
+const mkCode=()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let c="";const r=crypto.getRandomValues(new Uint8Array(6));for(const b of r)c+=A[b%A.length];return c};
+const medalsFor=xp=>GCT.filter(t=>xp>=t[2]);
+async function drawLb(){const B=$("lb");if(!B)return;
+ const msg=lbMsg?`<p class="msg ${lbCls}" role="status">${esc(lbMsg)}</p>`:"";
+ if(!sess){B.innerHTML=`<p>Connectez-vous pour créer votre profil et voir le classement de vos amis.</p><div class="row2"><button type="button" class="btn p" data-lbin>Se connecter</button></div>`;return}
+ try{
+  if(!prof||prof.uid!==sess.uid){const r=await sbRest("profiles?select=pseudo,code&user_id=eq."+encodeURIComponent(sess.uid));saveProf(r&&r[0]?{uid:sess.uid,pseudo:r[0].pseudo,code:r[0].code}:null)}
+  if(!prof){B.innerHTML=`<p>Choisissez le pseudo que vos amis verront. Votre e-mail n'est jamais affiché.</p><form class="row2" data-lbnew><input name="ps" maxlength="20" minlength="2" required placeholder="Votre pseudo" aria-label="Pseudo"><button class="btn p">Créer mon profil</button></form>${msg}`;return}
+  const rows=await sbRest("profiles?select=user_id,pseudo,xp,xp_lang");pushXp();
+  const[myT,myO]=allXp();
+  for(const r of rows)if(r.user_id===sess.uid){r.xp=myT;r.xp_lang=myO}
+  const sc=r=>lbLang?(+((r.xp_lang||{})[lbLang])||0):(+r.xp||0);
+  rows.sort((a,b)=>sc(b)-sc(a)||String(a.pseudo).localeCompare(b.pseudo));
+  const opts=`<option value="">Toutes les langues</option>`+Object.keys(LANGS).map(l=>`<option value="${l}"${l===lbLang?" selected":""}>${esc(LANGS[l].fr)}</option>`).join("");
+  const li=rows.map((r,i)=>{const me=r.user_id===sess.uid,x=sc(r);
+   const md=lbLang?medalsFor(x).map(t=>gcSvg(t,"lb"+i)).join(""):(()=>{const c={b:0,f:0,o:0};for(const l in (r.xp_lang||{}))for(const t of medalsFor(+r.xp_lang[l]||0))c[t[0]]++;return GCT.filter(t=>c[t[0]]).map(t=>`<span title="${t[4]} × ${c[t[0]]}" style="display:inline-flex;align-items:center;font-size:12px;font-weight:700">${gcSvg(t,"lb"+i)}${c[t[0]]>1?"×"+c[t[0]]:""}</span>`).join("")})();
+   return `<li class="${me?"me":""}"><span class="rk">${["🥇","🥈","🥉"][i]||i+1}</span><span class="nm">${esc(r.pseudo)}${me?" <small>(vous)</small>":""}</span><span class="md2">${md}</span><span class="xp">${x} XP</span>${me?"":`<button type="button" class="rm" data-lbrm="${esc(r.user_id)}" data-nm="${esc(r.pseudo)}" aria-label="Retirer ${esc(r.pseudo)} de mes amis">×</button>`}</li>`}).join("");
+  B.innerHTML=`<div class="row2"><span>Votre code ami :</span><span class="code">${esc(prof.code)}</span><button type="button" class="btn" data-lbcp>Copier</button></div>
+<div class="row2"><span>Votre pseudo : <b>${esc(prof.pseudo)}</b></span><button type="button" class="lnk" data-lbren>Modifier</button></div>
+<form class="row2" data-lbadd><input name="cd" maxlength="6" required placeholder="Code d'un ami (ex. KX7P2M)" aria-label="Code d'un ami" autocapitalize="characters" spellcheck="false"><button class="btn p">Ajouter</button></form>${msg}
+<label class="row2"><span>Classement :</span><select data-lblang>${opts}</select></label>
+<ol class="lbl">${li}</ol>${rows.length<2?`<p class="msg">Vous êtes seul pour l'instant : envoyez votre code à vos amis pour qu'ils vous ajoutent.</p>`:""}`;
+ }catch(e){
+  if(e.code==="auth"){B.innerHTML=`<p>Votre session a expiré. Reconnectez-vous pour voir le classement.</p><div class="row2"><button type="button" class="btn p" data-lbin>Se connecter</button></div>`;return}
+  B.innerHTML=lbMissing(e)?`<p>Le classement n'est pas encore activé sur ce site.</p>`:`<p>Classement impossible à charger pour le moment. Vérifiez votre connexion internet.</p>${msg}`}}
+document.addEventListener("click",async ev=>{const t=ev.target.closest("[data-lbin],[data-lbcp],[data-lbren],[data-lbrm]");if(!t||!t.closest("#lb"))return;
+ if(t.hasAttribute("data-lbin"))return openAcct("in");
+ if(t.hasAttribute("data-lbcp")){try{await navigator.clipboard.writeText(prof.code);lbMsg="Code copié !";lbCls="ok"}catch(e){lbMsg="Copiez le code à la main : "+prof.code;lbCls=""}return drawLb()}
+ if(t.hasAttribute("data-lbren")){const n=(prompt("Nouveau pseudo (2 à 20 caractères) :",prof.pseudo)||"").trim();if(!n||n===prof.pseudo)return;
+  if(n.length<2||n.length>20){lbMsg="Le pseudo doit faire entre 2 et 20 caractères.";lbCls="err";return drawLb()}
+  try{await sbRest("profiles?user_id=eq."+encodeURIComponent(sess.uid),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({pseudo:n})});saveProf({...prof,pseudo:n});lbMsg="Pseudo modifié.";lbCls="ok"}catch(e){lbMsg="Impossible de modifier le pseudo pour le moment.";lbCls="err"}return drawLb()}
+ if(t.hasAttribute("data-lbrm")){if(!confirm(`Retirer ${t.dataset.nm} de vos amis ?`))return;
+  try{await sbRest("rpc/remove_friend",{method:"POST",body:JSON.stringify({p_id:t.dataset.lbrm})});lbMsg=`${t.dataset.nm} a été retiré(e) de vos amis.`;lbCls="ok"}catch(e){lbMsg="Impossible pour le moment.";lbCls="err"}return drawLb()}});
+document.addEventListener("change",ev=>{const t=ev.target.closest("[data-lblang]");if(!t)return;lbLang=t.value;lbMsg="";drawLb()});
+document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-lbnew],[data-lbadd]");if(!f||!f.closest("#lb"))return;ev.preventDefault();if(lbBusy)return;lbBusy=true;
+ try{
+  if(f.hasAttribute("data-lbnew")){const ps=f.ps.value.trim();if(ps.length<2){lbMsg="Le pseudo doit faire au moins 2 caractères.";lbCls="err";return}
+   const[t,o]=allXp();let ok=false;
+   for(let i=0;i<4&&!ok;i++){const code=mkCode();try{await sbRest("profiles",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({user_id:sess.uid,pseudo:ps,code,xp:t,xp_lang:o})});saveProf({uid:sess.uid,pseudo:ps,code,sig:t+JSON.stringify(o)});ok=true}
+    catch(e){if(e.code!=="23505"||/user_id|pkey/.test(e.message))throw e}}
+   lbMsg=ok?"Profil créé ! Envoyez votre code à vos amis.":"Réessayez dans un instant.";lbCls=ok?"ok":"err"}
+  else{const cd=f.cd.value.trim().toUpperCase();
+   const r=await sbRest("rpc/add_friend",{method:"POST",body:JSON.stringify({p_code:cd})});
+   lbMsg=r==="ok"?"Ami ajouté !":r==="soi"?"C'est votre propre code.":r==="introuvable"?"Aucun profil avec ce code. Vérifiez les lettres.":"Impossible pour le moment.";lbCls=r==="ok"?"ok":"err"}
+ }catch(e){lbMsg=lbMissing(e)?"Le classement n'est pas encore activé sur ce site.":/duplicate|23505/.test(e.code+e.message)?"Vous avez déjà un profil.":"Impossible pour le moment. Vérifiez votre connexion.";lbCls="err"}
+ finally{lbBusy=false;drawLb()}});
 function acctBtn(){const b=$("acctBtn");if(sess){b.innerHTML=`<i>${esc((sess.email||"?")[0].toUpperCase())}</i>Mon compte`}else b.textContent="Se connecter"}
 let mode="in";
 function openAcct(m,msg,cls){mode=m||(sess?"me":"in");$("acctMod").hidden=false;drawAcct(msg,cls);const f=$("acctBody").querySelector("input");if(f)f.focus()}
