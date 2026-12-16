@@ -75,6 +75,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
     <a class="l" href="#br" data-nav="br"><span class="dot" style="background:#27272a"></span>Breton</a>
   </nav>
   <a class="acct bdgb" id="bdgBtn" href="#badges" aria-label="Mes badges"><span aria-hidden="true">🏅</span><b id="bdgCnt">0</b></a>
+  <a class="acct" id="amisBtn" href="#classement"><span aria-hidden="true">👥</span>Amis</a>
   <button class="acct" type="button" id="instBtn" hidden>Installer l'appli</button>
   <button class="acct" type="button" id="acctBtn">Se connecter</button>
 </header></div>
@@ -164,7 +165,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .mc h3{font-size:20px;margin-bottom:6px}
 .mc p{margin:0;color:var(--mute);font-size:15px}
 </style>
-<section class="wrap bdgsec" id="badges"><div class="sh"><h2>Vos badges</h2><p id="bdgN"></p></div><div class="bdgs" id="bdgs"></div><div class="sh gch"><h2>Médailles Töhötöm, Gyarmat et Árpád</h2><p>Trois médailles par langue : Töhötöm (bronze), Gyarmat (fer) et Árpád (or), selon l'expérience gagnée dans cette langue : 10 points par leçon réussie (+5 à 100 %), 30 par bilan validé, 20 par dialogue réussi et 1 par mot en mémoire.</p></div><div class="gcs" id="gcs"></div><div class="sh gch" id="classement"><h2>Classement entre amis</h2><p>Comparez vos XP avec vos amis. Chacun a un code ami : donnez le vôtre, ou entrez celui d'un ami pour l'ajouter.</p></div><div class="lb" id="lb"></div></section>
+<section class="wrap bdgsec" id="badges"><div class="sh"><h2>Vos badges</h2><p id="bdgN"></p></div><div class="bdgs" id="bdgs"></div><div class="sh gch" id="classement"><h2>Classement entre amis</h2><p>Comparez vos XP avec vos amis. Chacun a un code ami : donnez le vôtre, ou entrez celui d'un ami pour l'ajouter.</p></div><div class="lb" id="lb"></div><div class="sh gch"><h2>Médailles Töhötöm, Gyarmat et Árpád</h2><p>Trois médailles par langue : Töhötöm (bronze), Gyarmat (fer) et Árpád (or), selon l'expérience gagnée dans cette langue : 10 points par leçon réussie (+5 à 100 %), 30 par bilan validé, 20 par dialogue réussi et 1 par mot en mémoire.</p></div><div class="gcs" id="gcs"></div></section>
 <section class="meth" id="methode"><div class="wrap">
   <div class="sh"><h2>Quatre étapes par leçon</h2><p>5 à 10 minutes suffisent.</p></div>
   <div class="mg4">
@@ -392,6 +393,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .bdg em{font-style:normal;font-size:13px;font-weight:700;color:#b45309;margin-top:6px}
 .bdg .pb2{width:80%;height:6px;background:var(--surf);border-radius:9px;overflow:hidden;margin-top:8px}
 .gch{margin-top:clamp(28px,4vw,48px)}
+#classement,#badges{scroll-margin-top:120px}@media(max-width:700px){#classement,#badges{scroll-margin-top:190px}}
 .lb{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,24px);display:flex;flex-direction:column;gap:16px;max-width:760px}
 .lb p{margin:0}.lb .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .lb input,.lb select{font-size:16px;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit}
@@ -522,7 +524,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .foot{border-top:1px solid var(--line);padding-block:24px;color:var(--mute);font-size:14px;display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
 </style>
 <style>
-.acct{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;margin-left:4px;display:flex;align-items:center;gap:8px}
+.acct{text-decoration:none;color:inherit;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;margin-left:4px;display:flex;align-items:center;gap:8px}
 .acct i{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:12px}
 .mod{position:fixed;inset:0;background:rgba(10,12,16,.55);display:grid;place-items:center;padding:16px;z-index:20}
 .mod[hidden]{display:none}
