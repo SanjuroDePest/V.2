@@ -165,7 +165,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .mc h3{font-size:20px;margin-bottom:6px}
 .mc p{margin:0;color:var(--mute);font-size:15px}
 </style>
-<section class="wrap bdgsec" id="badges"><div class="sh"><h2>Vos badges</h2><p id="bdgN"></p></div><div class="bdgs" id="bdgs"></div><div class="sh gch" id="classement"><h2>Classement entre amis</h2><p>Comparez vos XP avec vos amis. Chacun a un code ami : donnez le vôtre, ou entrez celui d'un ami pour l'ajouter.</p></div><div class="lb" id="lb"></div><div class="sh gch" id="biblio"><h2>Bibliothèque de badges</h2><p>Des personnages historiques et légendaires de chaque pays, représentés par de vrais tableaux, enluminures, mosaïques et gravures anciennes. Chaque langue a 5 badges, qui se débloquent selon l'XP gagnée dans cette langue : 600, 1200, 1800, 2400 puis 3000 XP. L'expérience se gagne ainsi : 10 points par leçon réussie (+5 à 100 %), 30 par bilan validé, 20 par dialogue réussi et 1 par mot en mémoire.</p><div class="lgd" id="leg"></div><p id="hbN"></p></div><label class="hbf">Langue : <select id="hbSel"></select></label><div class="hbs" id="hbs"></div></section>
+<section class="wrap bdgsec" id="badges"><div class="sh"><h2>Vos badges</h2><p id="bdgN"></p></div><div class="bdgs" id="bdgs"></div><div class="sh gch" id="classement"><h2>Classement entre amis</h2><p>Comparez vos XP avec vos amis. Chacun a un code ami : donnez le vôtre, ou entrez celui d'un ami pour l'ajouter.</p></div><div class="lb" id="lb"></div><div class="sh gch" id="biblio"><h2>Collection de cartes</h2><p>105 personnages historiques et légendaires de 21 pays, représentés par de vrais tableaux, enluminures, mosaïques et gravures anciennes. Gagnez de l'XP pour ouvrir des pochettes surprises, complétez votre collection et échangez vos doubles avec vos amis. L'XP se gagne ainsi : 10 points par leçon réussie (+5 à 100 %), 30 par bilan validé, 20 par dialogue réussi et 1 par mot en mémoire.</p></div><div class="lgd" id="leg"></div><div id="pkz"></div><p id="hbN" class="hbn"></p><label class="hbf">Langue : <select id="hbSel"></select></label><div class="hbs" id="hbs"></div></section>
 <section class="meth" id="methode"><div class="wrap">
   <div class="sh"><h2>Quatre étapes par leçon</h2><p>5 à 10 minutes suffisent.</p></div>
   <div class="mg4">
@@ -398,6 +398,15 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .lgd .lgp{flex:none;width:136px;height:136px}.lgd em{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#f5c518;font-weight:800}.lgd b{display:block;font-size:22px;margin-top:2px}.lgd small{color:#c7d2fe;font-size:14px}.lgd p{margin:8px 0;font-size:15px;line-height:1.5;color:#e0e7ff}.lgd .req{font-weight:700;font-size:14px;color:#fde68a}.lgd .pb2{height:8px;border-radius:9px;overflow:hidden;margin:6px 0;background:rgba(255,255,255,.2);max-width:360px}.lgd .pb2 i{display:block;height:100%;background:#f5c518;border-radius:9px}.lgd.off .lgp{filter:grayscale(.85);opacity:.6}
 @media(max-width:600px){.lgd{flex-direction:column;text-align:center}.lgd .pb2{margin:6px auto}}
 .lgp{display:block;border-radius:50%;box-shadow:0 0 0 4px #f5c518,0 0 0 6px #7a5c10,0 0 22px 4px rgba(245,197,24,.55)}.lgp svg{display:block;width:100%;height:100%}.ti .lgp{width:46px;height:46px;box-shadow:0 0 0 2px #f5c518}.lgp.sm{width:24px;height:24px;box-shadow:0 0 0 2px #f5c518;margin-left:4px}.hbc{font-size:12px;font-weight:700;white-space:nowrap}
+.pk{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,#fff7d6,#ffe9a8);border:2px solid #f5c518;color:#3b2a06;margin-bottom:8px}.pk.off{background:var(--card);border-color:var(--line);color:inherit}
+.pk>div{flex:1}.pk b{display:block;font-size:18px}.pk small{display:block;font-size:13px;opacity:.85;margin:2px 0 6px}.pki{font-size:40px;line-height:1}.pk .pb2{height:7px;border-radius:9px;overflow:hidden;background:rgba(0,0,0,.1);max-width:340px}.pk .pb2 i{display:block;height:100%;background:#d97706;border-radius:9px}.pk .btn{flex:none;width:auto}
+.rar{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--rc);border-radius:99px;padding:2px 9px}
+.hb{position:relative}.hb .cnt{position:absolute;top:12px;right:14px;background:#d97706;color:#fff;font-weight:800;font-size:14px;border-radius:99px;padding:2px 9px}.trb{display:flex;gap:6px;margin-top:8px}.trb .btn{width:auto;min-height:38px;padding:6px 12px;font-size:14px;margin:0}
+.mbox.crd{max-width:460px;text-align:center}.mbox.crd h2{padding:0 40px;font-size:22px}.rev{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:14px}.rev b{font-size:22px}.rev small{color:var(--mute)}.rev p{margin:4px 0;font-size:15px;line-height:1.5}.rev em{font-style:normal;font-weight:700}.rev em.new{color:#16a34a}.rev em.dbl{color:#d97706}
+.big .hbp{width:200px;height:200px;animation:rvl .7s cubic-bezier(.2,1.4,.4,1)}@keyframes rvl{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.big .hbp{animation:none}}.hbn{margin:6px 0 12px;color:var(--mute)}.hbn b{color:var(--ink)}#pkz .msg:empty{display:none}#pkz>.msg{margin:6px 0;text-align:left}
+.trc{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 12px}.trc .hbp{width:96px;height:96px}.mbox.crd .fld{text-align:left}.mbox.crd select{width:100%;font-size:16px;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit}
+.trw{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:8px 0 12px;max-height:300px;overflow-y:auto}.trw .empty{grid-column:1/-1;color:var(--mute)}.trp{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:inherit;font:inherit;cursor:pointer}.trp[aria-pressed=true]{border-color:#2563eb;background:rgba(37,99,235,.08)}.trp .hbp{width:64px;height:64px;border-width:3px;margin:0}.trp b{font-size:13px}.trp small{font-size:11px;color:var(--mute)}
+.trd{margin:10px 0 4px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}.trd h3{margin:0 0 8px;font-size:17px}.trd ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.trd li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.trm .hbp{width:44px;height:44px;border-width:2px;margin:0}.tra{font-weight:800}.trx{flex:1;min-width:180px;font-size:14px}.trd .btn{width:auto;min-height:38px;padding:6px 12px;font-size:14px;margin:0}
 .hbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .hb{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
 .hbp{position:relative;display:block;width:128px;height:128px;margin-bottom:8px;border-radius:50%;overflow:hidden;background:#2a2118;border:5px solid #c9a227;box-shadow:0 0 0 2px #7a5c10,inset 0 0 0 2px rgba(255,235,170,.55),0 10px 22px -10px rgba(0,0,0,.6)}
@@ -574,13 +583,14 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .priv summary{cursor:pointer;font-weight:700;color:var(--ink);padding:6px 0}
 .priv p{margin:8px 0}
 </style>
+<div class="mod" id="cardMod" hidden><div class="mbox crd" role="dialog" aria-modal="true" aria-label="Carte"><button class="mx" type="button" data-cx aria-label="Fermer">×</button><div id="cardT"></div></div></div>
 <div class="mod" id="chatMod" hidden><div class="mbox chat" role="dialog" aria-modal="true" aria-labelledby="chatT"><button class="mx" type="button" id="chatX" aria-label="Fermer">×</button><div class="chh" id="chatT"></div><div class="chl" id="chatL" aria-live="polite"></div><form class="chf" id="chatF"><textarea name="m" maxlength="1000" rows="2" placeholder="Votre message…" aria-label="Votre message" required></textarea><button class="btn p">Envoyer</button></form><p class="msg" id="chatE" role="status"></p></div></div>
 <div class="mod" id="acctMod" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="acctT"><button class="mx" type="button" id="acctX" aria-label="Fermer">×</button><div id="acctBody"></div></div></div>
 <footer class="wrap foot"><span><b style="color:var(--ink)">DOLPHIX2.0</b> · Gratuit. Un compte, facultatif, permet de retrouver sa progression sur tous ses appareils.</span><span>La prononciation audio utilise les voix installées sur votre appareil.</span>
 <details class="priv" id="confidentialite"><summary>Confidentialité</summary>
 <p>Vous pouvez utiliser DOLPHIX2.0 sans compte : votre progression reste alors uniquement dans votre navigateur.</p>
 <p>Si vous créez un compte, nous enregistrons votre adresse e-mail et votre progression (les leçons réussies et leur score). Ces données servent uniquement à vous connecter et à synchroniser votre progression entre vos appareils. Elles ne sont ni vendues ni utilisées à des fins publicitaires.</p>
-<p>Les portraits de la bibliothèque de badges sont des détails d'œuvres anciennes issues de Wikimedia Commons, intégrés au site : aucune connexion à Wikimedia n'est faite à l'affichage. Le lien « Image » de chaque badge indique la source et la licence.</p>
+<p>Collection de cartes : si vous êtes connecté avec un profil, vos cartes, vos pochettes ouvertes et vos échanges sont enregistrés dans votre compte. Vos amis peuvent voir vos cartes pour vous proposer des échanges. Sans compte, vos cartes restent dans ce navigateur.</p><p>Les portraits de la collection de cartes sont des détails d'œuvres anciennes issues de Wikimedia Commons, intégrés au site : aucune connexion à Wikimedia n'est faite à l'affichage. Le lien « Image » de chaque badge indique la source et la licence.</p>
 <p>Si vous utilisez le classement entre amis, votre pseudo, votre photo de profil (si vous en mettez une), vos points d'expérience et vos messages sont aussi enregistrés. Seuls les amis que vous avez ajoutés voient votre pseudo, votre photo et vos points, et seuls vous et la personne à qui vous écrivez voient vos messages.</p>
 <p>Elles sont hébergées par Supabase, sur des serveurs situés dans l'Union européenne, et conservées tant que votre compte existe. Vous pouvez demander l'accès à vos données, leur correction ou la suppression de votre compte en écrivant à l'adresse de contact du site.</p>
 </details></footer>
@@ -1465,21 +1475,97 @@ function drawLeg(){const G=$("leg");if(!G)return;const t=allXp()[0],ok=t>=LEGX;
  G.className="lgd"+(ok?"":" off");G.innerHTML=`<span class="lgp">${legSvg("big")}</span><div><em>Badge légendaire · tout le site</em><b>Richard Coudenhove-Kalergi</b><small>Fondateur de l'Union paneuropéenne (1894–1972)</small><p>En 1923, il lança l'Union paneuropéenne, le premier grand mouvement pour l'unification de l'Europe, et proposa plus tard l'« Ode à la joie » de Beethoven comme hymne européen. L'emblème est celui de son mouvement : une croix rouge sur un soleil d'or.</p>${ok?`<span class="req">✓ Obtenu</span>`:`<div class="pb2"><i style="width:${Math.min(100,t/LEGX*100)}%"></i></div><span class="req">🔒 ${t} / ${LEGX} XP au total, toutes langues confondues</span>`}</div>`}
 const HBN=()=>Object.keys(HB).filter(l=>LANGS[l]).length*5;
 let hbLang="";
-function drawHb(){const G=$("hbs");if(!G)return;const ls=Object.keys(HB).filter(l=>LANGS[l]);
- if(!hbLang){let best=ls[0],bx=-1;for(const l of ls){const x=xpOf(l);if(x>bx){bx=x;best=l}}hbLang=best}
- const got=new Set(hbIds());$("hbN").textContent=`${got.size} badge${got.size>1?"s":""} obtenu${got.size>1?"s":""} sur ${HBN()}.`;
- $("hbSel").innerHTML=ls.map(l=>{const n=HBT.filter(t=>xpOf(l)>=t).length;return `<option value="${l}"${l===hbLang?" selected":""}>${esc(LANGS[l].fr)} (${n}/5)</option>`}).join("");
- const x=xpOf(hbLang),nm=LANGS[hbLang].fr.toLowerCase();
- G.innerHTML=HB[hbLang].map((p,i)=>{const ok=x>=HBT[i],m=HBI[hbLang]&&HBI[hbLang][i];return `<div class="hb${ok?"":" off"}">${hbPic(hbLang,i,"b"+hbLang+i)}<b>${esc(p[0])}</b><small>${esc(p[1])}</small><p>${esc(p[2])}</p>${m?`<a class="cr" href="${m[2]}" target="_blank" rel="noopener">Image : Wikimedia Commons · ${esc(m[3])}</a>`:""}<span class="req">${ok?"✓ Obtenu":`🔒 ${HBT[i]} XP en ${esc(nm)} · vous avez ${x} XP`}</span></div>`}).join("")}
+function drawHb(){const G=$("hbs");if(!G)return;const ls=Object.keys(HB).filter(l=>LANGS[l]),M=myCards();
+ if(!hbLang){let best=ls[0],bx=-1;for(const l of ls){const x=[0,1,2,3,4].filter(i=>M[l+"-"+i]).length*1000+xpOf(l);if(x>bx){bx=x;best=l}}hbLang=best}
+ const own=cardIds(),dbl=own.reduce((s,k)=>s+Math.max(0,M[k]-1),0),left=packsLeft(),tx=allXp()[0],nx=PACKXP-tx%PACKXP;
+ $("hbN").innerHTML=`<b>${own.length}</b> carte${own.length>1?"s":""} différente${own.length>1?"s":""} sur ${CARDIDS().length}${dbl?` · ${dbl} double${dbl>1?"s":""} à échanger`:""}`;
+ $("pkz").innerHTML=`<div class="pk${left?"":" off"}"><span class="pki" aria-hidden="true">🎁</span><div><b>${left?`${left} pochette${left>1?"s":""} à ouvrir !`:"Aucune pochette pour l'instant"}</b><small>1 pochette surprise tous les ${PACKXP} XP, toutes langues confondues. Prochaine dans ${nx} XP.</small><div class="pb2"><i style="width:${(PACKXP-nx)/PACKXP*100}%"></i></div></div>${left?`<button type="button" class="btn p" data-cpk>Ouvrir</button>`:""}</div><p class="msg" id="cMsg" role="status">${esc(cMsgT)}</p>${sess?(cOff?`<p class="msg">Les échanges entre amis ne sont pas encore activés sur ce site. Vos cartes sont gardées dans ce navigateur.</p>`:srvOn()?"":`<p class="msg">Créez votre profil dans « Classement entre amis » pour garder vos cartes dans votre compte et les échanger.</p>`):`<p class="msg">Connectez-vous pour garder vos cartes dans votre compte et les échanger avec vos amis.</p>`}${trHtml()}`;
+ $("hbSel").innerHTML=ls.map(l=>{const n=[0,1,2,3,4].filter(i=>M[l+"-"+i]).length;return `<option value="${l}"${l===hbLang?" selected":""}>${esc(LANGS[l].fr)} (${n}/5)</option>`}).join("");
+ G.innerHTML=HB[hbLang].map((p,i)=>{const id=hbLang+"-"+i,n=M[id]||0,m=HBI[hbLang]&&HBI[hbLang][i];
+  return `<div class="hb${n?"":" off"}">${hbPic(hbLang,i,"b"+id)}${n>1?`<span class="cnt">×${n}</span>`:""}${rarTag(i)}<b>${esc(p[0])}</b><small>${esc(p[1])}</small><p>${esc(p[2])}</p>${m?`<a class="cr" href="${m[2]}" target="_blank" rel="noopener">Image : Wikimedia Commons · ${esc(m[3])}</a>`:""}<span class="req">${n?"✓ Dans votre collection":"🔒 À trouver dans une pochette"}</span>${n>1&&srvOn()?`<div class="trb"><button type="button" class="btn" data-trade="${id}">Échanger</button><button type="button" class="btn" data-trade="${id}" data-gift="1">Offrir</button></div>`:""}</div>`}).join("")}
 document.addEventListener("change",e=>{if(e.target.id==="hbSel"){hbLang=e.target.value;drawHb()}});
-const earned=S=>BADGES.filter(b=>S[b[4]]>=b[5]).map(b=>b[0]).concat(hbIds(),allXp()[0]>=LEGX?["leg-pan"]:[]);
+/* collection de cartes : pochettes + échanges */
+const PACKXP=50,RAR=[["Commune","#64748b"],["Peu commune","#16a34a"],["Rare","#2563eb"],["Très rare","#9333ea"],["Épique","#d97706"]],RW=[35,27,20,12,6];
+const CARDIDS=()=>Object.keys(HB).filter(l=>LANGS[l]).flatMap(l=>[0,1,2,3,4].map(i=>l+"-"+i));
+const ldJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}};
+const svJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cLoc=ldJ("dx-cards",{}),cPk=ldJ("dx-packs",0),cSrv=ldJ("dx-cards-s",null),cOff=false,cBusy=false,trIn=[],trOut=[],trGift=[];
+const srvOn=()=>!!(sess&&cSrv&&cSrv.uid===sess.uid&&!cOff);
+const myCards=()=>srvOn()?cSrv.cards:cLoc;
+const packsTot=()=>Math.floor(allXp()[0]/PACKXP);
+const packsLeft=()=>Math.max(0,packsTot()-(srvOn()?cSrv.packs:cPk));
+const cardIds=()=>Object.keys(myCards()).filter(k=>myCards()[k]>0);
+const cName=id=>{const[l,i]=id.split("-");return HB[l]&&HB[l][+i]?HB[l][+i][0]:id};
+const cLang=id=>{const l=id.split("-")[0];return LANGS[l]?LANGS[l].fr:l};
+const rarTag=i=>`<span class="rar" style="--rc:${RAR[i][1]}">${RAR[i][0]}</span>`;
+const pickLocal=()=>{const ids=Object.keys(HB).filter(l=>LANGS[l]);let r=Math.random()*100,i=0;while(i<4&&r>=RW[i]){r-=RW[i];i++}return ids[Math.floor(Math.random()*ids.length)]+"-"+i};
+async function pushXpNow(){const[t,o]=allXp();await sbRest("profiles?user_id=eq."+encodeURIComponent(sess.uid),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({xp:t,xp_lang:o,updated_at:new Date().toISOString()})});if(prof)saveProf({...prof,sig:t+JSON.stringify(o)})}
+async function cardsLoad(){if(!sess){drawHb();return}
+ try{let p=await sbRest("profiles?select=packs_opened&user_id=eq."+encodeURIComponent(sess.uid));if(!p||!p[0]){cOff=false;cSrv=null;drawHb();return}
+  let c=await sbRest("cards?select=card,n&user_id=eq."+encodeURIComponent(sess.uid));
+  if(!p[0].packs_opened&&!c.length&&Object.keys(cLoc).length){await pushXpNow();await sbRest("rpc/import_cards",{method:"POST",body:JSON.stringify({p_cards:cLoc})});
+   p=await sbRest("profiles?select=packs_opened&user_id=eq."+encodeURIComponent(sess.uid));c=await sbRest("cards?select=card,n&user_id=eq."+encodeURIComponent(sess.uid))}
+  cLoaded=true;const o={};for(const r of c)if(r.n>0)o[r.card]=r.n;cSrv={uid:sess.uid,packs:p[0].packs_opened||0,cards:o};cOff=false;svJ("dx-cards-s",cSrv);await loadTrades()}
+ catch(e){if(e.code==="42703"||lbMissing(e)||e.code==="42501")cOff=true}
+ drawHb()}
+async function loadTrades(){if(!srvOn())return;const u=encodeURIComponent(sess.uid);
+ try{const r=await sbRest(`trades?select=id,from_id,to_id,give,want,status,created_at&or=(from_id.eq.${u},to_id.eq.${u})&order=id.desc&limit=60`);
+  trIn=r.filter(t=>t.to_id===sess.uid&&t.status==="attente");trOut=r.filter(t=>t.from_id===sess.uid&&t.status==="attente");trGift=r.filter(t=>t.to_id===sess.uid&&t.status!=="attente").slice(0,6);
+  const seen=ldJ("dx-trseen",0),top=r.filter(t=>t.to_id===sess.uid).reduce((m,t)=>Math.max(m,t.id),0);
+  if(top>seen){svJ("dx-trseen",top);const n=r.find(t=>t.id===top);if(seen&&n){const who=fPseudo(n.from_id);
+   toast(`<span class="ti">${hbPic(...cSplit(n.give),"tt")}</span><span><small>${n.status==="offerte"?"Cadeau reçu !":n.status==="attente"?"Proposition d'échange":"Échange"}</small><b>${esc(who)} · ${esc(cName(n.give))}</b></span><a class="btn" href="#biblio">Voir</a>`)}}}
+ catch(e){}}
+const cSplit=id=>{const[l,i]=id.split("-");return[l,+i]};
+const fPseudo=uid=>{const f=(lbRows||[]).find(r=>r.user_id===uid);return f?f.pseudo:"Un ami"};
+async function ensureFriends(){if(!(lbRows&&lbRows.length))try{lbRows=await sbRest("profiles?select=user_id,pseudo,avatar")}catch(e){}return(lbRows||[]).filter(r=>r.user_id!==sess.uid)}
+async function openPack(){if(cBusy||!packsLeft())return;cMsgT="";cBusy=true;let id=null,msg="";
+ try{if(srvOn()){await pushXpNow();const r=await sbRest("rpc/open_pack",{method:"POST",body:"{}"});
+   if(/^[a-z]{2}-[0-4]$/.test(r)){id=r;cSrv.packs++;cSrv.cards[id]=(cSrv.cards[id]||0)+1;svJ("dx-cards-s",cSrv)}else msg=r==="aucune"?"Pas encore de pochette : gagnez encore un peu d'XP.":"Ouverture impossible pour le moment."}
+  else{id=pickLocal();cPk++;cLoc[id]=(cLoc[id]||0)+1;svJ("dx-packs",cPk);svJ("dx-cards",cLoc)}}
+ catch(e){msg=e.code==="auth"?"Votre session a expiré : reconnectez-vous.":"Connexion impossible. Vérifiez votre connexion internet."}
+ cBusy=false;if(id){const[l,i]=cSplit(id);hbLang=l;showReveal(id)}else if(msg)showCMsg(msg);drawHb()}
+function showReveal(id){const[l,i]=cSplit(id),p=HB[l][i],n=myCards()[id]||1;
+ $("cardT").innerHTML=`<div class="rev"><span class="big">${hbPic(l,i,"rv")}</span>${rarTag(i)}<b>${esc(p[0])}</b><small>${esc(p[1])} · ${esc(cLang(id))}</small><p>${esc(p[2])}</p><em class="${n>1?"dbl":"new"}">${n>1?`Double ! Vous en avez ${n} : échangez-la avec un ami.`:"Nouvelle carte dans votre collection !"}</em></div>${packsLeft()?`<button type="button" class="btn p" data-cpk>Ouvrir la pochette suivante (${packsLeft()})</button>`:`<button type="button" class="btn p" data-cx>Super !</button>`}`;
+ $("cardMod").hidden=false}
+let cMsgT="";function showCMsg(m){cMsgT=m;const e=$("cMsg");if(e){e.textContent=m}}
+async function openTrade(id,gift){const fr=await ensureFriends();const[l,i]=cSplit(id);
+ if(!fr.length){$("cardT").innerHTML=`<h2>${gift?"Offrir":"Échanger"} une carte</h2><p>Ajoutez d'abord un ami avec son code, dans « Classement entre amis ».</p><button type="button" class="btn p" data-cx>OK</button>`;$("cardMod").hidden=false;return}
+ $("cardT").innerHTML=`<h2>${gift?"Offrir":"Échanger"} : ${esc(cName(id))}</h2><div class="trc">${hbPic(l,i,"tr")}${rarTag(i)}</div><label class="fld"><span>Avec quel ami ?</span><select id="trF">${fr.map(f=>`<option value="${esc(f.user_id)}">${esc(f.pseudo)}</option>`).join("")}</select></label>${gift?`<p>Votre double part chez votre ami. Vous gardez votre exemplaire.</p><button type="button" class="btn p" data-trgo="${id}" data-gift="1">Offrir la carte</button>`:`<p>Choisissez la carte que vous voulez en échange (parmi les doubles de votre ami) :</p><div class="trw" id="trW"><p class="empty">Chargement…</p></div><button type="button" class="btn p" data-trgo="${id}" disabled id="trGo">Proposer l'échange</button>`}<p class="msg" id="trE" role="status"></p>`;
+ $("cardMod").hidden=false;if(!gift)loadFriendDoubles()}
+let trWant="";
+async function loadFriendDoubles(){const W=$("trW");if(!W)return;trWant="";$("trGo").disabled=true;
+ try{const r=await sbRest("cards?select=card,n&n=gte.2&user_id=eq."+encodeURIComponent($("trF").value));const mine=myCards();
+  W.innerHTML=r.length?r.map(x=>{const[l,i]=cSplit(x.card);return `<button type="button" class="trp" data-want="${x.card}" aria-pressed="false">${hbPic(l,i,"w"+x.card)}<b>${esc(cName(x.card))}</b><small>${esc(cLang(x.card))}${mine[x.card]?" · vous l'avez":" · nouvelle pour vous"}</small></button>`}).join(""):`<p class="empty">Cet ami n'a pas encore de double à échanger. Vous pouvez lui offrir la carte à la place.</p>`}
+ catch(e){W.innerHTML=`<p class="empty">Impossible de voir ses cartes pour le moment.</p>`}}
+const TRMSG={offerte:"Carte offerte !",ok:"Proposition envoyée ! Votre ami doit l'accepter.",double:"Vous n'avez plus de double de cette carte.",double_ami:"Votre ami n'a plus de double de cette carte.",ami:"Vous devez être amis.",trop:"Vous avez déjà 20 propositions en attente.",plus_double:"L'échange a été annulé : une des cartes n'est plus en double.",introuvable:"Cet échange n'existe plus."};
+async function trAct(fn,body){try{const r=await sbRest("rpc/"+fn,{method:"POST",body:JSON.stringify(body)});return r}catch(e){return e.code==="auth"?"Votre session a expiré : reconnectez-vous.":"Connexion impossible pour le moment."}}
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-cpk],[data-cx],[data-trade],[data-trgo],[data-want],[data-tracc],[data-trno]");if(!t)return;
+ if(t.hasAttribute("data-cpk"))return openPack();
+ if(t.hasAttribute("data-cx")){$("cardMod").hidden=true;return}
+ if(t.hasAttribute("data-trade"))return openTrade(t.dataset.trade,t.dataset.gift==="1");
+ if(t.hasAttribute("data-want")){trWant=t.dataset.want;document.querySelectorAll("[data-want]").forEach(b=>b.setAttribute("aria-pressed",b===t));$("trGo").disabled=false;return}
+ if(t.hasAttribute("data-trgo")){const gift=t.dataset.gift==="1";if(!gift&&!trWant)return;t.disabled=true;
+  const r=await trAct("propose_trade",{p_to:$("trF").value,p_give:t.dataset.trgo,p_want:gift?null:trWant});$("trE").textContent=TRMSG[r]||r;$("trE").className="msg "+(r==="ok"||r==="offerte"?"ok":"err");
+  if(r==="ok"||r==="offerte"){t.outerHTML=`<button type="button" class="btn p" data-cx>Fermer</button>`;await cardsLoad()}else t.disabled=false;return}
+ if(t.hasAttribute("data-tracc")||t.hasAttribute("data-trno")){t.disabled=true;const acc=t.hasAttribute("data-tracc");const r=await trAct(acc?"accept_trade":"close_trade",{p_id:+(t.dataset.tracc||t.dataset.trno)});
+  showCMsg(r==="ok"?(acc?"Échange réussi ! La nouvelle carte est dans votre collection.":"C'est fait."):(TRMSG[r]||r));await cardsLoad()}});
+document.addEventListener("change",e=>{if(e.target.id==="trF")loadFriendDoubles()});
+$("cardMod").addEventListener("click",e=>{if(e.target.id==="cardMod")$("cardMod").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("cardMod").hidden)$("cardMod").hidden=true});
+let cLoaded=false;setTimeout(()=>{if(sess&&!cLoaded)cardsLoad()},1200);
+setInterval(()=>{if(srvOn()&&document.visibilityState==="visible")loadTrades().then(()=>{if(trIn.length||trGift.length)drawHb()})},60000);
+function trHtml(){if(!srvOn())return"";const row=(t,inc)=>{const g=cSplit(t.give),w=t.want?cSplit(t.want):null,who=esc(fPseudo(inc?t.from_id:t.to_id));
+ return `<li><span class="trm">${hbPic(...g,"tg"+t.id)}</span>${w?`<span class="tra">⇄</span><span class="trm">${hbPic(...w,"tw"+t.id)}</span>`:""}<span class="trx">${inc?(t.status==="offerte"?`<b>${who}</b> vous a offert <b>${esc(cName(t.give))}</b>`:t.status==="attente"?`<b>${who}</b> vous propose <b>${esc(cName(t.give))}</b> contre votre <b>${esc(cName(t.want))}</b>`:`Échange avec <b>${who}</b> : ${t.status==="acceptee"?"accepté ✓":t.status==="refusee"?"refusé":"annulé"}`):`Vous proposez <b>${esc(cName(t.give))}</b> à <b>${who}</b> contre <b>${esc(cName(t.want))}</b>`}</span>${inc&&t.status==="attente"?`<button type="button" class="btn p" data-tracc="${t.id}">Accepter</button><button type="button" class="btn" data-trno="${t.id}">Refuser</button>`:""}${!inc?`<button type="button" class="btn" data-trno="${t.id}">Annuler</button>`:""}</li>`};
+ const all=[...trIn.map(t=>row(t,1)),...trOut.map(t=>row(t,0)),...trGift.map(t=>row(t,1))];
+ return all.length?`<div class="trd"><h3>Échanges et cadeaux</h3><ul>${all.join("")}</ul></div>`:""}
+const earned=S=>BADGES.filter(b=>S[b[4]]>=b[5]).map(b=>b[0]).concat(allXp()[0]>=LEGX?["leg-pan"]:[]);
 let toastT=0;const toast=html=>{const t=$("toast");if(!t)return void setTimeout(()=>toast(html),400);t.innerHTML=html;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),5200)};
 function checkBadges(silent){let prev=null;try{prev=JSON.parse(localStorage.getItem("dx-badges")||"null")}catch(e){}
  const now=earned(bstats());try{localStorage.setItem("dx-badges",JSON.stringify(now))}catch(e){}{const c=$("bdgCnt");if(c)c.textContent=now.length}
  if(prev===null||silent===true)return;const nw=now.filter(x=>!prev.includes(x));if(!nw.length)return;
  const b=bInfo(nw[0]);if(!b)return;toast(`<span class="ti">${b[1]}</span><span><small>${nw.length>1?"Nouveaux badges":"Nouveau badge"} !</small><b>${esc(b[2])}</b>${nw.length>1?` et ${nw.length-1} autre${nw.length>2?"s":""}`:""}</span><a class="btn" href="#badges">Voir</a>`)}
-function drawBadges(){const S=bstats(),e=new Set(earned(S));
- $("bdgN").textContent=`${e.size} badge${e.size>1?"s":""} obtenu${e.size>1?"s":""} sur ${BADGES.length+HBN()+1}. Ils se débloquent en réussissant leçons, bilans, dialogues et révisions.`;
+function drawBadges(){const S=bstats(),e=new Set(earned(S));{const pl=packsLeft(),pn=ldJ("dx-pknote",0);if(pl>0&&packsTot()>pn){svJ("dx-pknote",packsTot());if(pn)setTimeout(()=>toast(`<span class="ti" style="font-size:30px">🎁</span><span><small>Pochette surprise !</small><b>${pl} pochette${pl>1?"s":""} à ouvrir</b></span><a class="btn" href="#biblio">Ouvrir</a>`),5600)}}
+ $("bdgN").textContent=`${e.size} badge${e.size>1?"s":""} obtenu${e.size>1?"s":""} sur ${BADGES.length+1}. Ils se débloquent en réussissant leçons, bilans, dialogues et révisions.`;
  $("bdgs").innerHTML=BADGES.map(b=>{const v=Math.min(S[b[4]],b[5]),ok=e.has(b[0]);return `<div class="bdg${ok?"":" off"}"><div class="ic" aria-hidden="true">${b[1]}</div><b>${esc(b[2])}</b><span>${esc(b[3])}</span>${ok?`<em>Obtenu ✓</em>`:`<div class="pb2"><i style="width:${v/b[5]*100}%"></i></div><small>${v} / ${b[5]}</small>`}</div>`}).join("")
  drawHb();
  drawLeg();}
@@ -1615,7 +1701,7 @@ const frErr=m=>{m=String(m||"");
 async function sbAuth(path,body,tok,method){
  const r=await fetch(SB+"/auth/v1/"+path,{method:method||"POST",headers:{apikey:SBK,"Content-Type":"application/json",...(tok?{Authorization:"Bearer "+tok}:{})},body:method==="GET"?undefined:JSON.stringify(body||{})});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||j.error||("Erreur "+r.status));return j}
-const setSess=s=>{sess=s;try{s?localStorage.setItem("dx-sess",JSON.stringify(s)):localStorage.removeItem("dx-sess")}catch(e){}acctBtn();if($("vHome")&&!$("vHome").hidden)drawLb()};
+const setSess=s=>{sess=s;try{s?localStorage.setItem("dx-sess",JSON.stringify(s)):localStorage.removeItem("dx-sess")}catch(e){}acctBtn();if(typeof cardsLoad==="function")setTimeout(cardsLoad,50);if($("vHome")&&!$("vHome").hidden)drawLb()};
 const fromTok=j=>({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000,email:j.user&&j.user.email,uid:j.user&&j.user.id});
 async function tok(){if(!sess)return null;if(Date.now()>sess.exp-60000){try{setSess(fromTok(await sbAuth("token?grant_type=refresh_token",{refresh_token:sess.rt})))}catch(e){if(/fetch|network/i.test(e.message))return null;setSess(null);return null}}return sess.at}
 let syncState="";
@@ -1658,14 +1744,14 @@ async function drawLb(){const B=$("lb");if(!B)return;
  try{
   if(!prof||prof.uid!==sess.uid){const r=await sbRest("profiles?select=pseudo,code,avatar&user_id=eq."+encodeURIComponent(sess.uid)).catch(e=>{if(e.code==="42703")return sbRest("profiles?select=pseudo,code&user_id=eq."+encodeURIComponent(sess.uid));throw e});saveProf(r&&r[0]?{uid:sess.uid,pseudo:r[0].pseudo,code:r[0].code,avatar:r[0].avatar||""}:null)}
   if(!prof){B.innerHTML=`<p>Choisissez le pseudo que vos amis verront. Votre e-mail n'est jamais affiché.</p><form class="row2" data-lbnew><input name="ps" maxlength="20" minlength="2" required placeholder="Votre pseudo" aria-label="Pseudo"><button class="btn p">Créer mon profil</button></form>${msg}`;return}
-  const rows=await sbRest("profiles?select=user_id,pseudo,xp,xp_lang,avatar").catch(e=>{if(e.code==="42703")return sbRest("profiles?select=user_id,pseudo,xp,xp_lang");throw e});pushXp();lbRows=rows;loadUnread();
+  const rows=await sbRest("profiles?select=user_id,pseudo,xp,xp_lang,avatar,cards_n").catch(e=>{if(e.code==="42703")return sbRest("profiles?select=user_id,pseudo,xp,xp_lang,avatar").catch(e=>{if(e.code==="42703")return sbRest("profiles?select=user_id,pseudo,xp,xp_lang");throw e});throw e});pushXp();lbRows=rows;loadUnread();if(!cLoaded&&!cOff)cardsLoad();
   const[myT,myO]=allXp();
   for(const r of rows)if(r.user_id===sess.uid){r.xp=myT;r.xp_lang=myO}
   const sc=r=>lbLang?(+((r.xp_lang||{})[lbLang])||0):(+r.xp||0);
   rows.sort((a,b)=>sc(b)-sc(a)||String(a.pseudo).localeCompare(b.pseudo));
   const opts=`<option value="">Toutes les langues</option>`+Object.keys(LANGS).map(l=>`<option value="${l}"${l===lbLang?" selected":""}>${esc(LANGS[l].fr)}</option>`).join("");
   const li=rows.map((r,i)=>{const me=r.user_id===sess.uid,x=sc(r);
-   const md=(()=>{const xl=r.xp_lang||{};const n=lbLang?HBT.filter(h=>(+xl[lbLang]||0)>=h).length:Object.values(xl).reduce((s,v)=>s+HBT.filter(h=>(+v||0)>=h).length,0);return (n?`<span class="hbc" title="${n} badge${n>1?"s":""} de la bibliothèque">🏛 ${n}</span>`:"")+((+r.xp||0)>=LEGX?`<span class="lgp sm" title="Badge légendaire paneuropéen">${legSvg("lb"+i)}</span>`:"")})();
+   const cn=me&&srvOn()?cardIds().length:(+r.cards_n||0),md=(cn?`<span class="hbc" title="${cn} carte${cn>1?"s":""} différente${cn>1?"s":""}">🃏 ${cn}</span>`:"")+((+r.xp||0)>=LEGX?`<span class="lgp sm" title="Badge légendaire paneuropéen">${legSvg("lb"+i)}</span>`:"");
    return `<li class="${me?"me":""}"><span class="rk">${["🥇","🥈","🥉"][i]||i+1}</span>${avHtml(r,36)}<span class="nm">${esc(r.pseudo)}${me?" <small>(vous)</small>":""}</span><span class="md2">${md}</span><span class="xp">${x} XP</span>${me?"":`<button type="button" class="ch" data-chat="${esc(r.user_id)}" aria-label="Écrire à ${esc(r.pseudo)}">💬${unread[r.user_id]?`<b class="nb">${unread[r.user_id]}</b>`:""}</button>`}${me?"":`<button type="button" class="rm" data-lbrm="${esc(r.user_id)}" data-nm="${esc(r.pseudo)}" aria-label="Retirer ${esc(r.pseudo)} de mes amis">×</button>`}</li>`}).join("");
   B.innerHTML=`<div class="row2"><span>Votre code ami :</span><span class="code">${esc(prof.code)}</span><button type="button" class="btn" data-lbcp>Copier</button></div>
 <div class="lbme">${avHtml({pseudo:prof.pseudo,avatar:prof.avatar},64)}<div class="row2" style="flex:1"><span>Votre pseudo : <b>${esc(prof.pseudo)}</b></span><button type="button" class="lnk" data-lbren>Modifier</button></div><div class="row2"><label class="btn">${prof.avatar?"Changer la photo":"Ajouter une photo"}<input type="file" accept="image/*" data-lbav></label>${prof.avatar?`<button type="button" class="lnk" data-lbavx>Retirer la photo</button>`:""}</div></div>
