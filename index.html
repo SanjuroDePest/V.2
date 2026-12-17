@@ -75,7 +75,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
     <a class="l" href="#br" data-nav="br"><span class="dot" style="background:#27272a"></span>Breton</a>
   </nav>
   <a class="acct bdgb" id="bdgBtn" href="#badges" aria-label="Mes badges"><span aria-hidden="true">🏅</span><b id="bdgCnt">0</b></a>
-  <a class="acct" id="amisBtn" href="#classement"><span aria-hidden="true">👥</span>Amis</a>
+  <a class="acct" id="amisBtn" href="#classement"><span aria-hidden="true">👥</span>Amis<b class="nb" id="amisN" hidden></b></a>
   <button class="acct" type="button" id="instBtn" hidden>Installer l'appli</button>
   <button class="acct" type="button" id="acctBtn">Se connecter</button>
 </header></div>
@@ -406,6 +406,21 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .lbl .md2{display:flex;gap:2px}.lbl .md2 .gcm{width:28px;height:28px}.lbl .xp{font-weight:800;white-space:nowrap}
 .lbl .rm{border:0;background:none;color:var(--mute);font-size:20px;min-width:36px;min-height:36px;cursor:pointer;border-radius:50%}
 .lbl .rm:hover{background:var(--line)}
+.av{display:inline-grid;place-items:center;border-radius:50%;object-fit:cover;flex:none;color:#fff;font-weight:800;font-size:15px;overflow:hidden}
+.lbme{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.lbme .av{font-size:26px}
+.lbme label.btn{cursor:pointer}.lbme input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.lbl .ch{position:relative;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-weight:700;cursor:pointer}
+.nb{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#dc2626;color:#fff;font-size:12px;font-weight:800}
+.lbl .ch .nb{position:absolute;top:-8px;right:-8px}.nb[hidden]{display:none}
+.mbox.chat{width:min(560px,100%);display:flex;flex-direction:column;gap:12px;max-height:min(720px,92vh)}
+.chh{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;padding-right:40px}
+.chl{flex:1;min-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:12px;background:var(--surf);border-radius:16px}
+.bb{max-width:80%;padding:8px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);white-space:pre-wrap;word-wrap:break-word;align-self:flex-start;font-size:15px}
+.bb.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bb small{display:block;font-size:11px;opacity:.7;margin-top:2px}.bb .del{border:0;background:none;color:inherit;opacity:.7;font-size:11px;padding:0;margin-left:8px;cursor:pointer;text-decoration:underline}
+.chl .empty{margin:auto;color:var(--mute);text-align:center}
+.chf{display:flex;gap:8px;align-items:stretch}#chatF .btn{flex:none;width:auto;min-width:110px;margin-top:0}#chatMod .mbox.chat{max-width:560px}#chatMod .chl p.empty{margin:auto}.chf textarea{flex:1;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:inherit;resize:none}
+#chatE{margin:0;font-size:13px;color:var(--bad)}#chatE:empty{display:none}
 .gcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .gc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .gc .gt{display:flex;align-items:center;gap:10px;font-size:15px}.gc .gt .flag{width:34px;flex:none}.gc .gt .flag svg{display:block;width:34px;height:auto;border-radius:4px}
@@ -546,11 +561,13 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .priv summary{cursor:pointer;font-weight:700;color:var(--ink);padding:6px 0}
 .priv p{margin:8px 0}
 </style>
+<div class="mod" id="chatMod" hidden><div class="mbox chat" role="dialog" aria-modal="true" aria-labelledby="chatT"><button class="mx" type="button" id="chatX" aria-label="Fermer">×</button><div class="chh" id="chatT"></div><div class="chl" id="chatL" aria-live="polite"></div><form class="chf" id="chatF"><textarea name="m" maxlength="1000" rows="2" placeholder="Votre message…" aria-label="Votre message" required></textarea><button class="btn p">Envoyer</button></form><p class="msg" id="chatE" role="status"></p></div></div>
 <div class="mod" id="acctMod" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="acctT"><button class="mx" type="button" id="acctX" aria-label="Fermer">×</button><div id="acctBody"></div></div></div>
 <footer class="wrap foot"><span><b style="color:var(--ink)">DOLPHIX2.0</b> · Gratuit. Un compte, facultatif, permet de retrouver sa progression sur tous ses appareils.</span><span>La prononciation audio utilise les voix installées sur votre appareil.</span>
 <details class="priv" id="confidentialite"><summary>Confidentialité</summary>
 <p>Vous pouvez utiliser DOLPHIX2.0 sans compte : votre progression reste alors uniquement dans votre navigateur.</p>
 <p>Si vous créez un compte, nous enregistrons votre adresse e-mail et votre progression (les leçons réussies et leur score). Ces données servent uniquement à vous connecter et à synchroniser votre progression entre vos appareils. Elles ne sont ni vendues ni utilisées à des fins publicitaires.</p>
+<p>Si vous utilisez le classement entre amis, votre pseudo, votre photo de profil (si vous en mettez une), vos points d'expérience et vos messages sont aussi enregistrés. Seuls les amis que vous avez ajoutés voient votre pseudo, votre photo et vos points, et seuls vous et la personne à qui vous écrivez voient vos messages.</p>
 <p>Elles sont hébergées par Supabase, sur des serveurs situés dans l'Union européenne, et conservées tant que votre compte existe. Vous pouvez demander l'accès à vos données, leur correction ou la suppression de votre compte en écrivant à l'adresse de contact du site.</p>
 </details></footer>
 
@@ -1575,11 +1592,11 @@ const mkCode=()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let c="";const r=cr
 const medalsFor=xp=>GCT.filter(t=>xp>=t[2]);
 async function drawLb(){const B=$("lb");if(!B)return;
  const msg=lbMsg?`<p class="msg ${lbCls}" role="status">${esc(lbMsg)}</p>`:"";
- if(!sess){B.innerHTML=`<p>Connectez-vous pour créer votre profil et voir le classement de vos amis.</p><div class="row2"><button type="button" class="btn p" data-lbin>Se connecter</button></div>`;return}
+ if(!sess){unread={};showUnread();B.innerHTML=`<p>Connectez-vous pour créer votre profil et voir le classement de vos amis.</p><div class="row2"><button type="button" class="btn p" data-lbin>Se connecter</button></div>`;return}
  try{
-  if(!prof||prof.uid!==sess.uid){const r=await sbRest("profiles?select=pseudo,code&user_id=eq."+encodeURIComponent(sess.uid));saveProf(r&&r[0]?{uid:sess.uid,pseudo:r[0].pseudo,code:r[0].code}:null)}
+  if(!prof||prof.uid!==sess.uid){const r=await sbRest("profiles?select=pseudo,code,avatar&user_id=eq."+encodeURIComponent(sess.uid)).catch(e=>{if(e.code==="42703")return sbRest("profiles?select=pseudo,code&user_id=eq."+encodeURIComponent(sess.uid));throw e});saveProf(r&&r[0]?{uid:sess.uid,pseudo:r[0].pseudo,code:r[0].code,avatar:r[0].avatar||""}:null)}
   if(!prof){B.innerHTML=`<p>Choisissez le pseudo que vos amis verront. Votre e-mail n'est jamais affiché.</p><form class="row2" data-lbnew><input name="ps" maxlength="20" minlength="2" required placeholder="Votre pseudo" aria-label="Pseudo"><button class="btn p">Créer mon profil</button></form>${msg}`;return}
-  const rows=await sbRest("profiles?select=user_id,pseudo,xp,xp_lang");pushXp();
+  const rows=await sbRest("profiles?select=user_id,pseudo,xp,xp_lang,avatar").catch(e=>{if(e.code==="42703")return sbRest("profiles?select=user_id,pseudo,xp,xp_lang");throw e});pushXp();lbRows=rows;loadUnread();
   const[myT,myO]=allXp();
   for(const r of rows)if(r.user_id===sess.uid){r.xp=myT;r.xp_lang=myO}
   const sc=r=>lbLang?(+((r.xp_lang||{})[lbLang])||0):(+r.xp||0);
@@ -1587,16 +1604,18 @@ async function drawLb(){const B=$("lb");if(!B)return;
   const opts=`<option value="">Toutes les langues</option>`+Object.keys(LANGS).map(l=>`<option value="${l}"${l===lbLang?" selected":""}>${esc(LANGS[l].fr)}</option>`).join("");
   const li=rows.map((r,i)=>{const me=r.user_id===sess.uid,x=sc(r);
    const md=lbLang?medalsFor(x).map(t=>gcSvg(t,"lb"+i)).join(""):(()=>{const c={b:0,f:0,o:0};for(const l in (r.xp_lang||{}))for(const t of medalsFor(+r.xp_lang[l]||0))c[t[0]]++;return GCT.filter(t=>c[t[0]]).map(t=>`<span title="${t[4]} × ${c[t[0]]}" style="display:inline-flex;align-items:center;font-size:12px;font-weight:700">${gcSvg(t,"lb"+i)}${c[t[0]]>1?"×"+c[t[0]]:""}</span>`).join("")})();
-   return `<li class="${me?"me":""}"><span class="rk">${["🥇","🥈","🥉"][i]||i+1}</span><span class="nm">${esc(r.pseudo)}${me?" <small>(vous)</small>":""}</span><span class="md2">${md}</span><span class="xp">${x} XP</span>${me?"":`<button type="button" class="rm" data-lbrm="${esc(r.user_id)}" data-nm="${esc(r.pseudo)}" aria-label="Retirer ${esc(r.pseudo)} de mes amis">×</button>`}</li>`}).join("");
+   return `<li class="${me?"me":""}"><span class="rk">${["🥇","🥈","🥉"][i]||i+1}</span>${avHtml(r,36)}<span class="nm">${esc(r.pseudo)}${me?" <small>(vous)</small>":""}</span><span class="md2">${md}</span><span class="xp">${x} XP</span>${me?"":`<button type="button" class="ch" data-chat="${esc(r.user_id)}" aria-label="Écrire à ${esc(r.pseudo)}">💬${unread[r.user_id]?`<b class="nb">${unread[r.user_id]}</b>`:""}</button>`}${me?"":`<button type="button" class="rm" data-lbrm="${esc(r.user_id)}" data-nm="${esc(r.pseudo)}" aria-label="Retirer ${esc(r.pseudo)} de mes amis">×</button>`}</li>`}).join("");
   B.innerHTML=`<div class="row2"><span>Votre code ami :</span><span class="code">${esc(prof.code)}</span><button type="button" class="btn" data-lbcp>Copier</button></div>
-<div class="row2"><span>Votre pseudo : <b>${esc(prof.pseudo)}</b></span><button type="button" class="lnk" data-lbren>Modifier</button></div>
+<div class="lbme">${avHtml({pseudo:prof.pseudo,avatar:prof.avatar},64)}<div class="row2" style="flex:1"><span>Votre pseudo : <b>${esc(prof.pseudo)}</b></span><button type="button" class="lnk" data-lbren>Modifier</button></div><div class="row2"><label class="btn">${prof.avatar?"Changer la photo":"Ajouter une photo"}<input type="file" accept="image/*" data-lbav></label>${prof.avatar?`<button type="button" class="lnk" data-lbavx>Retirer la photo</button>`:""}</div></div>
 <form class="row2" data-lbadd><input name="cd" maxlength="6" required placeholder="Code d'un ami (ex. KX7P2M)" aria-label="Code d'un ami" autocapitalize="characters" spellcheck="false"><button class="btn p">Ajouter</button></form>${msg}
 <label class="row2"><span>Classement :</span><select data-lblang>${opts}</select></label>
 <ol class="lbl">${li}</ol>${rows.length<2?`<p class="msg">Vous êtes seul pour l'instant : envoyez votre code à vos amis pour qu'ils vous ajoutent.</p>`:""}`;
  }catch(e){
   if(e.code==="auth"){B.innerHTML=`<p>Votre session a expiré. Reconnectez-vous pour voir le classement.</p><div class="row2"><button type="button" class="btn p" data-lbin>Se connecter</button></div>`;return}
   B.innerHTML=lbMissing(e)?`<p>Le classement n'est pas encore activé sur ce site.</p>`:`<p>Classement impossible à charger pour le moment. Vérifiez votre connexion internet.</p>${msg}`}}
-document.addEventListener("click",async ev=>{const t=ev.target.closest("[data-lbin],[data-lbcp],[data-lbren],[data-lbrm]");if(!t||!t.closest("#lb"))return;
+document.addEventListener("click",async ev=>{const t=ev.target.closest("[data-lbin],[data-lbcp],[data-lbren],[data-lbrm],[data-chat],[data-lbavx]");if(!t||!t.closest("#lb"))return;
+ if(t.hasAttribute("data-chat"))return openChat(t.dataset.chat);
+ if(t.hasAttribute("data-lbavx")){if(!confirm("Retirer votre photo de profil ?"))return;try{await sbRest("profiles?user_id=eq."+encodeURIComponent(sess.uid),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({avatar:null})});saveProf({...prof,avatar:""});lbMsg="Photo retirée.";lbCls="ok"}catch(e){lbMsg=e.code==="PGRST204"||e.code==="42703"?"La photo de profil n'est pas encore activée sur ce site.":"Impossible pour le moment.";lbCls="err"}return drawLb()}
  if(t.hasAttribute("data-lbin"))return openAcct("in");
  if(t.hasAttribute("data-lbcp")){try{await navigator.clipboard.writeText(prof.code);lbMsg="Code copié !";lbCls="ok"}catch(e){lbMsg="Copiez le code à la main : "+prof.code;lbCls=""}return drawLb()}
  if(t.hasAttribute("data-lbren")){const n=(prompt("Nouveau pseudo (2 à 20 caractères) :",prof.pseudo)||"").trim();if(!n||n===prof.pseudo)return;
@@ -1604,7 +1623,46 @@ document.addEventListener("click",async ev=>{const t=ev.target.closest("[data-lb
   try{await sbRest("profiles?user_id=eq."+encodeURIComponent(sess.uid),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({pseudo:n})});saveProf({...prof,pseudo:n});lbMsg="Pseudo modifié.";lbCls="ok"}catch(e){lbMsg="Impossible de modifier le pseudo pour le moment.";lbCls="err"}return drawLb()}
  if(t.hasAttribute("data-lbrm")){if(!confirm(`Retirer ${t.dataset.nm} de vos amis ?`))return;
   try{await sbRest("rpc/remove_friend",{method:"POST",body:JSON.stringify({p_id:t.dataset.lbrm})});lbMsg=`${t.dataset.nm} a été retiré(e) de vos amis.`;lbCls="ok"}catch(e){lbMsg="Impossible pour le moment.";lbCls="err"}return drawLb()}});
-document.addEventListener("change",ev=>{const t=ev.target.closest("[data-lblang]");if(!t)return;lbLang=t.value;lbMsg="";drawLb()});
+document.addEventListener("change",async ev=>{const a=ev.target.closest("[data-lbav]");
+ if(a){const f=a.files&&a.files[0];if(!f)return;if(!/^image\//.test(f.type)){lbMsg="Choisissez une image.";lbCls="err";return drawLb()}
+  try{const d=await toAvatar(f);await sbRest("profiles?user_id=eq."+encodeURIComponent(sess.uid),{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({avatar:d})});saveProf({...prof,avatar:d});lbMsg="Photo de profil enregistrée !";lbCls="ok"}
+  catch(e){lbMsg=e.message==="img"?"Cette image ne peut pas être lue. Essayez une photo JPEG ou PNG.":(e.code==="PGRST204"||e.code==="42703")?"La photo de profil n'est pas encore activée sur ce site.":"Impossible d'enregistrer la photo pour le moment.";lbCls="err"}return drawLb()}
+ const t=ev.target.closest("[data-lblang]");if(!t)return;lbLang=t.value;lbMsg="";drawLb()});
+const AVOK=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+const avHtml=(p,sz)=>{const a=p&&p.avatar&&AVOK.test(p.avatar)?p.avatar:"",n=String(p&&p.pseudo||"?").trim()||"?",h=[...n].reduce((x,c)=>x+c.codePointAt(0),0)%360;
+ return a?`<img class="av" src="${a}" alt="" style="width:${sz}px;height:${sz}px">`:`<span class="av" aria-hidden="true" style="width:${sz}px;height:${sz}px;background:hsl(${h} 50% 40%)">${esc([...n][0].toUpperCase())}</span>`};
+const toAvatar=f=>new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d"),m=Math.min(im.naturalWidth,im.naturalHeight);g.fillStyle="#fff";g.fillRect(0,0,128,128);g.drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,128,128);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.82))}catch(e){ko(new Error("img"))}};
+ im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error("img"))};im.src=u});
+/* messagerie */
+let lbRows=[],unread={},chatWith=null,chatPoll=0,chatLast="";
+async function loadUnread(){if(!sess){unread={};return showUnread()}
+ try{const r=await sbRest("messages?select=from_id&read_at=is.null&to_id=eq."+encodeURIComponent(sess.uid)+"&limit=500");const o={};for(const m of r)o[m.from_id]=(o[m.from_id]||0)+1;
+  const ch=JSON.stringify(o)!==JSON.stringify(unread);unread=o;showUnread();if(ch&&$("vHome")&&!$("vHome").hidden&&!lbBusy&&document.activeElement&&!document.activeElement.closest("#lb"))drawLb()}catch(e){}}
+function showUnread(){const n=Object.values(unread).reduce((a,b)=>a+b,0),b=$("amisN");if(!b)return;b.hidden=!n;b.textContent=n>99?"99+":n;$("amisBtn").setAttribute("aria-label",n?`Amis, ${n} message${n>1?"s":""} non lu${n>1?"s":""}`:"Amis")}
+setInterval(()=>{if(sess&&document.visibilityState==="visible"&&$("chatMod").hidden)loadUnread()},60000);setTimeout(()=>{if(sess)loadUnread()},2500);
+const fmtT=d=>{const x=new Date(d),n=new Date();return x.toDateString()===n.toDateString()?x.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}):x.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" "+x.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})};
+function openChat(uid){const f=lbRows.find(r=>r.user_id===uid);if(!f||!sess)return;chatWith=f;chatLast="";
+ $("chatT").innerHTML=`${avHtml(f,40)}<span>${esc(f.pseudo)}</span>`;$("chatL").innerHTML=`<p class="empty">Chargement…</p>`;$("chatE").textContent="";
+ $("chatMod").hidden=false;$("chatF").m.focus();loadChat(true);clearInterval(chatPoll);chatPoll=setInterval(()=>{if(document.visibilityState==="visible")loadChat()},4000)}
+function closeChat(){$("chatMod").hidden=true;clearInterval(chatPoll);chatWith=null;loadUnread().then(()=>{if($("vHome")&&!$("vHome").hidden)drawLb()})}
+async function loadChat(first){const f=chatWith;if(!f)return;const me=sess.uid,o=encodeURIComponent(f.user_id),m=encodeURIComponent(me);
+ try{const r=(await sbRest(`messages?select=id,from_id,body,created_at,read_at&or=(and(from_id.eq.${m},to_id.eq.${o}),and(from_id.eq.${o},to_id.eq.${m}))&order=created_at.desc&limit=100`)).reverse();
+  if(chatWith!==f)return;const sig=r.map(x=>x.id).join(",");
+  if(r.some(x=>x.from_id===f.user_id&&!x.read_at))sbRest(`messages?to_id=eq.${m}&from_id=eq.${o}&read_at=is.null`,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({read_at:new Date().toISOString()})}).catch(()=>{});
+  if(sig===chatLast&&!first)return;chatLast=sig;const L=$("chatL");
+  L.innerHTML=r.length?r.map(x=>{const mine=x.from_id===me;return `<div class="bb${mine?" me":""}">${esc(x.body)}<small>${fmtT(x.created_at)}${mine?`<button type="button" class="del" data-msgdel="${x.id}">supprimer</button>`:""}</small></div>`}).join(""):`<p class="empty">Aucun message pour l'instant. Écrivez le premier !</p>`;
+  L.scrollTop=L.scrollHeight;$("chatE").textContent=""}
+ catch(e){$("chatE").textContent=lbMissing(e)||e.code==="42501"?"La messagerie n'est pas encore activée sur ce site.":"Connexion impossible pour le moment. Nouvel essai dans quelques secondes."}}
+$("chatX").addEventListener("click",closeChat);
+$("chatMod").addEventListener("click",async e=>{if(e.target.id==="chatMod")return closeChat();const d=e.target.closest("[data-msgdel]");if(!d)return;if(!confirm("Supprimer ce message ?"))return;
+ try{await sbRest("messages?id=eq."+encodeURIComponent(d.dataset.msgdel),{method:"DELETE",headers:{Prefer:"return=minimal"}});loadChat(true)}catch(err){$("chatE").textContent="Impossible de supprimer pour le moment."}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chatMod").hidden)closeChat()});
+$("chatF").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("chatF").requestSubmit()}});
+$("chatF").addEventListener("submit",async e=>{e.preventDefault();const f=chatWith,ta=e.target.m,body=ta.value.trim();if(!f||!body)return;const b=e.target.querySelector("button");b.disabled=true;
+ try{await sbRest("messages",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({to_id:f.user_id,body:body.slice(0,1000)})});ta.value="";await loadChat(true)}
+ catch(err){$("chatE").textContent=lbMissing(err)?"La messagerie n'est pas encore activée sur ce site.":err.code==="42501"?"Message refusé : vous devez être amis pour vous écrire.":"Message non envoyé. Vérifiez votre connexion."}
+ finally{b.disabled=false;ta.focus()}});
 document.addEventListener("submit",async ev=>{const f=ev.target.closest("[data-lbnew],[data-lbadd]");if(!f||!f.closest("#lb"))return;ev.preventDefault();if(lbBusy)return;lbBusy=true;
  try{
   if(f.hasAttribute("data-lbnew")){const ps=f.ps.value.trim();if(ps.length<2){lbMsg="Le pseudo doit faire au moins 2 caractères.";lbCls="err";return}
