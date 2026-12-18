@@ -466,6 +466,7 @@ html[data-th=h-nuit]{color-scheme:dark}html[data-th=h-egee]{--bg:light-dark(#eef
 .stb{width:auto;min-height:38px;padding:6px 14px;font-size:14px;margin:6px 0 0}.hb .stb{width:100%}
 .stH{display:flex;align-items:center;gap:16px;text-align:left;margin-bottom:10px}.stH .hbp{width:96px!important;height:96px!important}.stH>div{display:flex;flex-direction:column;gap:2px}.stH em{font-style:normal;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#b45309}.stH b{font-size:22px}.stH small{color:var(--mute)}
 .stT{text-align:left;margin:6px 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:10px}.stL{display:flex;align-items:flex-start;gap:10px;font-size:18px;line-height:1.45;font-weight:600}.stL .play{flex:none}.stT details{margin:4px 0 0 46px;font-size:14px;color:var(--mute)}.stT summary{cursor:pointer;font-weight:600}.stT details p{margin:4px 0 0}
+.stT li.now .stL{color:#b45309}
 .stA{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.stA .btn{width:auto;margin:0;white-space:normal;height:auto}.hb .trb{flex-wrap:wrap;justify-content:center}.hb .trb .btn{flex:1 1 auto;padding:6px 10px}.stL .play{width:40px;height:40px}.stq{font-size:20px;margin:10px 0}
 .tbar{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:20px;background:var(--card);border:2px solid #2563eb;margin:8px 0}.tbar>div{flex:1}.tbar b{display:block;font-size:17px}.tbar small{display:block;font-size:13px;color:var(--mute);margin-top:2px}.tbar .btn{flex:none;width:auto}@media(max-width:600px){.pk,.tbar{flex-wrap:wrap}.pk .btn,.tbar .btn{width:100%}}
 .rar{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--rc);border-radius:99px;padding:2px 9px}
@@ -1847,7 +1848,11 @@ document.addEventListener("click",async e=>{const t=e.target.closest("[data-mvit
 let STORY=null,stLd=0,stWait=null,stQ=null;
 function DX_STORY(d){STORY=d;if(stWait){const w=stWait;stWait=null;openStory(w)}}
 function loadStories(){if(STORY||stLd)return;stLd=1;const s=document.createElement("script");s.src="stories.js?v=f3bdb77a";s.async=true;s.onerror=()=>{stLd=0;const T=$("cardT");if(T&&stWait)T.innerHTML=`<h2>Histoire indisponible</h2><p>Impossible de charger les histoires. Vérifiez votre connexion internet.</p><button type="button" class="btn p" data-cx>OK</button>`};document.head.appendChild(s)}
-const sayIn=(l,t)=>{const o=lg;lg=l;try{ttsSay(t)}finally{lg=o}};
+const ttsIn=(l,t,cb)=>{const o=lg;lg=l;try{ttsSay(t)}finally{lg=o}if(cb){const u=()=>{if(!("speechSynthesis" in window))return setTimeout(cb,800);const w=setInterval(()=>{if(!speechSynthesis.speaking){clearInterval(w);cb()}},250)};setTimeout(u,400)}};
+let stSeq=0;
+const playB=(b,cb)=>{try{if(curAud)curAud.pause();if("speechSynthesis" in window)speechSynthesis.cancel();const a=new Audio("data:audio/"+(b.startsWith("UklGR")?"wav":"mpeg")+";base64,"+b);curAud=a;if(cb){a.onended=cb;a.onerror=cb}a.play().catch(()=>cb&&cb())}catch(e){cb&&cb()}};
+const sayIn=(l,t,cb)=>{const go=()=>{const b=AUD[l]&&AUD[l][t];b?playB(b,cb):ttsIn(l,t,cb)};if(LANGS[l]&&LANGS[l].aud&&!(AUD[l]&&AUD[l][t]))loadAud(l,"st").then(go,go);else go()};
+const sayAll=(l,arr)=>{const my=++stSeq;let i=0;const nx=()=>{if(my!==stSeq||i>=arr.length||$("cardMod").hidden)return;const k=i++;document.querySelectorAll(".stT li").forEach((x,j)=>x.classList.toggle("now",j===k));sayIn(l,arr[k],()=>setTimeout(nx,350))};nx()};
 const stShuf=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 function openStory(id){id=baseId(id);const M=myCards(),[l,i]=cSplit(id),p=HB[l][i];$("cardMod").hidden=false;
  if(!hasC(M,id)){$("cardT").innerHTML=`<h2>📜 Histoire verrouillée</h2><div class="trc">${hbPic(l,i,"sl0")}</div><p>Obtenez la carte <b>${esc(p[0])}</b> pour lire son histoire en ${esc(LANGS[l].fr.toLowerCase())}.</p><button type="button" class="btn p" data-cx>OK</button>`;return}
@@ -1866,8 +1871,8 @@ function drawSQ(){const Q2=stQ,q=Q2.qs[Q2.i],[l,i]=cSplit(Q2.id);
 document.addEventListener("click",e=>{const t=e.target.closest("[data-story],[data-ssay],[data-sall],[data-squiz],[data-sopt]");if(!t)return;
  if(t.hasAttribute("data-story"))return openStory(t.dataset.story);
  const id=$("cardT").dataset.sid,l=id&&id.slice(0,2);
- if(t.hasAttribute("data-ssay")){if(STORY&&STORY[id])sayIn(l,STORY[id].t[+t.dataset.ssay][0]);return}
- if(t.hasAttribute("data-sall")){if(STORY&&STORY[id])sayIn(l,STORY[id].t.map(x=>x[0]).join(" "));return}
+ if(t.hasAttribute("data-ssay")){stSeq++;if(STORY&&STORY[id])sayIn(l,STORY[id].t[+t.dataset.ssay][0]);return}
+ if(t.hasAttribute("data-sall")){if(STORY&&STORY[id])sayAll(l,STORY[id].t.map(x=>x[0]));return}
  if(t.hasAttribute("data-squiz"))return storyQuiz(t.dataset.squiz);
  if(t.hasAttribute("data-sopt")&&stQ){const q=stQ.qs[stQ.i];if(q.done)return;q.done=1;const pick=q.opts[+t.dataset.sopt],ok=pick===q.good;if(ok)stQ.ok++;
   for(const b of document.querySelectorAll("[data-sopt]")){b.disabled=true;if(q.opts[+b.dataset.sopt]===q.good)b.classList.add("r")}if(!ok)t.classList.add("w");
