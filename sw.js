@@ -1,5 +1,5 @@
 /* DOLPHIX2.0 – service worker : le site et toutes les leçons fonctionnent hors connexion */
-const CACHE="dolphix-adf2b6d2bc82f3bda9d0";
+const CACHE="dolphix-adf2b6d2bc82f3bd4aa5";
 const CORE=["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./lessons-br.js?v=adf2b6d2", "./lessons-ca.js?v=adf2b6d2", "./lessons-cs.js?v=adf2b6d2", "./lessons-da.js?v=adf2b6d2", "./lessons-de.js?v=adf2b6d2", "./lessons-el.js?v=adf2b6d2", "./lessons-en.js?v=adf2b6d2", "./lessons-es.js?v=adf2b6d2", "./lessons-et.js?v=adf2b6d2", "./lessons-eu.js?v=adf2b6d2", "./lessons-fi.js?v=adf2b6d2", "./lessons-ga.js?v=adf2b6d2", "./lessons-hu.js?v=adf2b6d2", "./lessons-it.js?v=adf2b6d2", "./lessons-lt.js?v=adf2b6d2", "./lessons-lv.js?v=adf2b6d2", "./lessons-nl.js?v=adf2b6d2", "./lessons-pl.js?v=adf2b6d2", "./lessons-ro.js?v=adf2b6d2", "./lessons-sv.js?v=adf2b6d2", "./lessons-uk.js?v=adf2b6d2", "./portraits.js?v=bc82d87a", "./geo.js?v=b58321ff", "./stories.js?v=f3bdb77a", "./hats.js?v=510ab079"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

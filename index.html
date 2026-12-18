@@ -1831,17 +1831,17 @@ async function pollSales(){if(!mktOn())return;try{const r=await sbRest("market?s
 /* Boutique, aide, statistiques */
 /* couvre-chefs de souverains (accessoires de photo de profil) */
 const HATI={
- "hat-beret":{n:"Béret basque (txapela)",o:"Le couvre-chef du Pays basque.",p:100,ar:.605,w:1.1,ov:0.52,x:-0.04,r:-14,f:"Beret (AM 1989.25-2).jpg",l:"Auckland Museum, CC BY 4.0"},
- "hat-pickel":{n:"Casque à pointe prussien",o:"La Pickelhaube de l'Empire allemand (fin XIXe siècle).",p:150,ar:.909,w:1.12,ov:0.48,x:0,r:-8,f:"Helmet (AM 1959.72-2).jpg",l:"Auckland Museum, CC BY 4.0"},
- "hat-napo":{n:"Bicorne de Napoléon",o:"Un vrai chapeau de l'Empereur, au musée de l'Armée à Paris.",p:200,ar:.495,w:1.42,ov:0.42,x:0,r:-6,f:"Paris - Musée de l'Armée - Chapeau ayant appartenu à Napoléon Bonaparte.jpg",l:"Thesupermat, CC BY-SA 3.0"},
- "hat-fer":{n:"Couronne de fer de Lombardie",o:"La couronne des rois d'Italie, de Charlemagne à Napoléon (Monza).",p:250,ar:.623,w:1.0,ov:0.42,x:0,r:-6,f:"Corona ferrea, Monza, Tesoro del Duomo.jpg",l:"FilWriter, CC BY-SA 3.0"},
- "hat-ro":{n:"Couronne d'acier de Roumanie",o:"Forgée dans l'acier d'un canon pris en 1877, pour le roi Carol Ier.",p:250,ar:.955,w:1.04,ov:0.44,x:0,r:-7,f:"TheSteelCrown 01.jpg",l:"Rereader1996, CC BY-SA 4.0"},
- "hat-sv":{n:"Couronne d'Éric XIV de Suède",o:"La couronne royale suédoise (1561), à Stockholm.",p:300,ar:1.058,w:1.0,ov:0.42,x:0,r:-7,f:"Royal crown of Sweden.jpg",l:"Domaine public"},
- "hat-da":{n:"Couronne de Christian IV",o:"Chef-d'œuvre d'or et de perles du roi de Danemark (1596).",p:300,ar:.791,w:1.1,ov:0.42,x:0,r:-7,f:"Crown of King Christian IV of Denmark.jpg",l:"Bradley Rentz, CC BY-SA 4.0"},
- "hat-cs":{n:"Couronne de saint Venceslas",o:"La couronne des rois de Bohême (réplique exposée).",p:350,ar:.877,w:1.1,ov:0.44,x:0,r:-7,f:"Böhmen Reichskleinodien Krone 2.jpg",l:"Wolfgang Sauber, CC BY-SA 3.0"},
- "hat-at":{n:"Couronne impériale d'Autriche",o:"La couronne de Rodolphe II, symbole des Habsbourg (1602).",p:400,ar:1.358,w:0.95,ov:0.4,x:0,r:-6,f:"Wien - Schatzkammer - Crown.png",l:"Andrew Bossi, CC BY-SA 2.5"},
- "hat-hu":{n:"Sainte Couronne de Hongrie",o:"La couronne de saint Étienne, trésor national hongrois.",p:400,ar:1.392,w:0.95,ov:0.72,x:0,r:-6,f:"A Szent Korona elölről 2.jpg",l:"Domaine public"},
- "hat-hre":{n:"Couronne du Saint-Empire",o:"La couronne des empereurs romains germaniques, de l'an 1000 environ.",p:500,ar:1.158,w:1.0,ov:0.42,x:0,r:-6,f:"Reichskrone Schatzkammer.jpg",l:"Wikimedia Commons, CC BY-SA 3.0"}};
+ "hat-beret":{n:"Béret basque (txapela)",o:"Le couvre-chef du Pays basque.",p:100,ar:.605,w:0.95,ov:0.2,x:-0.03,r:-10,f:"Beret (AM 1989.25-2).jpg",l:"Auckland Museum, CC BY 4.0"},
+ "hat-pickel":{n:"Casque à pointe prussien",o:"La Pickelhaube de l'Empire allemand (fin XIXe siècle).",p:150,ar:.909,w:0.9,ov:0.16,x:0,r:-5,f:"Helmet (AM 1959.72-2).jpg",l:"Auckland Museum, CC BY 4.0"},
+ "hat-napo":{n:"Bicorne de Napoléon",o:"Un vrai chapeau de l'Empereur, au musée de l'Armée à Paris.",p:200,ar:.495,w:1.15,ov:0.16,x:0,r:-4,f:"Paris - Musée de l'Armée - Chapeau ayant appartenu à Napoléon Bonaparte.jpg",l:"Thesupermat, CC BY-SA 3.0"},
+ "hat-fer":{n:"Couronne de fer de Lombardie",o:"La couronne des rois d'Italie, de Charlemagne à Napoléon (Monza).",p:250,ar:.623,w:0.78,ov:0.1,x:0,r:-3,f:"Corona ferrea, Monza, Tesoro del Duomo.jpg",l:"FilWriter, CC BY-SA 3.0"},
+ "hat-ro":{n:"Couronne d'acier de Roumanie",o:"Forgée dans l'acier d'un canon pris en 1877, pour le roi Carol Ier.",p:250,ar:.955,w:0.8,ov:0.1,x:0,r:-3,f:"TheSteelCrown 01.jpg",l:"Rereader1996, CC BY-SA 4.0"},
+ "hat-sv":{n:"Couronne d'Éric XIV de Suède",o:"La couronne royale suédoise (1561), à Stockholm.",p:300,ar:1.058,w:0.78,ov:0.1,x:0,r:-3,f:"Royal crown of Sweden.jpg",l:"Domaine public"},
+ "hat-da":{n:"Couronne de Christian IV",o:"Chef-d'œuvre d'or et de perles du roi de Danemark (1596).",p:300,ar:.791,w:0.85,ov:0.1,x:0,r:-3,f:"Crown of King Christian IV of Denmark.jpg",l:"Bradley Rentz, CC BY-SA 4.0"},
+ "hat-cs":{n:"Couronne de saint Venceslas",o:"La couronne des rois de Bohême (réplique exposée).",p:350,ar:.877,w:0.85,ov:0.1,x:0,r:-3,f:"Böhmen Reichskleinodien Krone 2.jpg",l:"Wolfgang Sauber, CC BY-SA 3.0"},
+ "hat-at":{n:"Couronne impériale d'Autriche",o:"La couronne de Rodolphe II, symbole des Habsbourg (1602).",p:400,ar:1.358,w:0.75,ov:0.1,x:0,r:-3,f:"Wien - Schatzkammer - Crown.png",l:"Andrew Bossi, CC BY-SA 2.5"},
+ "hat-hu":{n:"Sainte Couronne de Hongrie",o:"La couronne de saint Étienne, trésor national hongrois.",p:400,ar:1.392,w:0.75,ov:0.1,x:0,r:-3,f:"A Szent Korona elölről 2.jpg",l:"Domaine public"},
+ "hat-hre":{n:"Couronne du Saint-Empire",o:"La couronne des empereurs romains germaniques, de l'an 1000 environ.",p:500,ar:1.158,w:0.8,ov:0.1,x:0,r:-3,f:"Reichskrone Schatzkammer.jpg",l:"Wikimedia Commons, CC BY-SA 3.0"}};
 let HATS=null,hatLd=0;
 function DX_HATS(h){HATS=h;for(const im of document.querySelectorAll("img.hat[data-hat]")){const x=HATS[im.dataset.hat];if(x)im.src=x[0]}}
 const loadHats=()=>{if(HATS||hatLd)return;hatLd=1;const s=document.createElement("script");s.src="hats.js?v=510ab079";s.async=true;s.onerror=()=>{hatLd=0};document.head.appendChild(s)};
