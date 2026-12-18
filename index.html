@@ -156,7 +156,6 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .soon b{color:var(--ink);font-size:22px}
 </style>
 <div class="wrap langs" id="langues">
-  <div class="hcw" id="hContW" hidden><div class="sh"><h2>Reprendre</h2><p>Votre prochaine leçon vous attend.</p></div><div class="hcont" id="hCont"></div></div>
   <div class="sh"><h2>Choisissez votre langue</h2><p>Votre progression est enregistrée dans ce navigateur.</p></div>
   <div class="lg" id="lgrid"></div>
 </div>
@@ -1212,10 +1211,6 @@ const SP={};const specials=()=>{if(LANGS[lg].kb)return LANGS[lg].kb;if(SP[lg])re
 const allW=Object.keys(LANGS).reduce((s,k)=>s+LMETA[k].nw,0);
 const home=()=>{
  drawBadges();drawLb();$("hL").textContent=Object.keys(LANGS).length;$("hLs").textContent=Object.keys(LANGS).reduce((s,k)=>s+LMETA[k].n,0);$("hW").textContent=allW;
- {const ks=Object.keys(LANGS);let last=null;try{last=localStorage.getItem("dx-lastlg")}catch(e){}
-  const st=ks.filter(k=>doneIn(k)>0).sort((a,b)=>(b===last)-(a===last)||doneIn(b)-doneIn(a)),C=$("hCont");
-  document.querySelector(".heu").classList.toggle("cont",!!st.length);{const g=document.querySelector(".hero .cta .gold");if(g)g.textContent=st.length?"Choisir une autre langue":"Choisir une langue"}if(st.length){C.hidden=false;$("hContW").hidden=false;C.innerHTML=st.slice(0,3).map((k,ix)=>{const x=LANGS[k],ids=LIDS[k]||LIDS._,n=ids.length,d=doneIn(k),nx=ids.findIndex(id=>!done[key(k,id)]),due=typeof dueList==="function"&&LANGS[k].L?dueList(k).length:0;
-   return `<a class="hcc${ix?" sm":""}" href="#${k}${nx>=0?"-"+ids[nx]:""}" style="--c:${x.c}"><span class="flag">${x.flag||""}</span><span class="hct">${ix?"":"<small>Dernière langue utilisée</small>"}<b>${esc(x.fr)} · ${nx>=0?`leçon ${nx+1}`:"tout est réussi !"}</b><i><span style="width:${d/n*100}%"></span></i><em>${d} / ${n} leçons${due?` · ${due} mots à réviser`:""}</em></span><span class="btn w">${ix?"→":"Continuer →"}</span></a>`}).join("")}else{C.hidden=true;$("hContW").hidden=true}}
  const ord=Object.keys(LANGS).sort((a,b)=>(doneIn(b)>0)-(doneIn(a)>0));
  $("lgrid").innerHTML=ord.map(k=>[k,LANGS[k]]).map(([k,x])=>{const d=doneIn(k),n=LMETA[k].n,w=LMETA[k].nw;
   return `<a class="lcd" href="#${k}" style="background:${x.c}"><span class="wm">${esc(x.hi)}</span><span class="ltop"><small>${esc(x.fr)}</small><span class="flag">${x.flag||""}</span></span><h3>${esc(x.nat)}</h3><p>${n} leçons · ${w} mots et phrases${LMETA[k].nd?` · ${LMETA[k].nd} dialogues`:""}</p><div class="pb"><i style="width:${d/n*100}%"></i></div><small>${d?`${d} / ${n} leçons réussies`:"Pas encore commencé"}</small><span class="btn w" style="margin-top:12px">${d?"Continuer":"Commencer"} →</span></a>`}).join("")
