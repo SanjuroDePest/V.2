@@ -1613,6 +1613,7 @@ const PACKXP=200,RAR=[["Commune","#64748b"],["Peu commune","#16a34a"],["Rare","#
 const CARDIDS=()=>Object.keys(HB).filter(l=>LANGS[l]).flatMap(l=>[0,1,2,3,4].map(i=>l+"-"+i));
 const ldJ=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}};
 const svJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+try{if(!localStorage.getItem("dx-reset-2612")){for(const k of ["dx-cards","dx-kcl","dx-packs","dx-cards-s","dx-vitrine","dx-theme"])localStorage.removeItem(k);localStorage.setItem("dx-reset-2612","1")}}catch(e){}
 let cLoc=ldJ("dx-cards",{}),cPk=ldJ("dx-packs",0),cSrv=ldJ("dx-cards-s",null),cOff=false,cBusy=false,trIn=[],trOut=[],trGift=[];
 const srvOn=()=>!!(sess&&cSrv&&cSrv.uid===sess.uid&&!cOff);
 const myCards=()=>srvOn()?cSrv.cards:cLoc;
