@@ -168,7 +168,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .mc h3{font-size:20px;margin-bottom:6px}
 .mc p{margin:0;color:var(--mute);font-size:15px}
 </style>
-<section class="wrap bdgsec" id="maBib"><a class="bibE" id="bibE" href="#bibliotheque"></a><div class="sh gch" id="classement"><h2>Classement entre amis</h2><p>Comparez vos DolphixCoins gagnés avec vos amis. Chacun a un code ami : donnez le vôtre, ou entrez celui d'un ami pour l'ajouter.</p></div><div class="lb" id="lb"></div></section>
+<section class="wrap bdgsec" id="maBib"><a class="bibE" id="bibE" href="#bibliotheque"></a><div class="sh gch" id="classement"><h2>Classement entre amis</h2><p>Comparez les DolphixCoins que vous possédez avec ceux de vos amis (par langue : les coins gagnés dans cette langue). Chacun a un code ami : donnez le vôtre, ou entrez celui d'un ami pour l'ajouter.</p></div><div class="lb" id="lb"></div></section>
 <section class="meth" id="methode"><div class="wrap">
   <div class="sh"><h2>Cinq étapes par leçon</h2><p>5 à 10 minutes suffisent. À la fin de chaque partie : un bilan, des dialogues et une dictée.</p></div>
   <div class="mg4">
@@ -1762,7 +1762,7 @@ async function buyPack(){if(cBusy||!mktOn())return;if(coinsBal()<PACKPRICE)retur
 function tile(c,o){const[l,i]=cSplit(c),M=myCards(),n=M[c]||0,bal=coinsBal(),v=cVal(c);
  return `<article class="pt" data-mdet="${c}" tabindex="0" aria-label="${esc(cName(c))}">${cPic(c,"t"+(o.uid||"")+c)}${rarTag(i)}<b>${esc(cName(c))}</b><small class="cl">${esc(cLang(c))}</small>${o.bank&&bPrice(c,o.price)<o.price?`<span class="mpr"><s>${fmtC(o.price)}</s> ${fmtC(bPrice(c,o.price))}</span><span class="dsc">−20 % : vous apprenez cette langue</span>`:`<span class="mpr">${fmtC(o.price)}</span>`}${v?`<span class="pval">Cours ${fmtC(v)} ${trend(chg(c,1))}</span>`:""}<small>${o.bank?(o.qty>1?`${o.qty} en stock`:`<strong class="hot">Plus qu'un seul en stock</strong>`):`Vendue par ${o.mine?"vous":esc(o.seller||"un joueur")}`}${n?` · vous l'avez ×${n}`:` · <strong>nouvelle pour vous</strong>`}</small>${o.mine?`<button type="button" class="btn" data-mcancel="${o.id}">Retirer</button>`:`<button type="button" class="btn p" ${o.bank?`data-bbuy="${c}"`:`data-mbuy="${o.id}"`}${bal<(o.bank?bPrice(c,o.price):o.price)?" disabled":""}>${bal<(o.bank?bPrice(c,o.price):o.price)?"Solde insuffisant":"Acheter"}</button>`}</article>`}
 function drawMkt(){const W=$("mktW");if(!W)return;const bal=coinsBal(),fl=streak();
- W.innerHTML=`<p class="msg" id="mkE" role="status"></p><div class="wal"><span class="pki" aria-hidden="true">${COIN}</span><div><b>${fmtC(bal)}</b><small>Votre solde · ${fmtC(coinsEarned())} gagnés en apprenant${fl?` · 🔥 flamme de ${fl} jour${fl>1?"s":""}`:""}</small></div>${mktOn()?`<button type="button" class="btn p" data-msell>Vendre une carte</button>`:""}</div>`;
+ W.innerHTML=`<p class="msg" id="mkE" role="status"></p><div class="wal"><span class="pki" aria-hidden="true">${COIN}</span><div><b>${fmtC(bal)}</b><small>Votre solde${fl?` · 🔥 flamme de ${fl} jour${fl>1?"s":""}`:""}</small></div>${mktOn()?`<button type="button" class="btn p" data-msell>Vendre une carte</button>`:""}</div>`;
  const B=$("mktB");
  if(!sess){B.innerHTML=`<p class="msg">Connectez-vous pour acheter et vendre des cartes au marché.</p>`;return}
  if(mOff){B.innerHTML=`<p class="msg">Le marché n'est pas encore activé sur ce site.</p>`;return}
@@ -1864,7 +1864,7 @@ async function shopLoad(){if(!srvOn()){shop.ok=false;return}const u=encodeURICom
  catch(e){if(lbMissing(e)||e.code==="42703"||e.code==="42501")shop.off=true}}
 const SMSG={ok:"C'est fait !",deja:"Vous l'avez déjà.",solde:"Solde de DolphixCoins insuffisant.",profil:"Créez d'abord votre pseudo.",objet:"Objet inconnu.",pas_objet:"Achetez d'abord cet objet.",aucun:"Vous n'en avez plus."};
 function drawShop(){const W=$("shopW");if(!W)return;const bal=coinsBal();
- W.innerHTML=`<div class="wal"><span class="pki" aria-hidden="true">${COIN}</span><div><b>${fmtC(bal)}</b><small>Votre solde · ${fmtC(coinsEarned())} gagnés en apprenant</small></div><a class="btn" href="#bibliotheque">🏅 Mes badges</a></div><p class="msg" id="shE" role="status"></p>`;
+ W.innerHTML=`<div class="wal"><span class="pki" aria-hidden="true">${COIN}</span><div><b>${fmtC(bal)}</b><small>Votre solde de DolphixCoins</small></div><a class="btn" href="#bibliotheque">🏅 Mes badges</a></div><p class="msg" id="shE" role="status"></p>`;
  const B=$("shopB"),can=mktOn()&&shop.ok&&!shop.off;
  const ban=!sess?`<p class="mban">🔑 Connectez-vous pour acheter à la boutique.</p>`:shop.off?`<p class="mban">La boutique n'est pas encore activée sur ce site.</p>`:!srvOn()?`<p class="mban">✍️ Créez d'abord votre pseudo dans <a href="#classement">« Classement entre amis »</a>.</p>`:"";
  B.innerHTML=ban+Object.keys(SHOPK).map(k=>`<section class="msec"><div class="msh"><h3>${SHOPK[k]}</h3></div><div class="shp">${SHOP.filter(s=>s.k===k&&!s.hide).map(s=>{const q=shop.inv[s.id]||0,on=(k==="t"&&shop.title===s.id)||(k==="f"&&shop.frame===s.id)||(k==="h"&&shop.theme===s.id);
@@ -2284,10 +2284,10 @@ async function drawLb(){const B=$("lb");if(!B)return;
  try{
   if(!prof||prof.uid!==sess.uid){const r=await sbRest("profiles?select=pseudo,code,avatar&user_id=eq."+encodeURIComponent(sess.uid)).catch(e=>{if(e.code==="42703")return sbRest("profiles?select=pseudo,code&user_id=eq."+encodeURIComponent(sess.uid));throw e});saveProf(r&&r[0]?{uid:sess.uid,pseudo:r[0].pseudo,code:r[0].code,avatar:r[0].avatar||""}:null)}
   if(!prof){B.innerHTML=`<p>Choisissez le pseudo que vos amis verront. Votre e-mail n'est jamais affiché.</p><form class="row2" data-lbnew><input name="ps" maxlength="20" minlength="2" required placeholder="Votre pseudo" aria-label="Pseudo"><button class="btn p">Créer mon profil</button></form>${msg}`;return}
-  const rows=await sbRest("profiles?select=user_id,pseudo,xp,xp_lang,avatar,cards_n,title,frame").catch(e=>{if(e.code==="42703")return sbRest("profiles?select=user_id,pseudo,xp,xp_lang,avatar,cards_n");throw e}).catch(e=>{if(e.code==="42703")return sbRest("profiles?select=user_id,pseudo,xp,xp_lang,avatar").catch(e=>{if(e.code==="42703")return sbRest("profiles?select=user_id,pseudo,xp,xp_lang");throw e});throw e});pushXp();lbRows=rows;loadUnread();if(!cLoaded&&!cOff)cardsLoad();
+  const rows=await sbRest("profiles?select=user_id,pseudo,xp,xp_lang,avatar,cards_n,title,frame,coins_delta").catch(e=>{if(e.code==="42703")return sbRest("profiles?select=user_id,pseudo,xp,xp_lang,avatar,cards_n,title,frame");throw e}).catch(e=>{if(e.code==="42703")return sbRest("profiles?select=user_id,pseudo,xp,xp_lang,avatar,cards_n");throw e}).catch(e=>{if(e.code==="42703")return sbRest("profiles?select=user_id,pseudo,xp,xp_lang,avatar").catch(e=>{if(e.code==="42703")return sbRest("profiles?select=user_id,pseudo,xp,xp_lang");throw e});throw e});pushXp();lbRows=rows;loadUnread();if(!cLoaded&&!cOff)cardsLoad();
   const[myT,myO]=allXp();
-  for(const r of rows)if(r.user_id===sess.uid){r.xp=myT;r.xp_lang=myO}
-  const sc=r=>lbLang?(+((r.xp_lang||{})[lbLang])||0):(+r.xp||0);
+  for(const r of rows){r.bal=Math.max(0,(+r.xp||0)+(+r.coins_delta||0));if(r.user_id===sess.uid){r.xp=myT;r.xp_lang=myO;r.bal=coinsBal()}}
+  const sc=r=>lbLang?(+((r.xp_lang||{})[lbLang])||0):(+r.bal||0);
   rows.sort((a,b)=>sc(b)-sc(a)||String(a.pseudo).localeCompare(b.pseudo));
   const opts=`<option value="">Toutes les langues</option>`+Object.keys(LANGS).map(l=>`<option value="${l}"${l===lbLang?" selected":""}>${esc(LANGS[l].fr)}</option>`).join("");
   const li=rows.map((r,i)=>{const me=r.user_id===sess.uid,x=sc(r);
